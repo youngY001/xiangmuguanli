@@ -1,0 +1,2102 @@
+{
+  "title": "项目管理器 API 冒烟测试报告",
+  "generatedAt": "2026-06-17T05:25:46.471Z",
+  "environment": "development",
+  "totalDuration": 142,
+  "summary": {
+    "total": 85,
+    "passed": 1,
+    "failed": 1,
+    "skipped": 83,
+    "errors": 0,
+    "passRate": "1%"
+  },
+  "byModule": {
+    "系统": {
+      "total": 2,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "50%"
+    },
+    "认证": {
+      "total": 2,
+      "passed": 0,
+      "failed": 1,
+      "passRate": "0%"
+    },
+    "仪表盘": {
+      "total": 5,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "项目管理": {
+      "total": 5,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "任务管理": {
+      "total": 5,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "需求管理": {
+      "total": 4,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "Sprint": {
+      "total": 3,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "里程碑": {
+      "total": 3,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "用户管理": {
+      "total": 5,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "通知": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "日历": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "文件管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "Epic": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "工作流": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "团队管理": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "部门管理": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "角色权限": {
+      "total": 3,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "报告管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "工时管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "Wiki": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "讨论": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "标签管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "预算管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "风险管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "缺陷管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "发布管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "日报": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "OKR": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "审计日志": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "模板管理": {
+      "total": 3,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "用户偏好": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "方案管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "自定义字段": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "保存视图": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "回收站": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "搜索": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "数据分析": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "备份管理": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "审批": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "自动化规则": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "资源负载": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "API Key": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "集成配置": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "邮件配置": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "OAuth": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "跨项目": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "基线管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "测试管理": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    },
+    "Webhook": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    }
+  },
+  "byMethod": {
+    "GET": {
+      "total": 79,
+      "passed": 1,
+      "failed": 0
+    },
+    "POST": {
+      "total": 4,
+      "passed": 0,
+      "failed": 1
+    },
+    "PUT": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0
+    }
+  },
+  "performance": {
+    "avgDuration": 7,
+    "minDuration": 6,
+    "maxDuration": 7,
+    "p50": 7,
+    "p95": 7,
+    "p99": 7,
+    "slowestEndpoints": [
+      {
+        "id": "auth-login",
+        "path": "POST /auth/login",
+        "duration": 7
+      },
+      {
+        "id": "health-check",
+        "path": "GET /health",
+        "duration": 6
+      }
+    ]
+  },
+  "results": [
+    {
+      "endpoint": {
+        "id": "health-check",
+        "module": "系统",
+        "description": "健康检查",
+        "method": "GET",
+        "path": "/health",
+        "requiresAuth": false,
+        "tags": [
+          "system",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-17T05:25:46.328Z",
+      "statusCode": 200,
+      "responseSize": 54
+    },
+    {
+      "endpoint": {
+        "id": "system-health",
+        "module": "系统",
+        "description": "系统详细健康状态",
+        "method": "GET",
+        "path": "/system/health",
+        "requiresAuth": true,
+        "tags": [
+          "system",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.334Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "auth-login",
+        "module": "认证",
+        "description": "用户登录",
+        "method": "POST",
+        "path": "/auth/login",
+        "requiresAuth": false,
+        "expectedStatus": 200,
+        "tags": [
+          "auth",
+          "write"
+        ]
+      },
+      "status": "fail",
+      "duration": 7,
+      "timestamp": "2026-06-17T05:25:46.337Z",
+      "statusCode": 401,
+      "responseSize": 48,
+      "error": "认证失败: HTTP 401 - 账号或密码不正确"
+    },
+    {
+      "endpoint": {
+        "id": "auth-me",
+        "module": "认证",
+        "description": "获取当前用户信息",
+        "method": "GET",
+        "path": "/auth/me",
+        "requiresAuth": true,
+        "tags": [
+          "auth",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 6,
+      "timestamp": "2026-06-17T05:25:46.344Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-overview",
+        "module": "仪表盘",
+        "description": "全局概览",
+        "method": "GET",
+        "path": "/dashboard/overview",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.350Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-portfolio",
+        "module": "仪表盘",
+        "description": "多项目组合视图",
+        "method": "GET",
+        "path": "/dashboard/portfolio",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.353Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-activity",
+        "module": "仪表盘",
+        "description": "最近活动流",
+        "method": "GET",
+        "path": "/dashboard/activity",
+        "requiresAuth": true,
+        "queryParams": {
+          "limit": "10"
+        },
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.357Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-weekly-summary",
+        "module": "仪表盘",
+        "description": "本周工作摘要",
+        "method": "GET",
+        "path": "/dashboard/weekly-summary",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.360Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "projects-list",
+        "module": "项目管理",
+        "description": "获取项目列表",
+        "method": "GET",
+        "path": "/projects",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.363Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "projects-detail",
+        "module": "项目管理",
+        "description": "获取项目详情",
+        "method": "GET",
+        "path": "/projects/:projectId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.367Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "projects-create",
+        "module": "项目管理",
+        "description": "创建项目",
+        "method": "POST",
+        "path": "/projects",
+        "requiresAuth": true,
+        "expectedStatus": 201,
+        "body": {
+          "name": "API测试项目_1781673946094",
+          "description": "API冒烟测试自动创建"
+        },
+        "tags": [
+          "projects",
+          "write"
+        ],
+        "destructive": true
+      },
+      "status": "skip",
+      "duration": 5,
+      "timestamp": "2026-06-17T05:25:46.367Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "projects-dashboard",
+        "module": "项目管理",
+        "description": "项目仪表盘",
+        "method": "GET",
+        "path": "/projects/:projectId/dashboard",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.372Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "projects-activity",
+        "module": "项目管理",
+        "description": "项目活动流",
+        "method": "GET",
+        "path": "/projects/:projectId/activity",
+        "requiresAuth": true,
+        "pathParams": {},
+        "queryParams": {
+          "limit": "10"
+        },
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.372Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tasks-list",
+        "module": "任务管理",
+        "description": "获取项目任务列表",
+        "method": "GET",
+        "path": "/projects/:projectId/tasks",
+        "requiresAuth": true,
+        "pathParams": {},
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.372Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tasks-global",
+        "module": "任务管理",
+        "description": "全局任务列表",
+        "method": "GET",
+        "path": "/tasks",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.372Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "tasks-detail",
+        "module": "任务管理",
+        "description": "获取任务详情",
+        "method": "GET",
+        "path": "/tasks/:taskId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tasks-create",
+        "module": "任务管理",
+        "description": "创建任务",
+        "method": "POST",
+        "path": "/projects/:projectId/tasks",
+        "requiresAuth": true,
+        "expectedStatus": 201,
+        "pathParams": {},
+        "tags": [
+          "tasks",
+          "write"
+        ],
+        "destructive": true
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tasks-activity",
+        "module": "任务管理",
+        "description": "获取任务活动日志",
+        "method": "GET",
+        "path": "/tasks/:taskId/activity",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "requirements-list",
+        "module": "需求管理",
+        "description": "获取项目需求列表",
+        "method": "GET",
+        "path": "/projects/:projectId/requirements",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "requirements-detail",
+        "module": "需求管理",
+        "description": "获取需求详情",
+        "method": "GET",
+        "path": "/requirements/:requirementId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "requirements-tree",
+        "module": "需求管理",
+        "description": "获取项目需求树",
+        "method": "GET",
+        "path": "/projects/:projectId/requirements-tree",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "requirements-pending",
+        "module": "需求管理",
+        "description": "获取待审核需求",
+        "method": "GET",
+        "path": "/requirements/pending",
+        "requiresAuth": true,
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.375Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "sprints-list",
+        "module": "Sprint",
+        "description": "获取项目 Sprint 列表",
+        "method": "GET",
+        "path": "/projects/:projectId/sprints",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "sprints",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "sprints-detail",
+        "module": "Sprint",
+        "description": "获取 Sprint 详情",
+        "method": "GET",
+        "path": "/sprints/:sprintId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "sprints",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "sprints-velocity",
+        "module": "Sprint",
+        "description": "获取项目速度数据",
+        "method": "GET",
+        "path": "/projects/:projectId/velocity",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "sprints",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "milestones-list",
+        "module": "里程碑",
+        "description": "获取里程碑列表",
+        "method": "GET",
+        "path": "/projects/:projectId/milestones",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "milestones",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "milestones-detail",
+        "module": "里程碑",
+        "description": "获取里程碑详情",
+        "method": "GET",
+        "path": "/milestones/:milestoneId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "milestones",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "milestones-dependencies",
+        "module": "里程碑",
+        "description": "获取里程碑依赖关系",
+        "method": "GET",
+        "path": "/milestones/:milestoneId/dependencies",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "milestones",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "users-list",
+        "module": "用户管理",
+        "description": "获取用户列表",
+        "method": "GET",
+        "path": "/users",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "users",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "skip",
+      "duration": 5,
+      "timestamp": "2026-06-17T05:25:46.378Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "users-profile",
+        "module": "用户管理",
+        "description": "获取当前用户完整信息",
+        "method": "GET",
+        "path": "/users/me",
+        "requiresAuth": true,
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.383Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "users-stats",
+        "module": "用户管理",
+        "description": "获取当前用户统计数据",
+        "method": "GET",
+        "path": "/users/me/stats",
+        "requiresAuth": true,
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.387Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "users-activity",
+        "module": "用户管理",
+        "description": "获取当前用户活动日志",
+        "method": "GET",
+        "path": "/users/me/activities",
+        "requiresAuth": true,
+        "queryParams": {
+          "limit": "10"
+        },
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.390Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "users-monthly-goals",
+        "module": "用户管理",
+        "description": "获取用户月度目标",
+        "method": "GET",
+        "path": "/users/monthly-goals",
+        "requiresAuth": true,
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.392Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "notifications-list",
+        "module": "通知",
+        "description": "获取通知列表",
+        "method": "GET",
+        "path": "/notifications",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "notifications",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.394Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "notifications-unread-count",
+        "module": "通知",
+        "description": "获取未读通知数",
+        "method": "GET",
+        "path": "/notifications/unread-count",
+        "requiresAuth": true,
+        "tags": [
+          "notifications",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.396Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "calendar-events",
+        "module": "日历",
+        "description": "获取日历事件",
+        "method": "GET",
+        "path": "/calendar/events",
+        "requiresAuth": true,
+        "tags": [
+          "calendar",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.398Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "files-list",
+        "module": "文件管理",
+        "description": "获取项目文件列表",
+        "method": "GET",
+        "path": "/projects/:projectId/files",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "files",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.400Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "epics-list",
+        "module": "Epic",
+        "description": "获取项目 Epic 列表",
+        "method": "GET",
+        "path": "/projects/:projectId/epics",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "epics",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.400Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "epics-detail",
+        "module": "Epic",
+        "description": "获取 Epic 详情",
+        "method": "GET",
+        "path": "/epics/:epicId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "epics",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.400Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "workflows-list",
+        "module": "工作流",
+        "description": "获取项目工作流列表",
+        "method": "GET",
+        "path": "/projects/:projectId/workflows",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "workflows",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.400Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "workflows-detail",
+        "module": "工作流",
+        "description": "获取工作流详情",
+        "method": "GET",
+        "path": "/workflows/:workflowId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "workflows",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.400Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "teams-list",
+        "module": "团队管理",
+        "description": "获取团队列表",
+        "method": "GET",
+        "path": "/teams",
+        "requiresAuth": true,
+        "tags": [
+          "teams",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.400Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "departments-list",
+        "module": "部门管理",
+        "description": "获取部门列表",
+        "method": "GET",
+        "path": "/departments",
+        "requiresAuth": true,
+        "tags": [
+          "departments",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.402Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "roles-list",
+        "module": "角色权限",
+        "description": "获取项目角色列表",
+        "method": "GET",
+        "path": "/projects/:projectId/roles",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "roles",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.404Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "system-roles-list",
+        "module": "角色权限",
+        "description": "获取系统角色列表",
+        "method": "GET",
+        "path": "/system-roles",
+        "requiresAuth": true,
+        "tags": [
+          "roles",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.404Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "reports-list",
+        "module": "报告管理",
+        "description": "获取报告列表",
+        "method": "GET",
+        "path": "/reports",
+        "requiresAuth": true,
+        "tags": [
+          "reports",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.406Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "time-entries-list",
+        "module": "工时管理",
+        "description": "获取我的工时记录",
+        "method": "GET",
+        "path": "/my/time-entries",
+        "requiresAuth": true,
+        "tags": [
+          "time",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.410Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "wiki-list",
+        "module": "Wiki",
+        "description": "获取 Wiki 页面列表",
+        "method": "GET",
+        "path": "/projects/:projectId/wiki",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "wiki",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "discussions-list",
+        "module": "讨论",
+        "description": "获取项目讨论列表",
+        "method": "GET",
+        "path": "/projects/:projectId/discussions",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "discussions",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tags-list",
+        "module": "标签管理",
+        "description": "获取项目标签列表",
+        "method": "GET",
+        "path": "/projects/:projectId/tags",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tags",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "budgets-list",
+        "module": "预算管理",
+        "description": "获取项目预算",
+        "method": "GET",
+        "path": "/projects/:projectId/budget",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "budgets",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "risks-list",
+        "module": "风险管理",
+        "description": "获取风险列表",
+        "method": "GET",
+        "path": "/projects/:projectId/risks",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "risks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "defects-list",
+        "module": "缺陷管理",
+        "description": "获取缺陷列表",
+        "method": "GET",
+        "path": "/projects/:projectId/defects",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "defects",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "releases-list",
+        "module": "发布管理",
+        "description": "获取发布列表",
+        "method": "GET",
+        "path": "/projects/:projectId/releases",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "releases",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "daily-reports-list",
+        "module": "日报",
+        "description": "获取日报列表",
+        "method": "GET",
+        "path": "/daily-reports",
+        "requiresAuth": true,
+        "tags": [
+          "daily-reports",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.414Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "objectives-list",
+        "module": "OKR",
+        "description": "获取目标列表",
+        "method": "GET",
+        "path": "/objectives",
+        "requiresAuth": true,
+        "tags": [
+          "okr",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.418Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "audit-logs-list",
+        "module": "审计日志",
+        "description": "获取审计日志列表",
+        "method": "GET",
+        "path": "/audit-logs",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "audit",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.421Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "templates-list",
+        "module": "模板管理",
+        "description": "获取模板列表",
+        "method": "GET",
+        "path": "/templates",
+        "requiresAuth": true,
+        "tags": [
+          "templates",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.424Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "project-templates-list",
+        "module": "模板管理",
+        "description": "获取项目模板列表",
+        "method": "GET",
+        "path": "/project-templates",
+        "requiresAuth": true,
+        "tags": [
+          "templates",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.426Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "task-templates-list",
+        "module": "模板管理",
+        "description": "获取任务模板列表",
+        "method": "GET",
+        "path": "/task-templates",
+        "requiresAuth": true,
+        "tags": [
+          "templates",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.428Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "preferences-get",
+        "module": "用户偏好",
+        "description": "获取用户偏好设置",
+        "method": "GET",
+        "path": "/users/me/preferences",
+        "requiresAuth": true,
+        "tags": [
+          "preferences",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.432Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "schemes-list",
+        "module": "方案管理",
+        "description": "获取项目方案列表",
+        "method": "GET",
+        "path": "/projects/:projectId/schemes",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "schemes",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 1,
+      "timestamp": "2026-06-17T05:25:46.436Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "custom-fields-list",
+        "module": "自定义字段",
+        "description": "获取项目自定义字段列表",
+        "method": "GET",
+        "path": "/projects/:projectId/custom-fields",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "custom-fields",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.437Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "saved-views-list",
+        "module": "保存视图",
+        "description": "获取保存视图列表",
+        "method": "GET",
+        "path": "/saved-views",
+        "requiresAuth": true,
+        "tags": [
+          "saved-views",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 4,
+      "timestamp": "2026-06-17T05:25:46.437Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "trash-list",
+        "module": "回收站",
+        "description": "获取回收站列表",
+        "method": "GET",
+        "path": "/trash",
+        "requiresAuth": true,
+        "tags": [
+          "trash",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.441Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "search-global",
+        "module": "搜索",
+        "description": "全局搜索",
+        "method": "GET",
+        "path": "/search",
+        "requiresAuth": true,
+        "queryParams": {
+          "q": "test",
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "search",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.443Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "analytics-overview",
+        "module": "数据分析",
+        "description": "分析摘要",
+        "method": "GET",
+        "path": "/analytics/summary",
+        "requiresAuth": true,
+        "tags": [
+          "analytics",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.445Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "backup-list",
+        "module": "备份管理",
+        "description": "获取系统备份列表",
+        "method": "GET",
+        "path": "/system/backup",
+        "requiresAuth": true,
+        "tags": [
+          "backup",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.447Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "backup-schedule-get",
+        "module": "备份管理",
+        "description": "获取备份计划",
+        "method": "GET",
+        "path": "/admin/backup-schedule",
+        "requiresAuth": true,
+        "tags": [
+          "backup",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.449Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "approvals-list",
+        "module": "审批",
+        "description": "获取审批列表",
+        "method": "GET",
+        "path": "/approvals",
+        "requiresAuth": true,
+        "tags": [
+          "approvals",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.451Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "approval-records-list",
+        "module": "审批",
+        "description": "获取审批记录列表",
+        "method": "GET",
+        "path": "/approval-records",
+        "requiresAuth": true,
+        "tags": [
+          "approvals",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.453Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "automation-rules-list",
+        "module": "自动化规则",
+        "description": "获取自动化规则列表",
+        "method": "GET",
+        "path": "/automation-rules",
+        "requiresAuth": true,
+        "tags": [
+          "automation",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.455Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "resource-load",
+        "module": "资源负载",
+        "description": "获取项目资源负载数据",
+        "method": "GET",
+        "path": "/projects/:projectId/resource-load",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "resource",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.458Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "api-keys-list",
+        "module": "API Key",
+        "description": "获取 API Key 列表",
+        "method": "GET",
+        "path": "/users/me/api-keys",
+        "requiresAuth": true,
+        "tags": [
+          "api-keys",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.458Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "integrations-list",
+        "module": "集成配置",
+        "description": "获取集成配置列表",
+        "method": "GET",
+        "path": "/projects/:projectId/integrations",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "integrations",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.461Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "smtp-config-get",
+        "module": "邮件配置",
+        "description": "获取 SMTP 配置",
+        "method": "GET",
+        "path": "/admin/smtp-config",
+        "requiresAuth": true,
+        "tags": [
+          "smtp",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.461Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "oauth-config-get",
+        "module": "OAuth",
+        "description": "获取 OAuth 配置",
+        "method": "GET",
+        "path": "/admin/oauth-config",
+        "requiresAuth": true,
+        "tags": [
+          "oauth",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.463Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "cross-project",
+        "module": "跨项目",
+        "description": "跨项目任务视图",
+        "method": "GET",
+        "path": "/cross-project/tasks",
+        "requiresAuth": true,
+        "tags": [
+          "cross-project",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 2,
+      "timestamp": "2026-06-17T05:25:46.465Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "baselines-list",
+        "module": "基线管理",
+        "description": "获取基线列表",
+        "method": "GET",
+        "path": "/projects/:projectId/baselines",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "baselines",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.467Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tests-list",
+        "module": "测试管理",
+        "description": "获取项目测试计划列表",
+        "method": "GET",
+        "path": "/projects/:projectId/test-plans",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tests",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.467Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-widgets",
+        "module": "仪表盘",
+        "description": "获取仪表盘小部件配置",
+        "method": "GET",
+        "path": "/users/me/dashboard-widgets",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 3,
+      "timestamp": "2026-06-17T05:25:46.467Z",
+      "statusCode": 401,
+      "responseSize": 53,
+      "error": "未登录，跳过需要认证的端点"
+    },
+    {
+      "endpoint": {
+        "id": "teams-detail",
+        "module": "团队管理",
+        "description": "更新团队信息",
+        "method": "PUT",
+        "path": "/teams/:teamId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "body": {
+          "name": "API测试更新团队"
+        },
+        "tags": [
+          "teams",
+          "write"
+        ],
+        "skip": true,
+        "skipReason": "无GET详情端点，PUT需要有效teamId"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.470Z",
+      "error": "无GET详情端点，PUT需要有效teamId"
+    },
+    {
+      "endpoint": {
+        "id": "departments-detail",
+        "module": "部门管理",
+        "description": "更新部门信息",
+        "method": "PUT",
+        "path": "/departments/:departmentId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "body": {
+          "name": "API测试更新部门"
+        },
+        "tags": [
+          "departments",
+          "write"
+        ],
+        "skip": true,
+        "skipReason": "无GET详情端点，PUT需要有效departmentId"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.470Z",
+      "error": "无GET详情端点，PUT需要有效departmentId"
+    },
+    {
+      "endpoint": {
+        "id": "custom-roles-list",
+        "module": "角色权限",
+        "description": "获取项目自定义角色列表",
+        "method": "GET",
+        "path": "/projects/:projectId/roles",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "roles",
+          "read"
+        ],
+        "skip": true,
+        "skipReason": "与roles-list重复，同一端点"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.470Z",
+      "error": "与roles-list重复，同一端点"
+    },
+    {
+      "endpoint": {
+        "id": "incoming-webhooks-list",
+        "module": "Webhook",
+        "description": "获取项目 Webhook Token",
+        "method": "POST",
+        "path": "/projects/:projectId/webhook-token",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "webhooks",
+          "write"
+        ],
+        "skip": true,
+        "skipReason": "无GET列表端点，POST创建需要有效projectId"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-17T05:25:46.470Z",
+      "error": "无GET列表端点，POST创建需要有效projectId"
+    }
+  ],
+  "failures": [
+    {
+      "endpoint": {
+        "id": "auth-login",
+        "module": "认证",
+        "description": "用户登录",
+        "method": "POST",
+        "path": "/auth/login",
+        "requiresAuth": false,
+        "expectedStatus": 200,
+        "tags": [
+          "auth",
+          "write"
+        ]
+      },
+      "status": "fail",
+      "duration": 7,
+      "timestamp": "2026-06-17T05:25:46.337Z",
+      "statusCode": 401,
+      "responseSize": 48,
+      "error": "认证失败: HTTP 401 - 账号或密码不正确"
+    }
+  ],
+  "warnings": [
+    "有 1 个端点测试失败，需要修复"
+  ]
+}

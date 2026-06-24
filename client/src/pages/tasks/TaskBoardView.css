@@ -1,0 +1,573 @@
+.task-board {
+  display: flex;
+  gap: 16px;
+  height: calc(100vh - 320px);
+  min-height: 500px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+.task-board-column {
+  flex: 1;
+  min-width: 280px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border-top: 3px solid transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-board-column--over {
+  background: var(--color-bg-blue);
+  box-shadow: inset 0 0 0 2px #91caff;
+}
+
+.task-board-column--wip-warning {
+  border-top-color: #ff4d4f !important;
+}
+
+.task-board-column--wip-warning .task-board-column__header {
+  background: #fff2f0;
+  border-radius: 8px 8px 0 0;
+}
+
+.task-board-column__header {
+  padding: 12px 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.task-board-column__header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-board-column__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.task-board-column__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.task-board-column__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c8c8c;
+  background: #e8e8e8;
+  border-radius: 10px;
+}
+
+.task-board-column__count--over-wip {
+  color: #fff;
+  background: #ff4d4f;
+  animation: pulse-wip 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-wip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.task-board-column__wip-badge {
+  font-size: 11px;
+  color: #8c8c8c;
+  margin-left: 2px;
+}
+
+.task-board-column__wip-badge--over {
+  color: #ff4d4f;
+  font-weight: 600;
+}
+
+.task-board-column__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+  contain: layout style paint;
+  will-change: scroll-position;
+}
+
+.task-board-column__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.task-board-swimlane {
+  margin-bottom: 4px;
+}
+
+.task-board-swimlane__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  background: #e8e8e8;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #595959;
+}
+
+.task-board-swimlane__count {
+  font-size: 11px;
+  color: #8c8c8c;
+}
+
+.task-board-card {
+  background: var(--color-bg-container);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0f0f0;
+  border-left: 3px solid transparent;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  user-select: none;
+  outline: none;
+}
+
+.task-board-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-color: #d9d9d9;
+  transform: translateY(-1px);
+}
+
+.task-board-card:focus-visible {
+  box-shadow: 0 0 0 2px #0891b2;
+  border-color: #0891b2;
+}
+
+.task-board-card--priority-critical { border-left-color: #ff4d4f; }
+.task-board-card--priority-high { border-left-color: #fa8c16; }
+.task-board-card--priority-medium { border-left-color: #0891b2; }
+.task-board-card--priority-low { border-left-color: #8c8c8c; }
+
+.task-board-card--overdue {
+  border-left-color: #ff4d4f !important;
+  background: #fff2f0;
+}
+
+.task-board-card--overlay {
+  width: 268px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: rotate(2deg);
+  cursor: grabbing;
+  border-color: #91caff;
+}
+
+.task-board-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.task-board-card__progress {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
+
+.task-board-card__progress .ant-progress {
+  flex: 1;
+  margin: 0;
+}
+
+.task-board-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.task-board-card__assignees {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-board-column__body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.task-board-column__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.task-board-column__body::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 2px;
+}
+
+.task-board-column__body::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.task-board::-webkit-scrollbar {
+  height: 6px;
+}
+
+.task-board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.task-board::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.task-board::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+@media (max-width: 1200px) {
+  .task-board {
+    gap: 12px;
+  }
+  .task-board-column {
+    min-width: 240px;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .task-board {
+    gap: 8px;
+    height: auto;
+    min-height: 400px;
+    overflow-y: auto;
+    flex-wrap: wrap;
+  }
+  .task-board-column {
+    min-width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-board-column {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+html.dark .task-board-column {
+  background: #1f1f1f;
+}
+
+html.dark .task-board-column--over {
+  background: #111d2c;
+  box-shadow: inset 0 0 0 2px #15395b;
+}
+
+html.dark .task-board-column__label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .task-board-column__count {
+  color: rgba(255, 255, 255, 0.45);
+  background: #303030;
+}
+
+html.dark .task-board-card {
+  background: #262626;
+  border-color: #303030;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .task-board-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  border-color: #434343;
+}
+
+html.dark .task-board-card--overlay {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-color: #15395b;
+}
+
+html.dark .task-board-column__empty {
+  border-color: #434343;
+}
+
+html.dark .task-board-swimlane__header {
+  background: #303030;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+html.dark .task-board-column--wip-warning .task-board-column__header {
+  background: #2c1618;
+}
+
+html.dark .task-board-card--overdue {
+  background: #2c1618;
+}
+
+/* ========== 任务看板视觉增强 ========== */
+
+/* 看板列容器增强 */
+.kanban-column {
+  border-radius: 12px !important;
+  background: var(--color-bg-layout, #f8fafc) !important;
+  border: 1px solid var(--color-border-secondary, #f0f0f0) !important;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.kanban-column:hover {
+  border-color: rgba(8, 145, 178, 0.15) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* 看板列头部增强 */
+.kanban-column-header {
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--color-border-secondary, #f0f0f0);
+  position: relative;
+}
+
+.kanban-column-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.kanban-column:hover .kanban-column-header::after {
+  opacity: 1;
+}
+
+.kanban-column[data-status="todo"] .kanban-column-header::after {
+  background: linear-gradient(90deg, #a8a29e, transparent);
+}
+
+.kanban-column[data-status="in_progress"] .kanban-column-header::after {
+  background: linear-gradient(90deg, #0891b2, transparent);
+}
+
+.kanban-column[data-status="done"] .kanban-column-header::after {
+  background: linear-gradient(90deg, #22c55e, transparent);
+}
+
+.kanban-column[data-status="blocked"] .kanban-column-header::after {
+  background: linear-gradient(90deg, #ef4444, transparent);
+}
+
+/* 任务卡片增强 */
+.kanban-task-card {
+  border-radius: 10px !important;
+  border: 1px solid var(--color-border-secondary, #f0f0f0) !important;
+  background: var(--color-bg-container, #ffffff) !important;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.kanban-task-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.kanban-task-card:hover::before {
+  opacity: 1;
+}
+
+.kanban-task-card[data-priority="high"]::before {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.kanban-task-card[data-priority="medium"]::before {
+  background: linear-gradient(90deg, #d97706, #eab308);
+}
+
+.kanban-task-card[data-priority="low"]::before {
+  background: linear-gradient(90deg, #22c55e, #10b981);
+}
+
+.kanban-task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(8, 145, 178, 0.2) !important;
+}
+
+.kanban-task-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 拖拽中的卡片样式 */
+.kanban-task-card.is-dragging {
+  opacity: 0.5;
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: 0 12px 32px rgba(8, 145, 178, 0.2) !important;
+  border-color: #0891b2 !important;
+}
+
+/* 拖拽覆盖层 */
+.drag-overlay-card {
+  border-radius: 10px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15), 0 0 0 2px rgba(8, 145, 178, 0.3) !important;
+  transform: rotate(1deg);
+  opacity: 0.95;
+}
+
+/* 优先级标签增强 */
+.priority-tag-high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(249, 115, 22, 0.08)) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #ef4444 !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+.priority-tag-medium {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(234, 179, 8, 0.08)) !important;
+  border-color: rgba(217, 119, 6, 0.2) !important;
+  color: #d97706 !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+.priority-tag-low {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.08)) !important;
+  border-color: rgba(34, 197, 94, 0.2) !important;
+  color: #22c55e !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+/* 看板列计数徽标 */
+.kanban-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(8, 145, 178, 0.1);
+  color: #0891b2;
+}
+
+/* 看板列放置指示器 */
+.kanban-column.is-over {
+  background: rgba(8, 145, 178, 0.04) !important;
+  border-color: rgba(8, 145, 178, 0.3) !important;
+}
+
+/* 深色模式适配 */
+html.dark .kanban-column {
+  background: rgba(28, 25, 23, 0.6) !important;
+  border-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+html.dark .kanban-column:hover {
+  border-color: rgba(8, 145, 178, 0.25) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.dark .kanban-task-card {
+  background: #1c1917 !important;
+  border-color: rgba(51, 65, 85, 0.5) !important;
+}
+
+html.dark .kanban-task-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(8, 145, 178, 0.3) !important;
+}
+
+html.dark .priority-tag-high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(249, 115, 22, 0.1)) !important;
+  color: #fca5a5 !important;
+}
+
+html.dark .priority-tag-medium {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(234, 179, 8, 0.1)) !important;
+  color: #fcd34d !important;
+}
+
+html.dark .priority-tag-low {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(16, 185, 129, 0.1)) !important;
+  color: #86efac !important;
+}
+
+html.dark .kanban-count-badge {
+  background: rgba(8, 145, 178, 0.15);
+  color: #93c5fd;
+}
+
+html.dark .kanban-column.is-over {
+  background: rgba(8, 145, 178, 0.06) !important;
+  border-color: rgba(8, 145, 178, 0.4) !important;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .kanban-task-card:hover {
+    transform: none;
+    box-shadow: none !important;
+  }
+
+  .kanban-task-card:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 尊重减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .kanban-task-card,
+  .kanban-column {
+    transition: none !important;
+  }
+
+  .kanban-task-card:hover {
+    transform: none !important;
+  }
+
+  .kanban-task-card.is-dragging {
+    transform: none !important;
+  }
+}

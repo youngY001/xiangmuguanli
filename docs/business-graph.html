@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业务全景图</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e0e6f0;overflow:hidden}
+#toolbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08);padding:12px 24px;display:flex;align-items:center;gap:16px}
+#toolbar h1{font-size:17px;font-weight:700;color:#7eb8ff;white-space:nowrap}
+.view-tabs{display:flex;gap:4px}
+.view-tab{padding:7px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#8aa;transition:all .2s}
+.view-tab:hover{background:rgba(255,255,255,.08)}
+.view-tab.active{background:rgba(126,184,255,.15);color:#7eb8ff;border-color:rgba(126,184,255,.35)}
+#search-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 14px;color:#e0e6f0;font-size:13px;width:200px;outline:none}
+#search-box::placeholder{color:#4a6a8a}
+#stats-bar{margin-left:auto;font-size:12px;color:#5a7a9a}
+svg{display:block}
+.link-line{stroke-width:1.5;opacity:.2;transition:opacity .3s}
+.link-line.hl{stroke-width:3;opacity:.85}
+.node-g{cursor:grab}
+.node-g:active{cursor:grabbing}
+.node-rect{rx:14;ry:14;stroke-width:2.5;transition:filter .2s}
+.node-g:hover .node-rect{filter:brightness(1.4) drop-shadow(0 0 20px var(--gc))}
+.node-icon{font-size:22px;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.node-name{font-size:13px;font-weight:700;fill:#e0e6f0;pointer-events:none;text-anchor:middle}
+.node-route{font-size:9px;fill:rgba(255,255,255,.3);pointer-events:none;text-anchor:middle}
+.node-cat{font-size:9px;pointer-events:none;text-anchor:middle;font-weight:600}
+.flow-box{rx:14;ry:14}
+.step-rect{rx:10;ry:10;stroke-width:2;transition:filter .2s}
+.step-rect:hover{filter:brightness(1.3)}
+.step-name{font-size:13px;font-weight:600;fill:#e0e6f0;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.step-status{font-size:10px;pointer-events:none;text-anchor:middle}
+.flow-title{font-size:16px;font-weight:800}
+.flow-arrow-line{stroke-width:2;opacity:.35}
+.role-card-rect{rx:14;ry:14;stroke-width:2}
+.perm-cell-rect{rx:4;ry:4;stroke-width:1}
+#detail-panel{position:fixed;right:-480px;top:56px;bottom:0;width:460px;z-index:99;background:rgba(10,14,26,.97);backdrop-filter:blur(20px);border-left:1px solid rgba(255,255,255,.06);transition:right .35s;overflow-y:auto;padding:24px}
+#detail-panel.open{right:0}
+.close-btn{position:absolute;top:14px;right:14px;background:none;border:none;color:#5a7a9a;font-size:20px;cursor:pointer}
+.close-btn:hover{color:#e0e6f0}
+.dt{font-size:22px;font-weight:800;margin-bottom:6px}
+.dtag{display:inline-block;font-size:12px;padding:4px 12px;border-radius:6px;margin-bottom:12px;font-weight:600}
+.ddesc{font-size:13px;color:#8aa;line-height:1.7;margin-bottom:14px}
+.dsec{font-size:11px;color:#4a6a8a;text-transform:uppercase;letter-spacing:1.5px;margin:20px 0 8px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:5px;font-weight:700}
+.api-i{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:3px 0;background:rgba(255,255,255,.03);border-radius:6px;font-size:12px;font-family:Consolas,monospace}
+.api-m{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700}
+.mget{background:rgba(78,204,163,.15);color:#4ecca3}
+.mpost{background:rgba(126,184,255,.15);color:#7eb8ff}
+.mput{background:rgba(255,183,77,.15);color:#ffb74d}
+.mdel{background:rgba(255,107,107,.15);color:#ff6b6b}
+.rel-i{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:3px 0;background:rgba(255,255,255,.04);border-radius:8px;font-size:13px;cursor:pointer}
+.rel-i:hover{background:rgba(255,255,255,.08)}
+.fs-i{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:4px 0;background:rgba(255,255,255,.04);border-radius:8px;font-size:13px}
+.sn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.ss{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600}
+#legend{position:fixed;bottom:16px;left:16px;z-index:100;background:rgba(10,14,26,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 18px}
+#legend h3{font-size:11px;color:#4a6a8a;margin-bottom:10px;letter-spacing:1.5px;font-weight:700}
+.li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:12px}
+.ld{width:10px;height:10px;border-radius:50%}
+.ll{width:26px;height:2.5px;border-radius:2px}
+#zc{position:fixed;bottom:16px;right:16px;z-index:100;display:flex;flex-direction:column;gap:4px}
+.zb{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(10,14,26,.92);color:#e0e6f0;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zb:hover{background:rgba(255,255,255,.1)}
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <h1>业务全景图</h1>
+  <div class="view-tabs">
+    <button class="view-tab active" data-view="modules">模块全景</button>
+    <button class="view-tab" data-view="flows">流程流转</button>
+    <button class="view-tab" data-view="roles">角色权限</button>
+  </div>
+  <input type="text" id="search-box" placeholder="搜索模块..." />
+  <div id="stats-bar"></div>
+</div>
+<div id="canvas"></div>
+<div id="detail-panel"><button class="close-btn" onclick="closePanel()">X</button><div id="detail-content"></div></div>
+<div id="legend"></div>
+<div id="zc">
+  <button class="zb" onclick="zoomIn()">+</button>
+  <button class="zb" onclick="zoomOut()">-</button>
+  <button class="zb" onclick="resetZoom()">R</button>
+</div>
+<script>
+var CATS = {
+  planning:   { label: "规划层", c: "#7eb8ff" },
+  execution:  { label: "执行层", c: "#4ecca3" },
+  quality:    { label: "质量层", c: "#6bcb77" },
+  support:    { label: "支撑层", c: "#ff9f43" },
+  management: { label: "管理层", c: "#ab82ff" },
+  infra:      { label: "基础设施", c: "#8b9dc3" }
+};
+
+var MODS = [
+  { id: "project", name: "项目管理", cat: "planning", route: "/projects", desc: "项目全生命周期管理，支持模板化创建和成员协作", apis: ["GET /projects","POST /projects","PUT /projects/:id"], pages: ["ProjectListPage","ProjectDetailPage"] },
+  { id: "epic", name: "史诗管理", cat: "planning", route: "/epics", desc: "大需求分组，统一规划和追踪", apis: ["GET /epics","POST /epics","PUT /epics/:id"], pages: ["EpicListPage","EpicDetailPage"] },
+  { id: "requirement", name: "需求管理", cat: "planning", route: "/requirements", desc: "需求提出、多级审批、状态追踪", apis: ["GET /requirements","POST /requirements","PUT /requirements/:id"], pages: ["RequirementListPage","ReviewWorkbenchPage"] },
+  { id: "approval", name: "审批中心", cat: "planning", route: "/approvals", desc: "需求审批和工时审批统一入口", apis: ["GET /approvals","PUT /approvals/:id"], pages: ["ApprovalCenterPage"] },
+  { id: "task", name: "任务调度", cat: "execution", route: "/tasks", desc: "任务创建分配，甘特图/看板/列表多视图", apis: ["GET /tasks","POST /tasks","PUT /tasks/:id"], pages: ["SchedulingPage","GanttView","KanbanView"] },
+  { id: "sprint", name: "Sprint迭代", cat: "execution", route: "/sprints", desc: "敏捷迭代管理，燃尽图和速度图", apis: ["GET /sprints","POST /sprints","PUT /sprints/:id"], pages: ["SprintListPage","SprintDetailPage"] },
+  { id: "milestone", name: "里程碑", cat: "execution", route: "/milestones", desc: "项目关键节点管理，支持依赖关系", apis: ["GET /milestones","POST /milestones","PUT /milestones/:id"], pages: ["MilestoneManagementPage"] },
+  { id: "workflow", name: "工作流引擎", cat: "execution", route: "/workflows", desc: "自定义任务状态流转规则", apis: ["GET /workflows","POST /workflows","PUT /workflows/:id"], pages: ["WorkflowPage"] },
+  { id: "time", name: "工时管理", cat: "execution", route: "/time-report", desc: "工时填报与审批，关联任务和项目", apis: ["GET /time-entries","POST /time-entries","PUT /time-entries/:id"], pages: ["TimeReportPage"] },
+  { id: "test", name: "测试管理", cat: "quality", route: "/tests", desc: "测试计划、用例编写、执行记录", apis: ["GET /test-plans","POST /test-plans","GET /test-cases"], pages: ["TestPage"] },
+  { id: "defect", name: "缺陷管理", cat: "quality", route: "/defects", desc: "Bug全生命周期管理", apis: ["GET /defects","POST /defects","PUT /defects/:id"], pages: ["DefectPage"] },
+  { id: "risk", name: "风险管理", cat: "quality", route: "/risks", desc: "风险识别、评估、缓解追踪", apis: ["GET /risks","POST /risks","PUT /risks/:id"], pages: ["RiskPage"] },
+  { id: "release", name: "发布管理", cat: "quality", route: "/releases", desc: "版本发布计划与追踪", apis: ["GET /releases","POST /releases","PUT /releases/:id"], pages: ["ReleasePage"] },
+  { id: "okr", name: "OKR目标", cat: "quality", route: "/okr", desc: "目标与关键结果管理", apis: ["GET /objectives","POST /objectives","PUT /objectives/:id"], pages: ["OKRPage"] },
+  { id: "daily", name: "日报系统", cat: "support", route: "/daily-reports", desc: "每日工作汇报，自动汇编周报月报", apis: ["GET /daily-reports","POST /daily-reports","PUT /daily-reports/:id"], pages: ["DailyReportPage","CompiledReportPage"] },
+  { id: "wiki", name: "Wiki知识库", cat: "support", route: "/wiki", desc: "项目文档管理，支持版本历史", apis: ["GET /wiki","POST /wiki","PUT /wiki/:id"], pages: ["WikiPage"] },
+  { id: "discussion", name: "讨论区", cat: "support", route: "/discussions", desc: "项目讨论话题，支持分类和回复", apis: ["GET /discussions","POST /discussions"], pages: ["DiscussionListPage","DiscussionDetailPage"] },
+  { id: "file", name: "文件管理", cat: "support", route: "/files", desc: "文件上传下载预览，MinIO存储", apis: ["GET /files","POST /files","PUT /files/:id"], pages: ["FileListPage"] },
+  { id: "calendar", name: "日历视图", cat: "support", route: "/calendar", desc: "任务里程碑日历展示", apis: ["GET /calendar"], pages: ["CalendarPage"] },
+  { id: "report", name: "报表中心", cat: "support", route: "/reports", desc: "周报月报管理，支持PDF导出", apis: ["GET /reports","POST /reports","GET /templates"], pages: ["ReportListPage","ReportPreviewPage"] },
+  { id: "dashboard", name: "仪表盘", cat: "management", route: "/", desc: "项目概览，自定义Widget布局", apis: ["GET /dashboard","GET /dashboard-widgets"], pages: ["DashboardPage","CustomDashboard"] },
+  { id: "analytics", name: "数据分析", cat: "management", route: "/analytics", desc: "项目数据分析图表和指标", apis: ["GET /analytics"], pages: ["AnalyticsPage"] },
+  { id: "resource", name: "资源负载", cat: "management", route: "/resource-load", desc: "人员工作量可视化", apis: ["GET /resource-load"], pages: ["ResourceLoadPage"] },
+  { id: "org", name: "组织架构", cat: "management", route: "/departments", desc: "部门团队树形管理", apis: ["GET /departments","POST /departments","GET /teams"], pages: ["DepartmentPage","TeamPage"] },
+  { id: "role", name: "角色权限", cat: "management", route: "/roles", desc: "系统角色+自定义角色RBAC", apis: ["GET /system-roles","GET /custom-roles","PUT /custom-roles/:id"], pages: ["RolesPage"] },
+  { id: "notification", name: "通知中心", cat: "infra", route: "/notifications", desc: "站内通知WebSocket实时推送", apis: ["GET /notifications","PUT /notifications/:id"], pages: ["NotificationCenterPage"] },
+  { id: "automation", name: "自动化规则", cat: "infra", route: "/automation-rules", desc: "事件触发自动化操作", apis: ["GET /automation-rules","POST /automation-rules"], pages: ["AutomationRulesPage"] },
+  { id: "integration", name: "第三方集成", cat: "infra", route: "/integrations", desc: "钉钉飞书企业微信集成", apis: ["GET /integrations","PUT /integrations/:id"], pages: ["IntegrationPage"] },
+  { id: "audit", name: "审计日志", cat: "infra", route: "/audit-logs", desc: "全操作审计追踪", apis: ["GET /audit-logs","GET /audit-logs/stats"], pages: ["AuditLogPage"] },
+  { id: "trash", name: "回收站", cat: "infra", route: "/trash", desc: "软删除数据恢复", apis: ["GET /trash","PUT /trash/:id/restore"], pages: ["TrashPage"] },
+  { id: "settings", name: "系统设置", cat: "infra", route: "/settings", desc: "SMTPOAuth配置用户偏好", apis: ["GET /preferences","PUT /preferences"], pages: ["SettingsPage","SmtpConfigPage"] }
+];
+
+var LINKS = [
+  { source: "project", target: "epic", label: "包含" },
+  { source: "project", target: "requirement", label: "包含" },
+  { source: "project", target: "task", label: "包含" },
+  { source: "project", target: "sprint", label: "包含" },
+  { source: "project", target: "milestone", label: "包含" },
+  { source: "project", target: "workflow", label: "配置" },
+  { source: "project", target: "risk", label: "风险" },
+  { source: "project", target: "release", label: "发布" },
+  { source: "project", target: "test", label: "测试" },
+  { source: "epic", target: "requirement", label: "拆分" },
+  { source: "requirement", target: "task", label: "拆分" },
+  { source: "requirement", target: "approval", label: "审批" },
+  { source: "requirement", target: "defect", label: "产生" },
+  { source: "requirement", target: "test", label: "验证" },
+  { source: "task", target: "sprint", label: "归属" },
+  { source: "task", target: "milestone", label: "关联" },
+  { source: "task", target: "workflow", label: "流转" },
+  { source: "task", target: "time", label: "工时" },
+  { source: "task", target: "daily", label: "日报" },
+  { source: "sprint", target: "release", label: "发布" },
+  { source: "sprint", target: "test", label: "测试" },
+  { source: "test", target: "defect", label: "发现" },
+  { source: "defect", target: "task", label: "修复" },
+  { source: "time", target: "approval", label: "审批" },
+  { source: "okr", target: "task", label: "对齐" },
+  { source: "dashboard", target: "analytics", label: "分析" },
+  { source: "dashboard", target: "resource", label: "资源" },
+  { source: "org", target: "role", label: "权限" },
+  { source: "role", target: "project", label: "管控" },
+  { source: "automation", target: "task", label: "触发" },
+  { source: "automation", target: "notification", label: "通知" },
+  { source: "integration", target: "notification", label: "推送" },
+  { source: "audit", target: "project", label: "审计" },
+  { source: "wiki", target: "project", label: "文档" },
+  { source: "discussion", target: "project", label: "讨论" },
+  { source: "file", target: "task", label: "附件" },
+  { source: "calendar", target: "task", label: "日程" },
+  { source: "calendar", target: "milestone", label: "日程" },
+  { source: "report", target: "project", label: "报表" }
+];
+
+var FLOWS = [
+  { id: "req", name: "需求审批流程", c: "#7eb8ff", steps: [
+    { n: "需求创建", s: "draft" }, { n: "待审核", s: "pending_review" }, { n: "初审中", s: "reviewing" }, { n: "终审中", s: "final_review" }, { n: "已通过", s: "approved" }
+  ], branches: [{ f: 2, t: 4, l: "单级直接通过" }, { f: 2, t: "rj", l: "驳回" }], reject: { n: "已驳回", s: "rejected" } },
+  { id: "task", name: "任务状态流转", c: "#4ecca3", steps: [
+    { n: "待办", s: "todo" }, { n: "进行中", s: "in_progress" }, { n: "已完成", s: "done" }
+  ], branches: [{ f: 1, t: 3, l: "直接完成" }], extra: [{ n: "已阻塞", s: "blocked" }] },
+  { id: "sprint", name: "Sprint迭代流程", c: "#ff9f43", steps: [
+    { n: "规划中", s: "planning" }, { n: "进行中", s: "active" }, { n: "已完成", s: "completed" }
+  ], branches: [] },
+  { id: "defect", name: "缺陷生命周期", c: "#ff6b6b", steps: [
+    { n: "新建", s: "new" }, { n: "已确认", s: "confirmed" }, { n: "修复中", s: "fixing" }, { n: "已修复", s: "fixed" }, { n: "已验证", s: "verified" }, { n: "已关闭", s: "closed" }
+  ], branches: [{ f: 4, t: 1, l: "重新打开" }] },
+  { id: "release", name: "发布管理流程", c: "#6bcb77", steps: [
+    { n: "计划中", s: "planned" }, { n: "进行中", s: "in_progress" }, { n: "测试中", s: "testing" }, { n: "已发布", s: "released" }
+  ], branches: [{ f: 3, t: "rb", l: "回滚" }], rollback: { n: "已回滚", s: "rolled_back" } },
+  { id: "risk", name: "风险管理流程", c: "#ffd93d", steps: [
+    { n: "已识别", s: "identified" }, { n: "分析中", s: "analyzing" }, { n: "已缓解", s: "mitigated" }, { n: "已关闭", s: "closed" }
+  ], branches: [] },
+  { id: "time", name: "工时审批流程", c: "#ab82ff", steps: [
+    { n: "填报工时", s: "pending" }, { n: "待审批", s: "pending_approval" }, { n: "已批准", s: "approved" }
+  ], branches: [{ f: 1, t: "rj", l: "驳回" }], reject: { n: "已驳回", s: "rejected" } }
+];
+
+var ROLES = [
+  { id: "admin", name: "超级管理员", c: "#ff6b6b", desc: "拥有所有模块的管理权限，可配置系统参数",
+    p: { project:"M",requirement:"M",task:"M",milestone:"M",sprint:"M",wiki:"M",report:"M",user:"M",role:"M",workflow:"M",file:"M",calendar:"M",dashboard:"M",analytics:"M",discussion:"M",risk:"M",defect:"M",release:"M",okr:"M",test:"M",settings:"M",audit:"M",approval:"M",daily:"M",trash:"M" } },
+  { id: "pm", name: "项目经理", c: "#7eb8ff", desc: "管理项目内所有业务，审批需求和工时",
+    p: { project:"M",requirement:"M",task:"M",milestone:"M",sprint:"M",wiki:"M",report:"M",user:"R",role:"R",workflow:"M",file:"M",calendar:"R",dashboard:"R",analytics:"R",discussion:"M",risk:"M",defect:"M",release:"M",okr:"M",test:"M",settings:"R",audit:"R",approval:"M",daily:"M",trash:"M" } },
+  { id: "dev", name: "开发工程师", c: "#4ecca3", desc: "执行任务、填报工时、参与讨论",
+    p: { project:"R",requirement:"R",task:"M",milestone:"R",sprint:"R",wiki:"M",report:"-",user:"R",role:"R",workflow:"R",file:"M",calendar:"R",dashboard:"R",analytics:"-",discussion:"M",risk:"R",defect:"R",release:"R",okr:"R",test:"R",settings:"R",audit:"-",approval:"-",daily:"M",trash:"R" } },
+  { id: "tester", name: "测试工程师", c: "#ffd93d", desc: "管理测试用例、执行测试、提交缺陷",
+    p: { project:"R",requirement:"R",task:"R",milestone:"R",sprint:"R",wiki:"R",report:"-",user:"R",role:"R",workflow:"R",file:"M",calendar:"R",dashboard:"R",analytics:"-",discussion:"M",risk:"R",defect:"M",release:"R",okr:"R",test:"M",settings:"R",audit:"-",approval:"-",daily:"M",trash:"-" } },
+  { id: "observer", name: "观察者", c: "#8b9dc3", desc: "只读权限，查看所有模块数据",
+    p: { project:"R",requirement:"R",task:"R",milestone:"R",sprint:"R",wiki:"R",report:"R",user:"R",role:"R",workflow:"R",file:"R",calendar:"R",dashboard:"R",analytics:"R",discussion:"R",risk:"R",defect:"R",release:"R",okr:"R",test:"R",settings:"R",audit:"R",approval:"R",daily:"R",trash:"R" } }
+];
+
+var PLABELS = {
+  project:"项目",requirement:"需求",task:"任务",milestone:"里程碑",sprint:"Sprint",
+  wiki:"Wiki",report:"报表",user:"用户",role:"角色",workflow:"工作流",
+  file:"文件",calendar:"日历",dashboard:"仪表盘",analytics:"分析",discussion:"讨论",
+  risk:"风险",defect:"缺陷",release:"发布",okr:"OKR",test:"测试",
+  settings:"设置",audit:"审计",approval:"审批",daily:"日报",trash:"回收站"
+};
+
+var currentView = "modules";
+var svgEl, gEl, sim;
+
+function makeSVG() {
+  d3.select("#canvas").selectAll("*").remove();
+  svgEl = d3.select("#canvas").append("svg").attr("width", window.innerWidth).attr("height", window.innerHeight);
+  gEl = svgEl.append("g");
+  svgEl.call(d3.zoom().scaleExtent([0.15, 4]).on("zoom", function(e) { gEl.attr("transform", e.transform); }));
+
+  var defs = svgEl.append("defs");
+  var markerData = [
+    ["#7eb8ff", "arr0"], ["#4ecca3", "arr1"], ["#ff9f43", "arr2"],
+    ["#8b9dc3", "arr3"], ["#ab82ff", "arr4"], ["#ffffff", "farr"]
+  ];
+  for (var mi = 0; mi < markerData.length; mi++) {
+    var md = markerData[mi];
+    defs.append("marker")
+      .attr("id", md[1]).attr("viewBox", "0 0 12 8").attr("refX", 12).attr("refY", 4)
+      .attr("markerWidth", 10).attr("markerHeight", 7).attr("orient", "auto")
+      .append("path").attr("d", "M0,0 L12,4 L0,8 Z").attr("fill", md[0] + "66");
+  }
+}
+
+function renderModules() {
+  makeSVG();
+
+  var nodes = MODS.map(function(m) {
+    return { id: m.id, name: m.name, cat: m.cat, route: m.route, desc: m.desc, apis: m.apis, pages: m.pages };
+  });
+  var edges = LINKS.map(function(l) {
+    return { source: l.source, target: l.target, label: l.label };
+  });
+
+  var cc = {};
+  nodes.forEach(function(n) { cc[n.id] = 0; });
+  edges.forEach(function(e) { cc[e.source] = (cc[e.source] || 0) + 1; cc[e.target] = (cc[e.target] || 0) + 1; });
+  var mx = 1;
+  Object.values(cc).forEach(function(v) { if (v > mx) mx = v; });
+
+  sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(edges).id(function(d) { return d.id; }).distance(160).strength(0.4))
+    .force("charge", d3.forceManyBody().strength(function(d) { return -(300 + (cc[d.id] || 0) * 25); }))
+    .force("center", d3.forceCenter(window.innerWidth / 2, window.innerHeight / 2))
+    .force("collision", d3.forceCollide().radius(function(d) { return 70 + ((cc[d.id] || 0) / mx) * 30; }))
+    .force("x", d3.forceX(window.innerWidth / 2).strength(0.03))
+    .force("y", d3.forceY(window.innerHeight / 2).strength(0.03));
+
+  var linkG = gEl.append("g");
+  var linkLines = linkG.selectAll("line").data(edges).enter().append("line")
+    .attr("class", "link-line")
+    .attr("stroke", function(d) {
+      var sc = nodes.find(function(n) { return n.id === (d.source.id || d.source); });
+      var tc = nodes.find(function(n) { return n.id === (d.target.id || d.target); });
+      return "#8b9dc3";
+    });
+
+  var linkLabels = linkG.selectAll("text").data(edges).enter().append("text")
+    .attr("font-size", "9px").attr("fill", "rgba(255,255,255,.2)").attr("text-anchor", "middle")
+    .text(function(d) { return d.label; });
+
+  var nodeG = gEl.append("g");
+  var nodeGroups = nodeG.selectAll("g").data(nodes).enter().append("g").attr("class", "node-g")
+    .call(d3.drag()
+      .on("start", function(e, d) { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", function(e, d) { d.fx = e.x; d.fy = e.y; })
+      .on("end", function(e, d) { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; })
+    );
+
+  nodeGroups.each(function(d) {
+    var cat = CATS[d.cat];
+    var cn = cc[d.id] || 1;
+    var w = 130 + (cn / mx) * 40;
+    var h = 70 + (cn / mx) * 18;
+    d._w = w;
+    d._h = h;
+
+    var g = d3.select(this);
+    g.append("rect").attr("class", "node-rect").attr("width", w).attr("height", h)
+      .attr("fill", cat.c + "18").attr("stroke", cat.c + "80").style("--gc", cat.c);
+    g.append("text").attr("x", w / 2).attr("y", h * 0.28).attr("class", "node-icon").attr("fill", cat.c).text(cat.label.charAt(0));
+    g.append("text").attr("x", w / 2).attr("y", h * 0.52).attr("class", "node-name").text(d.name);
+    g.append("text").attr("x", w / 2).attr("y", h * 0.72).attr("class", "node-route").text(d.route);
+    g.append("text").attr("x", w / 2).attr("y", h * 0.90).attr("class", "node-cat").attr("fill", cat.c).text(cat.label);
+  });
+
+  nodeGroups.on("click", function(e, d) { e.stopPropagation(); showModuleDetail(d); })
+    .on("mouseenter", function(e, d) { highlightMod(d.id); })
+    .on("mouseleave", unhighlight);
+
+  sim.on("tick", function() {
+    linkLines
+      .attr("x1", function(d) { return d.source.x; })
+      .attr("y1", function(d) { return d.source.y; })
+      .attr("x2", function(d) { return d.target.x; })
+      .attr("y2", function(d) { return d.target.y; });
+    linkLabels
+      .attr("x", function(d) { return (d.source.x + d.target.x) / 2; })
+      .attr("y", function(d) { return (d.source.y + d.target.y) / 2; });
+    nodeGroups.attr("transform", function(d) { return "translate(" + (d.x - d._w / 2) + "," + (d.y - d._h / 2) + ")"; });
+  });
+
+  document.getElementById("stats-bar").textContent = nodes.length + " 个模块 | " + edges.length + " 条关联";
+  updateLegend("modules");
+}
+
+function highlightMod(id) {
+  var conn = {};
+  conn[id] = true;
+  LINKS.forEach(function(l) { if (l.source === id) conn[l.target] = true; if (l.target === id) conn[l.source] = true; });
+  d3.selectAll(".node-g").style("opacity", function(d) { return conn[d.id] ? 1 : 0.1; });
+  d3.selectAll(".link-line").classed("hl", function(d) { return d.source.id === id || d.target.id === id; });
+}
+
+function unhighlight() {
+  d3.selectAll(".node-g").style("opacity", 1);
+  d3.selectAll(".link-line").classed("hl", false).style("opacity", 0.2);
+}
+
+function renderFlows() {
+  makeSVG();
+  var W = window.innerWidth, H = window.innerHeight;
+  var rowH = Math.min(H * 0.22, 200);
+
+  FLOWS.forEach(function(flow, fi) {
+    var cx = (fi % 2 === 0) ? W * 0.28 : W * 0.72;
+    var cy = Math.floor(fi / 2) * (rowH + 50) + 130;
+    var boxW = 380, boxH = rowH + 30;
+
+    gEl.append("rect").attr("x", cx - boxW / 2).attr("y", cy - 50).attr("width", boxW).attr("height", boxH)
+      .attr("class", "flow-box").attr("fill", flow.c + "06").attr("stroke", flow.c + "15");
+    gEl.append("text").attr("x", cx - boxW / 2 + 16).attr("y", cy - 28)
+      .attr("class", "flow-title").attr("fill", flow.c).text(flow.name);
+
+    var sw = 100, sh = 42, gap = 24;
+    var totalW = flow.steps.length * (sw + gap) - gap;
+    var startX = cx - totalW / 2;
+
+    flow.steps.forEach(function(step, si) {
+      var sx = startX + si * (sw + gap);
+      var sg = gEl.append("g").attr("transform", "translate(" + sx + "," + cy + ")")
+        .on("click", function() { showFlowDetail(flow, si); });
+
+      sg.append("rect").attr("width", sw).attr("height", sh).attr("class", "step-rect")
+        .attr("fill", flow.c + "20").attr("stroke", flow.c + "90");
+      sg.append("text").attr("x", sw / 2).attr("y", sh * 0.4).attr("class", "step-name").text(step.n);
+      sg.append("text").attr("x", sw / 2).attr("y", sh * 0.75).attr("class", "step-status").attr("fill", flow.c).text(step.s);
+
+      if (si < flow.steps.length - 1) {
+        gEl.append("line")
+          .attr("x1", sx + sw + 2).attr("y1", cy + sh / 2)
+          .attr("x2", sx + sw + gap - 2).attr("y2", cy + sh / 2)
+          .attr("class", "flow-arrow-line").attr("stroke", flow.c).attr("marker-end", "url(#farr)");
+      }
+    });
+
+    if (flow.branches && flow.branches.length > 0) {
+      flow.branches.forEach(function(b) {
+        var fx = startX + b.f * (sw + gap) + sw / 2;
+        gEl.append("text").attr("x", fx).attr("y", cy - 12)
+          .attr("font-size", "10px").attr("fill", flow.c + "bb").text(b.l);
+      });
+    }
+
+    var extraX = startX + flow.steps.length * (sw + gap) + 20;
+    if (flow.extra) {
+      flow.extra.forEach(function(ex) {
+        gEl.append("rect").attr("x", extraX).attr("y", cy).attr("width", sw).attr("height", sh).attr("rx", 10)
+          .attr("fill", "#ff6b6b18").attr("stroke", "#ff6b6b70");
+        gEl.append("text").attr("x", extraX + sw / 2).attr("y", cy + sh * 0.4)
+          .attr("font-size", "13px").attr("font-weight", 600).attr("fill", "#e0e6f0").attr("text-anchor", "middle").text(ex.n);
+        gEl.append("text").attr("x", extraX + sw / 2).attr("y", cy + sh * 0.75)
+          .attr("font-size", "10px").attr("fill", "#ff6b6b").attr("text-anchor", "middle").text(ex.s);
+        extraX += sw + gap;
+      });
+    }
+    if (flow.reject) {
+      gEl.append("rect").attr("x", extraX).attr("y", cy).attr("width", sw).attr("height", sh).attr("rx", 10)
+        .attr("fill", "#ff6b6b18").attr("stroke", "#ff6b6b70");
+      gEl.append("text").attr("x", extraX + sw / 2).attr("y", cy + sh * 0.4)
+        .attr("font-size", "13px").attr("font-weight", 600).attr("fill", "#e0e6f0").attr("text-anchor", "middle").text(flow.reject.n);
+      gEl.append("text").attr("x", extraX + sw / 2).attr("y", cy + sh * 0.75)
+        .attr("font-size", "10px").attr("fill", "#ff6b6b").attr("text-anchor", "middle").text(flow.reject.s);
+    }
+    if (flow.rollback) {
+      gEl.append("rect").attr("x", extraX).attr("y", cy).attr("width", sw).attr("height", sh).attr("rx", 10)
+        .attr("fill", "#ffd93d18").attr("stroke", "#ffd93d70");
+      gEl.append("text").attr("x", extraX + sw / 2).attr("y", cy + sh * 0.4)
+        .attr("font-size", "13px").attr("font-weight", 600).attr("fill", "#e0e6f0").attr("text-anchor", "middle").text(flow.rollback.n);
+      gEl.append("text").attr("x", extraX + sw / 2).attr("y", cy + sh * 0.75)
+        .attr("font-size", "10px").attr("fill", "#ffd93d").attr("text-anchor", "middle").text(flow.rollback.s);
+    }
+  });
+
+  document.getElementById("stats-bar").textContent = FLOWS.length + " 个业务流程 | " + FLOWS.reduce(function(s, f) { return s + f.steps.length; }, 0) + " 个状态节点";
+  updateLegend("flows");
+}
+
+function renderRoles() {
+  makeSVG();
+  var W = window.innerWidth;
+  var pkeys = Object.keys(PLABELS);
+  var cw = 56, ch = 32, lw = 90, hh = 36, rw = 90;
+  var sx = Math.max(60, (W - (lw + ROLES.length * rw)) / 2);
+  var sy = 110;
+
+  gEl.append("text").attr("x", W / 2).attr("y", 60)
+    .attr("font-size", "18px").attr("font-weight", 800).attr("fill", "#7eb8ff").attr("text-anchor", "middle")
+    .text("角色权限矩阵 - RBAC 权限体系");
+  gEl.append("text").attr("x", W / 2).attr("y", 84)
+    .attr("font-size", "12px").attr("fill", "#5a7a9a").attr("text-anchor", "middle")
+    .text("M = 管理权限 | R = 只读权限 | - = 无权限");
+
+  var gg = gEl.append("g").attr("transform", "translate(" + sx + "," + sy + ")");
+  gg.append("text").attr("x", lw / 2).attr("y", hh / 2 + 4)
+    .attr("font-size", "10px").attr("fill", "#5a7a9a").attr("text-anchor", "middle").attr("font-weight", 600).text("模块");
+  ROLES.forEach(function(r, i) {
+    gg.append("text").attr("x", lw + i * rw + rw / 2).attr("y", hh / 2 + 4)
+      .attr("font-size", "11px").attr("fill", r.c).attr("text-anchor", "middle").attr("font-weight", 700).text(r.name);
+  });
+
+  pkeys.forEach(function(pk, pi) {
+    var py = hh + pi * (ch + 3);
+    gg.append("rect").attr("x", 0).attr("y", py).attr("width", lw).attr("height", ch).attr("rx", 5)
+      .attr("fill", "rgba(255,255,255,.03)");
+    gg.append("text").attr("x", lw / 2).attr("y", py + ch / 2 + 3)
+      .attr("font-size", "10px").attr("fill", "#8aa").attr("text-anchor", "middle").text(PLABELS[pk]);
+
+    ROLES.forEach(function(r, ri) {
+      var rx = lw + ri * rw;
+      var perm = r.p[pk] || "-";
+      var bg = perm === "M" ? "rgba(78,204,163,.12)" : perm === "R" ? "rgba(255,183,77,.08)" : "rgba(255,255,255,.02)";
+      var fc = perm === "M" ? "#4ecca3" : perm === "R" ? "#ffb74d" : "#444";
+      var txt = perm === "M" ? "管理" : perm === "R" ? "只读" : "-";
+      gg.append("rect").attr("x", rx).attr("y", py).attr("width", rw).attr("height", ch).attr("rx", 5)
+        .attr("class", "perm-cell-rect").attr("fill", bg).attr("stroke", fc + "30");
+      gg.append("text").attr("x", rx + rw / 2).attr("y", py + ch / 2 + 3)
+        .attr("font-size", "10px").attr("fill", fc).attr("text-anchor", "middle").attr("font-weight", 700).text(txt);
+    });
+  });
+
+  var mb = sy + hh + pkeys.length * (ch + 3) + 40;
+  var cardW = 180, cardH = 100;
+  var totalCardW = ROLES.length * cardW;
+  var cardGap = (W - totalCardW) / (ROLES.length + 1);
+
+  ROLES.forEach(function(r, ri) {
+    var rx = cardGap + ri * (cardW + cardGap);
+    var cg = gEl.append("g").attr("transform", "translate(" + rx + "," + mb + ")")
+      .attr("class", "role-card-rect").on("click", function() { showRoleDetail(r); });
+    cg.append("rect").attr("width", cardW).attr("height", cardH).attr("rx", 14)
+      .attr("fill", r.c + "12").attr("stroke", r.c + "40");
+    cg.append("text").attr("x", cardW / 2).attr("y", 30)
+      .attr("font-size", "14px").attr("font-weight", 700).attr("fill", r.c).attr("text-anchor", "middle").text(r.name);
+    var mc = Object.values(r.p).filter(function(x) { return x === "M"; }).length;
+    var rc = Object.values(r.p).filter(function(x) { return x === "R"; }).length;
+    cg.append("text").attr("x", cardW / 2).attr("y", 55)
+      .attr("font-size", "11px").attr("fill", "rgba(255,255,255,.4)").attr("text-anchor", "middle")
+      .text("管理 " + mc + " 模块 | 只读 " + rc + " 模块");
+    cg.append("text").attr("x", cardW / 2).attr("y", 78)
+      .attr("font-size", "11px").attr("fill", "#7a8a9a").attr("text-anchor", "middle")
+      .text(r.desc.substring(0, 18) + (r.desc.length > 18 ? "..." : ""));
+  });
+
+  document.getElementById("stats-bar").textContent = ROLES.length + " 个角色 | " + pkeys.length + " 个权限模块";
+  updateLegend("roles");
+}
+
+function showModuleDetail(m) {
+  var cat = CATS[m.cat];
+  var rels = LINKS.filter(function(l) { return l.source === m.id || l.target === m.id; }).map(function(l) {
+    var oid = l.source === m.id ? l.target : l.source;
+    var om = MODS.find(function(x) { return x.id === oid; });
+    return om ? { mod: om, dir: l.source === m.id ? " ->" : "<- ", label: l.label } : null;
+  }).filter(Boolean);
+
+  var html = '<div class="dt" style="color:' + cat.c + '">' + m.name + '</div>' +
+    '<div class="dtag" style="background:' + cat.c + '18;color:' + cat.c + '">' + cat.label + '</div>' +
+    '<p class="ddesc">' + m.desc + '</p>' +
+    '<div class="dsec">API 接口 (' + m.apis.length + ')</div>';
+  m.apis.forEach(function(a) {
+    var mt = a.split(" ")[0];
+    var cl = mt === "GET" ? "mget" : mt === "POST" ? "mpost" : mt === "PUT" ? "mput" : "mdel";
+    html += '<div class="api-i"><span class="api-m ' + cl + '">' + mt + '</span>' + a.substring(mt.length) + '</div>';
+  });
+  html += '<div class="dsec">前端页面 (' + m.pages.length + ')</div>';
+  m.pages.forEach(function(p) { html += '<div class="api-i" style="color:#8aa">' + p + '</div>'; });
+  html += '<div class="dsec">关联模块 (' + rels.length + ')</div>';
+  rels.forEach(function(r) {
+    var rc = CATS[r.mod.cat];
+    html += '<div class="rel-i"><span style="color:' + rc.c + ';font-weight:600">' + r.mod.name + '</span><span style="color:#4a6a8a;margin-left:auto">' + r.dir + '</span><span style="font-size:11px;color:#6a8">' + r.label + '</span></div>';
+  });
+  document.getElementById("detail-content").innerHTML = html;
+  document.getElementById("detail-panel").classList.add("open");
+}
+
+function showFlowDetail(flow, si) {
+  var s = flow.steps[si];
+  var html = '<div class="dt" style="color:' + flow.c + '">' + flow.name + '</div>' +
+    '<div class="dtag" style="background:' + flow.c + '18;color:' + flow.c + '">当前步骤：' + s.n + '（' + s.s + '）</div>' +
+    '<div class="dsec">完整流程步骤</div>';
+  flow.steps.forEach(function(st, i) {
+    html += '<div class="fs-i">' +
+      '<div class="sn" style="background:' + (i === si ? flow.c : flow.c + '25') + ';color:' + (i === si ? '#fff' : flow.c) + '">' + (i + 1) + '</div>' +
+      '<span style="flex:1;font-weight:' + (i === si ? 700 : 400) + ';color:' + (i === si ? '#fff' : '#aaa') + '">' + st.n + '</span>' +
+      '<span class="ss" style="background:' + flow.c + '15;color:' + flow.c + '">' + st.s + '</span></div>';
+    if (i < flow.steps.length - 1) html += '<div style="text-align:center;color:#4a6a8a;margin:4px 0">|</div>';
+  });
+  if (flow.branches && flow.branches.length > 0) {
+    html += '<div class="dsec">分支路径</div>';
+    flow.branches.forEach(function(b) {
+      html += '<div class="fs-i"><span style="color:#ff9f43">*</span><span>从「' + flow.steps[b.f].n + '」' + b.l + '</span></div>';
+    });
+  }
+  if (flow.reject) {
+    html += '<div class="dsec">异常路径</div><div class="fs-i"><span style="color:#ff6b6b">X</span><span>' + flow.reject.n + '（' + flow.reject.s + '）</span></div>';
+  }
+  document.getElementById("detail-content").innerHTML = html;
+  document.getElementById("detail-panel").classList.add("open");
+}
+
+function showRoleDetail(role) {
+  var pkeys = Object.keys(PLABELS);
+  var html = '<div class="dt" style="color:' + role.c + '">' + role.name + '</div>' +
+    '<div class="dtag" style="background:' + role.c + '18;color:' + role.c + '">角色权限</div>' +
+    '<p class="ddesc">' + role.desc + '</p>' +
+    '<div class="dsec">权限详情（' + pkeys.length + ' 个模块）</div>' +
+    '<div style="font-size:11px;color:#8aa;margin-bottom:8px">M = 管理权限 | R = 只读权限 | - = 无权限</div>';
+  pkeys.forEach(function(pk) {
+    var perm = role.p[pk] || "-";
+    var fc = perm === "M" ? "#4ecca3" : perm === "R" ? "#ffb74d" : "#555";
+    var txt = perm === "M" ? "管理" : perm === "R" ? "只读" : "-";
+    html += '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px">' +
+      '<span style="width:70px;color:#8aa">' + PLABELS[pk] + '</span>' +
+      '<span style="color:' + fc + ';font-weight:700">' + txt + '</span></div>';
+  });
+  document.getElementById("detail-content").innerHTML = html;
+  document.getElementById("detail-panel").classList.add("open");
+}
+
+function closePanel() { document.getElementById("detail-panel").classList.remove("open"); }
+
+document.querySelectorAll(".view-tab").forEach(function(tab) {
+  tab.addEventListener("click", function() {
+    currentView = tab.dataset.view;
+    document.querySelectorAll(".view-tab").forEach(function(t) { t.classList.toggle("active", t === tab); });
+    closePanel();
+    if (currentView === "modules") renderModules();
+    else if (currentView === "flows") renderFlows();
+    else renderRoles();
+  });
+});
+
+document.getElementById("search-box").addEventListener("input", function(e) {
+  var q = e.target.value.toLowerCase();
+  if (!q) { unhighlight(); return; }
+  if (currentView === "modules") {
+    var matched = {};
+    MODS.forEach(function(m) {
+      if (m.name.toLowerCase().indexOf(q) >= 0 || m.route.toLowerCase().indexOf(q) >= 0 || m.desc.toLowerCase().indexOf(q) >= 0) {
+        matched[m.id] = true;
+      }
+    });
+    d3.selectAll(".node-g").style("opacity", function(d) { return matched[d.id] ? 1 : 0.08; });
+  }
+});
+
+function zoomIn() { if (svgEl) svgEl.transition().duration(300).call(d3.zoom().scaleBy, 1.35); }
+function zoomOut() { if (svgEl) svgEl.transition().duration(300).call(d3.zoom().scaleBy, 0.7); }
+function resetZoom() { if (svgEl) svgEl.transition().duration(500).call(d3.zoom().transform, d3.zoomIdentity); }
+
+function updateLegend(view) {
+  var leg = document.getElementById("legend");
+  var html = "";
+  if (view === "modules") {
+    html += '<h3>架构分层</h3>';
+    Object.keys(CATS).forEach(function(k) {
+      html += '<div class="li"><span class="ld" style="background:' + CATS[k].c + '"></span>' + CATS[k].label + '</div>';
+    });
+    html += '<h3 style="margin-top:12px">关联类型</h3>';
+    html += '<div class="li"><span class="ll" style="background:#7eb8ff"></span>包含</div>';
+    html += '<div class="li"><span class="ll" style="background:#4ecca3"></span>拆分</div>';
+    html += '<div class="li"><span class="ll" style="background:#ff9f43"></span>流程</div>';
+    html += '<div class="li"><span class="ll" style="background:#8b9dc3"></span>引用</div>';
+    html += '<div class="li"><span class="ll" style="background:#ab82ff"></span>配置</div>';
+  } else if (view === "flows") {
+    html += '<h3>业务流程</h3>';
+    FLOWS.forEach(function(f) {
+      html += '<div class="li"><span class="ld" style="background:' + f.c + '"></span>' + f.name + '</div>';
+    });
+  } else {
+    html += '<h3>角色列表</h3>';
+    ROLES.forEach(function(r) {
+      html += '<div class="li"><span class="ld" style="background:' + r.c + '"></span>' + r.name + '</div>';
+    });
+  }
+  leg.innerHTML = html;
+}
+
+renderModules();
+</script>
+</body>
+</html>

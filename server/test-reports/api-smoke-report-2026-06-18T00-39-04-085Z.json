@@ -1,0 +1,2103 @@
+{
+  "title": "项目管理器 API 冒烟测试报告",
+  "generatedAt": "2026-06-18T00:39:03.988Z",
+  "environment": "development",
+  "totalDuration": 3479,
+  "summary": {
+    "total": 85,
+    "passed": 74,
+    "failed": 0,
+    "skipped": 11,
+    "errors": 0,
+    "passRate": "87%"
+  },
+  "byModule": {
+    "系统": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "认证": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "仪表盘": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "项目管理": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "任务管理": {
+      "total": 5,
+      "passed": 3,
+      "failed": 0,
+      "passRate": "60%"
+    },
+    "需求管理": {
+      "total": 4,
+      "passed": 3,
+      "failed": 0,
+      "passRate": "75%"
+    },
+    "Sprint": {
+      "total": 3,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "67%"
+    },
+    "里程碑": {
+      "total": 3,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "33%"
+    },
+    "用户管理": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "通知": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "日历": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "文件管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "Epic": {
+      "total": 2,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "50%"
+    },
+    "工作流": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "团队管理": {
+      "total": 2,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "50%"
+    },
+    "部门管理": {
+      "total": 2,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "50%"
+    },
+    "角色权限": {
+      "total": 3,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "67%"
+    },
+    "报告管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "工时管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "Wiki": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "讨论": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "标签管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "预算管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "风险管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "缺陷管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "发布管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "日报": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "OKR": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "审计日志": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "模板管理": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "用户偏好": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "方案管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "自定义字段": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "保存视图": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "回收站": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "搜索": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "数据分析": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "备份管理": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "审批": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "自动化规则": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "资源负载": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "API Key": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "集成配置": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "邮件配置": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "OAuth": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "跨项目": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "基线管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "测试管理": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passRate": "100%"
+    },
+    "Webhook": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0%"
+    }
+  },
+  "byMethod": {
+    "GET": {
+      "total": 79,
+      "passed": 71,
+      "failed": 0
+    },
+    "POST": {
+      "total": 4,
+      "passed": 3,
+      "failed": 0
+    },
+    "PUT": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0
+    }
+  },
+  "performance": {
+    "avgDuration": 47,
+    "minDuration": 3,
+    "maxDuration": 2517,
+    "p50": 11,
+    "p95": 38,
+    "p99": 2517,
+    "slowestEndpoints": [
+      {
+        "id": "dashboard-overview",
+        "path": "GET /dashboard/overview",
+        "duration": 2517
+      },
+      {
+        "id": "auth-login",
+        "path": "POST /auth/login",
+        "duration": 77
+      },
+      {
+        "id": "system-health",
+        "path": "GET /system/health",
+        "duration": 58
+      },
+      {
+        "id": "users-monthly-goals",
+        "path": "GET /users/monthly-goals",
+        "duration": 38
+      },
+      {
+        "id": "dashboard-portfolio",
+        "path": "GET /dashboard/portfolio",
+        "duration": 28
+      },
+      {
+        "id": "projects-create",
+        "path": "POST /projects",
+        "duration": 22
+      },
+      {
+        "id": "system-roles-list",
+        "path": "GET /system-roles",
+        "duration": 21
+      },
+      {
+        "id": "cross-project",
+        "path": "GET /cross-project/tasks",
+        "duration": 18
+      },
+      {
+        "id": "projects-dashboard",
+        "path": "GET /projects/:projectId/dashboard",
+        "duration": 17
+      },
+      {
+        "id": "departments-list",
+        "path": "GET /departments",
+        "duration": 16
+      }
+    ]
+  },
+  "results": [
+    {
+      "endpoint": {
+        "id": "health-check",
+        "module": "系统",
+        "description": "健康检查",
+        "method": "GET",
+        "path": "/health",
+        "requiresAuth": false,
+        "tags": [
+          "system",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 3,
+      "timestamp": "2026-06-18T00:39:00.506Z",
+      "statusCode": 200,
+      "responseSize": 54
+    },
+    {
+      "endpoint": {
+        "id": "system-health",
+        "module": "系统",
+        "description": "系统详细健康状态",
+        "method": "GET",
+        "path": "/system/health",
+        "requiresAuth": true,
+        "tags": [
+          "system",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 58,
+      "timestamp": "2026-06-18T00:39:00.509Z",
+      "statusCode": 200,
+      "responseSize": 375
+    },
+    {
+      "endpoint": {
+        "id": "auth-login",
+        "module": "认证",
+        "description": "用户登录",
+        "method": "POST",
+        "path": "/auth/login",
+        "requiresAuth": false,
+        "expectedStatus": 200,
+        "tags": [
+          "auth",
+          "write"
+        ]
+      },
+      "status": "pass",
+      "duration": 77,
+      "timestamp": "2026-06-18T00:39:00.567Z",
+      "statusCode": 200,
+      "responseSize": 431
+    },
+    {
+      "endpoint": {
+        "id": "auth-me",
+        "module": "认证",
+        "description": "获取当前用户信息",
+        "method": "GET",
+        "path": "/auth/me",
+        "requiresAuth": true,
+        "tags": [
+          "auth",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-18T00:39:00.644Z",
+      "statusCode": 200,
+      "responseSize": 199
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-overview",
+        "module": "仪表盘",
+        "description": "全局概览",
+        "method": "GET",
+        "path": "/dashboard/overview",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 2517,
+      "timestamp": "2026-06-18T00:39:00.650Z",
+      "statusCode": 200,
+      "responseSize": 1851
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-portfolio",
+        "module": "仪表盘",
+        "description": "多项目组合视图",
+        "method": "GET",
+        "path": "/dashboard/portfolio",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 28,
+      "timestamp": "2026-06-18T00:39:03.168Z",
+      "statusCode": 200,
+      "responseSize": 5434
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-activity",
+        "module": "仪表盘",
+        "description": "最近活动流",
+        "method": "GET",
+        "path": "/dashboard/activity",
+        "requiresAuth": true,
+        "queryParams": {
+          "limit": "10"
+        },
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.197Z",
+      "statusCode": 200,
+      "responseSize": 2007
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-weekly-summary",
+        "module": "仪表盘",
+        "description": "本周工作摘要",
+        "method": "GET",
+        "path": "/dashboard/weekly-summary",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.209Z",
+      "statusCode": 200,
+      "responseSize": 226
+    },
+    {
+      "endpoint": {
+        "id": "projects-list",
+        "module": "项目管理",
+        "description": "获取项目列表",
+        "method": "GET",
+        "path": "/projects",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 11,
+      "timestamp": "2026-06-18T00:39:03.218Z",
+      "statusCode": 200,
+      "responseSize": 6450
+    },
+    {
+      "endpoint": {
+        "id": "projects-detail",
+        "module": "项目管理",
+        "description": "获取项目详情",
+        "method": "GET",
+        "path": "/projects/:projectId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 12,
+      "timestamp": "2026-06-18T00:39:03.229Z",
+      "statusCode": 200,
+      "responseSize": 718
+    },
+    {
+      "endpoint": {
+        "id": "projects-create",
+        "module": "项目管理",
+        "description": "创建项目",
+        "method": "POST",
+        "path": "/projects",
+        "requiresAuth": true,
+        "expectedStatus": 201,
+        "body": {
+          "name": "API测试项目_1781743139963",
+          "description": "API冒烟测试自动创建"
+        },
+        "tags": [
+          "projects",
+          "write"
+        ],
+        "destructive": true
+      },
+      "status": "pass",
+      "duration": 22,
+      "timestamp": "2026-06-18T00:39:03.241Z",
+      "statusCode": 201,
+      "responseSize": 604
+    },
+    {
+      "endpoint": {
+        "id": "projects-dashboard",
+        "module": "项目管理",
+        "description": "项目仪表盘",
+        "method": "GET",
+        "path": "/projects/:projectId/dashboard",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 17,
+      "timestamp": "2026-06-18T00:39:03.264Z",
+      "statusCode": 200,
+      "responseSize": 1548
+    },
+    {
+      "endpoint": {
+        "id": "projects-activity",
+        "module": "项目管理",
+        "description": "项目活动流",
+        "method": "GET",
+        "path": "/projects/:projectId/activity",
+        "requiresAuth": true,
+        "pathParams": {},
+        "queryParams": {
+          "limit": "10"
+        },
+        "tags": [
+          "projects",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-18T00:39:03.281Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "tasks-list",
+        "module": "任务管理",
+        "description": "获取项目任务列表",
+        "method": "GET",
+        "path": "/projects/:projectId/tasks",
+        "requiresAuth": true,
+        "pathParams": {},
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.287Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "tasks-global",
+        "module": "任务管理",
+        "description": "全局任务列表",
+        "method": "GET",
+        "path": "/tasks",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 11,
+      "timestamp": "2026-06-18T00:39:03.296Z",
+      "statusCode": 200,
+      "responseSize": 13190
+    },
+    {
+      "endpoint": {
+        "id": "tasks-detail",
+        "module": "任务管理",
+        "description": "获取任务详情",
+        "method": "GET",
+        "path": "/tasks/:taskId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.307Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "tasks-create",
+        "module": "任务管理",
+        "description": "创建任务",
+        "method": "POST",
+        "path": "/projects/:projectId/tasks",
+        "requiresAuth": true,
+        "expectedStatus": 201,
+        "pathParams": {},
+        "tags": [
+          "tasks",
+          "write"
+        ],
+        "destructive": true
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.307Z",
+      "statusCode": 201,
+      "responseSize": 762
+    },
+    {
+      "endpoint": {
+        "id": "tasks-activity",
+        "module": "任务管理",
+        "description": "获取任务活动日志",
+        "method": "GET",
+        "path": "/tasks/:taskId/activity",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tasks",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.320Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "requirements-list",
+        "module": "需求管理",
+        "description": "获取项目需求列表",
+        "method": "GET",
+        "path": "/projects/:projectId/requirements",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 7,
+      "timestamp": "2026-06-18T00:39:03.320Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "requirements-detail",
+        "module": "需求管理",
+        "description": "获取需求详情",
+        "method": "GET",
+        "path": "/requirements/:requirementId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.327Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "requirements-tree",
+        "module": "需求管理",
+        "description": "获取项目需求树",
+        "method": "GET",
+        "path": "/projects/:projectId/requirements-tree",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 7,
+      "timestamp": "2026-06-18T00:39:03.327Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "requirements-pending",
+        "module": "需求管理",
+        "description": "获取待审核需求",
+        "method": "GET",
+        "path": "/requirements/pending",
+        "requiresAuth": true,
+        "tags": [
+          "requirements",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 8,
+      "timestamp": "2026-06-18T00:39:03.334Z",
+      "statusCode": 200,
+      "responseSize": 2237
+    },
+    {
+      "endpoint": {
+        "id": "sprints-list",
+        "module": "Sprint",
+        "description": "获取项目 Sprint 列表",
+        "method": "GET",
+        "path": "/projects/:projectId/sprints",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "sprints",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.342Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "sprints-detail",
+        "module": "Sprint",
+        "description": "获取 Sprint 详情",
+        "method": "GET",
+        "path": "/sprints/:sprintId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "sprints",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.351Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "sprints-velocity",
+        "module": "Sprint",
+        "description": "获取项目速度数据",
+        "method": "GET",
+        "path": "/projects/:projectId/velocity",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "sprints",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 8,
+      "timestamp": "2026-06-18T00:39:03.351Z",
+      "statusCode": 200,
+      "responseSize": 90
+    },
+    {
+      "endpoint": {
+        "id": "milestones-list",
+        "module": "里程碑",
+        "description": "获取里程碑列表",
+        "method": "GET",
+        "path": "/projects/:projectId/milestones",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "milestones",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-18T00:39:03.359Z",
+      "statusCode": 200,
+      "responseSize": 90
+    },
+    {
+      "endpoint": {
+        "id": "milestones-detail",
+        "module": "里程碑",
+        "description": "获取里程碑详情",
+        "method": "GET",
+        "path": "/milestones/:milestoneId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "milestones",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.365Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "milestones-dependencies",
+        "module": "里程碑",
+        "description": "获取里程碑依赖关系",
+        "method": "GET",
+        "path": "/milestones/:milestoneId/dependencies",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "milestones",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.365Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "users-list",
+        "module": "用户管理",
+        "description": "获取用户列表",
+        "method": "GET",
+        "path": "/users",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "users",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.365Z",
+      "statusCode": 200,
+      "responseSize": 3813
+    },
+    {
+      "endpoint": {
+        "id": "users-profile",
+        "module": "用户管理",
+        "description": "获取当前用户完整信息",
+        "method": "GET",
+        "path": "/users/me",
+        "requiresAuth": true,
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.374Z",
+      "statusCode": 200,
+      "responseSize": 58999
+    },
+    {
+      "endpoint": {
+        "id": "users-stats",
+        "module": "用户管理",
+        "description": "获取当前用户统计数据",
+        "method": "GET",
+        "path": "/users/me/stats",
+        "requiresAuth": true,
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 7,
+      "timestamp": "2026-06-18T00:39:03.388Z",
+      "statusCode": 200,
+      "responseSize": 96
+    },
+    {
+      "endpoint": {
+        "id": "users-activity",
+        "module": "用户管理",
+        "description": "获取当前用户活动日志",
+        "method": "GET",
+        "path": "/users/me/activities",
+        "requiresAuth": true,
+        "queryParams": {
+          "limit": "10"
+        },
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 8,
+      "timestamp": "2026-06-18T00:39:03.395Z",
+      "statusCode": 200,
+      "responseSize": 3258
+    },
+    {
+      "endpoint": {
+        "id": "users-monthly-goals",
+        "module": "用户管理",
+        "description": "获取用户月度目标",
+        "method": "GET",
+        "path": "/users/monthly-goals",
+        "requiresAuth": true,
+        "tags": [
+          "users",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 38,
+      "timestamp": "2026-06-18T00:39:03.403Z",
+      "statusCode": 200,
+      "responseSize": 2503
+    },
+    {
+      "endpoint": {
+        "id": "notifications-list",
+        "module": "通知",
+        "description": "获取通知列表",
+        "method": "GET",
+        "path": "/notifications",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "notifications",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.441Z",
+      "statusCode": 200,
+      "responseSize": 114
+    },
+    {
+      "endpoint": {
+        "id": "notifications-unread-count",
+        "module": "通知",
+        "description": "获取未读通知数",
+        "method": "GET",
+        "path": "/notifications/unread-count",
+        "requiresAuth": true,
+        "tags": [
+          "notifications",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 5,
+      "timestamp": "2026-06-18T00:39:03.450Z",
+      "statusCode": 200,
+      "responseSize": 25
+    },
+    {
+      "endpoint": {
+        "id": "calendar-events",
+        "module": "日历",
+        "description": "获取日历事件",
+        "method": "GET",
+        "path": "/calendar/events",
+        "requiresAuth": true,
+        "tags": [
+          "calendar",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.455Z",
+      "statusCode": 200,
+      "responseSize": 10698
+    },
+    {
+      "endpoint": {
+        "id": "files-list",
+        "module": "文件管理",
+        "description": "获取项目文件列表",
+        "method": "GET",
+        "path": "/projects/:projectId/files",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "files",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.469Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "epics-list",
+        "module": "Epic",
+        "description": "获取项目 Epic 列表",
+        "method": "GET",
+        "path": "/projects/:projectId/epics",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "epics",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 10,
+      "timestamp": "2026-06-18T00:39:03.478Z",
+      "statusCode": 200,
+      "responseSize": 74
+    },
+    {
+      "endpoint": {
+        "id": "epics-detail",
+        "module": "Epic",
+        "description": "获取 Epic 详情",
+        "method": "GET",
+        "path": "/epics/:epicId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "epics",
+          "read"
+        ]
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.488Z",
+      "error": "动态 ID 未解析，数据库中无对应测试数据"
+    },
+    {
+      "endpoint": {
+        "id": "workflows-list",
+        "module": "工作流",
+        "description": "获取项目工作流列表",
+        "method": "GET",
+        "path": "/projects/:projectId/workflows",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "workflows",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 12,
+      "timestamp": "2026-06-18T00:39:03.488Z",
+      "statusCode": 200,
+      "responseSize": 2864
+    },
+    {
+      "endpoint": {
+        "id": "workflows-detail",
+        "module": "工作流",
+        "description": "获取工作流详情",
+        "method": "GET",
+        "path": "/workflows/:workflowId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "workflows",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 8,
+      "timestamp": "2026-06-18T00:39:03.500Z",
+      "statusCode": 200,
+      "responseSize": 2862
+    },
+    {
+      "endpoint": {
+        "id": "teams-list",
+        "module": "团队管理",
+        "description": "获取团队列表",
+        "method": "GET",
+        "path": "/teams",
+        "requiresAuth": true,
+        "tags": [
+          "teams",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.508Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "departments-list",
+        "module": "部门管理",
+        "description": "获取部门列表",
+        "method": "GET",
+        "path": "/departments",
+        "requiresAuth": true,
+        "tags": [
+          "departments",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 16,
+      "timestamp": "2026-06-18T00:39:03.521Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "roles-list",
+        "module": "角色权限",
+        "description": "获取项目角色列表",
+        "method": "GET",
+        "path": "/projects/:projectId/roles",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "roles",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 12,
+      "timestamp": "2026-06-18T00:39:03.537Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "system-roles-list",
+        "module": "角色权限",
+        "description": "获取系统角色列表",
+        "method": "GET",
+        "path": "/system-roles",
+        "requiresAuth": true,
+        "tags": [
+          "roles",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 21,
+      "timestamp": "2026-06-18T00:39:03.549Z",
+      "statusCode": 200,
+      "responseSize": 84924
+    },
+    {
+      "endpoint": {
+        "id": "reports-list",
+        "module": "报告管理",
+        "description": "获取报告列表",
+        "method": "GET",
+        "path": "/reports",
+        "requiresAuth": true,
+        "tags": [
+          "reports",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 7,
+      "timestamp": "2026-06-18T00:39:03.570Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "time-entries-list",
+        "module": "工时管理",
+        "description": "获取我的工时记录",
+        "method": "GET",
+        "path": "/my/time-entries",
+        "requiresAuth": true,
+        "tags": [
+          "time",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-18T00:39:03.577Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "wiki-list",
+        "module": "Wiki",
+        "description": "获取 Wiki 页面列表",
+        "method": "GET",
+        "path": "/projects/:projectId/wiki",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "wiki",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 11,
+      "timestamp": "2026-06-18T00:39:03.583Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "discussions-list",
+        "module": "讨论",
+        "description": "获取项目讨论列表",
+        "method": "GET",
+        "path": "/projects/:projectId/discussions",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "discussions",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.594Z",
+      "statusCode": 200,
+      "responseSize": 86
+    },
+    {
+      "endpoint": {
+        "id": "tags-list",
+        "module": "标签管理",
+        "description": "获取项目标签列表",
+        "method": "GET",
+        "path": "/projects/:projectId/tags",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tags",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.608Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "budgets-list",
+        "module": "预算管理",
+        "description": "获取项目预算",
+        "method": "GET",
+        "path": "/projects/:projectId/budget",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "budgets",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.617Z",
+      "statusCode": 200,
+      "responseSize": 223
+    },
+    {
+      "endpoint": {
+        "id": "risks-list",
+        "module": "风险管理",
+        "description": "获取风险列表",
+        "method": "GET",
+        "path": "/projects/:projectId/risks",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "risks",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 12,
+      "timestamp": "2026-06-18T00:39:03.626Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "defects-list",
+        "module": "缺陷管理",
+        "description": "获取缺陷列表",
+        "method": "GET",
+        "path": "/projects/:projectId/defects",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "defects",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.638Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "releases-list",
+        "module": "发布管理",
+        "description": "获取发布列表",
+        "method": "GET",
+        "path": "/projects/:projectId/releases",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "releases",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.652Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "daily-reports-list",
+        "module": "日报",
+        "description": "获取日报列表",
+        "method": "GET",
+        "path": "/daily-reports",
+        "requiresAuth": true,
+        "tags": [
+          "daily-reports",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 15,
+      "timestamp": "2026-06-18T00:39:03.666Z",
+      "statusCode": 200,
+      "responseSize": 16780
+    },
+    {
+      "endpoint": {
+        "id": "objectives-list",
+        "module": "OKR",
+        "description": "获取目标列表",
+        "method": "GET",
+        "path": "/objectives",
+        "requiresAuth": true,
+        "tags": [
+          "okr",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.681Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "audit-logs-list",
+        "module": "审计日志",
+        "description": "获取审计日志列表",
+        "method": "GET",
+        "path": "/audit-logs",
+        "requiresAuth": true,
+        "queryParams": {
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "audit",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.694Z",
+      "statusCode": 200,
+      "responseSize": 13031
+    },
+    {
+      "endpoint": {
+        "id": "templates-list",
+        "module": "模板管理",
+        "description": "获取模板列表",
+        "method": "GET",
+        "path": "/templates",
+        "requiresAuth": true,
+        "tags": [
+          "templates",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 10,
+      "timestamp": "2026-06-18T00:39:03.707Z",
+      "statusCode": 200,
+      "responseSize": 1042
+    },
+    {
+      "endpoint": {
+        "id": "project-templates-list",
+        "module": "模板管理",
+        "description": "获取项目模板列表",
+        "method": "GET",
+        "path": "/project-templates",
+        "requiresAuth": true,
+        "tags": [
+          "templates",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 12,
+      "timestamp": "2026-06-18T00:39:03.717Z",
+      "statusCode": 200,
+      "responseSize": 2145
+    },
+    {
+      "endpoint": {
+        "id": "task-templates-list",
+        "module": "模板管理",
+        "description": "获取任务模板列表",
+        "method": "GET",
+        "path": "/task-templates",
+        "requiresAuth": true,
+        "tags": [
+          "templates",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.729Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "preferences-get",
+        "module": "用户偏好",
+        "description": "获取用户偏好设置",
+        "method": "GET",
+        "path": "/users/me/preferences",
+        "requiresAuth": true,
+        "tags": [
+          "preferences",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.743Z",
+      "statusCode": 200,
+      "responseSize": 201
+    },
+    {
+      "endpoint": {
+        "id": "schemes-list",
+        "module": "方案管理",
+        "description": "获取项目方案列表",
+        "method": "GET",
+        "path": "/projects/:projectId/schemes",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "schemes",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 16,
+      "timestamp": "2026-06-18T00:39:03.752Z",
+      "statusCode": 200,
+      "responseSize": 84
+    },
+    {
+      "endpoint": {
+        "id": "custom-fields-list",
+        "module": "自定义字段",
+        "description": "获取项目自定义字段列表",
+        "method": "GET",
+        "path": "/projects/:projectId/custom-fields",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "custom-fields",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.768Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "saved-views-list",
+        "module": "保存视图",
+        "description": "获取保存视图列表",
+        "method": "GET",
+        "path": "/saved-views",
+        "requiresAuth": true,
+        "tags": [
+          "saved-views",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.781Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "trash-list",
+        "module": "回收站",
+        "description": "获取回收站列表",
+        "method": "GET",
+        "path": "/trash",
+        "requiresAuth": true,
+        "tags": [
+          "trash",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 12,
+      "timestamp": "2026-06-18T00:39:03.795Z",
+      "statusCode": 200,
+      "responseSize": 766
+    },
+    {
+      "endpoint": {
+        "id": "search-global",
+        "module": "搜索",
+        "description": "全局搜索",
+        "method": "GET",
+        "path": "/search",
+        "requiresAuth": true,
+        "queryParams": {
+          "q": "test",
+          "page": "1",
+          "pageSize": "10"
+        },
+        "tags": [
+          "search",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 13,
+      "timestamp": "2026-06-18T00:39:03.807Z",
+      "statusCode": 200,
+      "responseSize": 122
+    },
+    {
+      "endpoint": {
+        "id": "analytics-overview",
+        "module": "数据分析",
+        "description": "分析摘要",
+        "method": "GET",
+        "path": "/analytics/summary",
+        "requiresAuth": true,
+        "tags": [
+          "analytics",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 10,
+      "timestamp": "2026-06-18T00:39:03.820Z",
+      "statusCode": 200,
+      "responseSize": 143
+    },
+    {
+      "endpoint": {
+        "id": "backup-list",
+        "module": "备份管理",
+        "description": "获取系统备份列表",
+        "method": "GET",
+        "path": "/system/backup",
+        "requiresAuth": true,
+        "tags": [
+          "backup",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "pass",
+      "duration": 10,
+      "timestamp": "2026-06-18T00:39:03.830Z",
+      "statusCode": 200,
+      "responseSize": 2625
+    },
+    {
+      "endpoint": {
+        "id": "backup-schedule-get",
+        "module": "备份管理",
+        "description": "获取备份计划",
+        "method": "GET",
+        "path": "/admin/backup-schedule",
+        "requiresAuth": true,
+        "tags": [
+          "backup",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "pass",
+      "duration": 11,
+      "timestamp": "2026-06-18T00:39:03.840Z",
+      "statusCode": 200,
+      "responseSize": 88
+    },
+    {
+      "endpoint": {
+        "id": "approvals-list",
+        "module": "审批",
+        "description": "获取审批列表",
+        "method": "GET",
+        "path": "/approvals",
+        "requiresAuth": true,
+        "tags": [
+          "approvals",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 15,
+      "timestamp": "2026-06-18T00:39:03.851Z",
+      "statusCode": 200,
+      "responseSize": 674
+    },
+    {
+      "endpoint": {
+        "id": "approval-records-list",
+        "module": "审批",
+        "description": "获取审批记录列表",
+        "method": "GET",
+        "path": "/approval-records",
+        "requiresAuth": true,
+        "tags": [
+          "approvals",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 15,
+      "timestamp": "2026-06-18T00:39:03.866Z",
+      "statusCode": 200,
+      "responseSize": 1617
+    },
+    {
+      "endpoint": {
+        "id": "automation-rules-list",
+        "module": "自动化规则",
+        "description": "获取自动化规则列表",
+        "method": "GET",
+        "path": "/automation-rules",
+        "requiresAuth": true,
+        "tags": [
+          "automation",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.881Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "resource-load",
+        "module": "资源负载",
+        "description": "获取项目资源负载数据",
+        "method": "GET",
+        "path": "/projects/:projectId/resource-load",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "resource",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-18T00:39:03.890Z",
+      "statusCode": 200,
+      "responseSize": 53
+    },
+    {
+      "endpoint": {
+        "id": "api-keys-list",
+        "module": "API Key",
+        "description": "获取 API Key 列表",
+        "method": "GET",
+        "path": "/users/me/api-keys",
+        "requiresAuth": true,
+        "tags": [
+          "api-keys",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.896Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "integrations-list",
+        "module": "集成配置",
+        "description": "获取集成配置列表",
+        "method": "GET",
+        "path": "/projects/:projectId/integrations",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "integrations",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 6,
+      "timestamp": "2026-06-18T00:39:03.905Z",
+      "statusCode": 200,
+      "responseSize": 3835
+    },
+    {
+      "endpoint": {
+        "id": "smtp-config-get",
+        "module": "邮件配置",
+        "description": "获取 SMTP 配置",
+        "method": "GET",
+        "path": "/admin/smtp-config",
+        "requiresAuth": true,
+        "tags": [
+          "smtp",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "pass",
+      "duration": 10,
+      "timestamp": "2026-06-18T00:39:03.911Z",
+      "statusCode": 200,
+      "responseSize": 142
+    },
+    {
+      "endpoint": {
+        "id": "oauth-config-get",
+        "module": "OAuth",
+        "description": "获取 OAuth 配置",
+        "method": "GET",
+        "path": "/admin/oauth-config",
+        "requiresAuth": true,
+        "tags": [
+          "oauth",
+          "read",
+          "admin"
+        ]
+      },
+      "status": "pass",
+      "duration": 11,
+      "timestamp": "2026-06-18T00:39:03.921Z",
+      "statusCode": 200,
+      "responseSize": 271
+    },
+    {
+      "endpoint": {
+        "id": "cross-project",
+        "module": "跨项目",
+        "description": "跨项目任务视图",
+        "method": "GET",
+        "path": "/cross-project/tasks",
+        "requiresAuth": true,
+        "tags": [
+          "cross-project",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 18,
+      "timestamp": "2026-06-18T00:39:03.932Z",
+      "statusCode": 200,
+      "responseSize": 36860
+    },
+    {
+      "endpoint": {
+        "id": "baselines-list",
+        "module": "基线管理",
+        "description": "获取基线列表",
+        "method": "GET",
+        "path": "/projects/:projectId/baselines",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "baselines",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.950Z",
+      "statusCode": 200,
+      "responseSize": 26
+    },
+    {
+      "endpoint": {
+        "id": "tests-list",
+        "module": "测试管理",
+        "description": "获取项目测试计划列表",
+        "method": "GET",
+        "path": "/projects/:projectId/test-plans",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "tests",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 14,
+      "timestamp": "2026-06-18T00:39:03.964Z",
+      "statusCode": 200,
+      "responseSize": 89
+    },
+    {
+      "endpoint": {
+        "id": "dashboard-widgets",
+        "module": "仪表盘",
+        "description": "获取仪表盘小部件配置",
+        "method": "GET",
+        "path": "/users/me/dashboard-widgets",
+        "requiresAuth": true,
+        "tags": [
+          "dashboard",
+          "read"
+        ]
+      },
+      "status": "pass",
+      "duration": 9,
+      "timestamp": "2026-06-18T00:39:03.978Z",
+      "statusCode": 200,
+      "responseSize": 2778
+    },
+    {
+      "endpoint": {
+        "id": "teams-detail",
+        "module": "团队管理",
+        "description": "更新团队信息",
+        "method": "PUT",
+        "path": "/teams/:teamId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "body": {
+          "name": "API测试更新团队"
+        },
+        "tags": [
+          "teams",
+          "write"
+        ],
+        "skip": true,
+        "skipReason": "无GET详情端点，PUT需要有效teamId"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.988Z",
+      "error": "无GET详情端点，PUT需要有效teamId"
+    },
+    {
+      "endpoint": {
+        "id": "departments-detail",
+        "module": "部门管理",
+        "description": "更新部门信息",
+        "method": "PUT",
+        "path": "/departments/:departmentId",
+        "requiresAuth": true,
+        "pathParams": {},
+        "body": {
+          "name": "API测试更新部门"
+        },
+        "tags": [
+          "departments",
+          "write"
+        ],
+        "skip": true,
+        "skipReason": "无GET详情端点，PUT需要有效departmentId"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.988Z",
+      "error": "无GET详情端点，PUT需要有效departmentId"
+    },
+    {
+      "endpoint": {
+        "id": "custom-roles-list",
+        "module": "角色权限",
+        "description": "获取项目自定义角色列表",
+        "method": "GET",
+        "path": "/projects/:projectId/roles",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "roles",
+          "read"
+        ],
+        "skip": true,
+        "skipReason": "与roles-list重复，同一端点"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.988Z",
+      "error": "与roles-list重复，同一端点"
+    },
+    {
+      "endpoint": {
+        "id": "incoming-webhooks-list",
+        "module": "Webhook",
+        "description": "获取项目 Webhook Token",
+        "method": "POST",
+        "path": "/projects/:projectId/webhook-token",
+        "requiresAuth": true,
+        "pathParams": {},
+        "tags": [
+          "webhooks",
+          "write"
+        ],
+        "skip": true,
+        "skipReason": "无GET列表端点，POST创建需要有效projectId"
+      },
+      "status": "skip",
+      "duration": 0,
+      "timestamp": "2026-06-18T00:39:03.988Z",
+      "error": "无GET列表端点，POST创建需要有效projectId"
+    }
+  ],
+  "failures": [],
+  "warnings": [
+    "存在响应时间超过 2s 的慢端点，请检查性能"
+  ]
+}

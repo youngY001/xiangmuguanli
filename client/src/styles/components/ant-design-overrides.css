@@ -1,0 +1,515 @@
+/** ========================================
+ *  Ant Design Overrides - Ant Design 全局增强
+ *  微交互、动效、一致性优化
+ * ======================================== */
+
+/* ===== Layout ===== */
+.ant-layout {
+  min-height: 100vh;
+}
+
+.ant-layout-content > div {
+  padding-bottom: var(--space-6);
+}
+
+/* ===== Card 卡片增强 ===== */
+.ant-card {
+  transition:
+    box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    background var(--duration-normal) var(--ease-out);
+}
+
+.ant-card-hoverable:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 16px rgba(8, 145, 178, 0.08);
+}
+
+/* ===== Button 按钮增强 ===== */
+.ant-btn:not(.ant-btn-text):not(.ant-btn-link) {
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.ant-btn:not(.ant-btn-text):not(.ant-btn-link):active {
+  transform: scale(0.97);
+}
+
+.ant-btn-primary {
+  box-shadow: 0 2px 4px rgba(8, 145, 178, 0.2);
+}
+
+.ant-btn-primary:hover {
+  box-shadow: 0 4px 8px rgba(8, 145, 178, 0.3);
+}
+
+.ant-btn-primary:active {
+  box-shadow: 0 1px 2px rgba(8, 145, 178, 0.2);
+}
+
+/* ===== Input 输入框增强 ===== */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  box-shadow: 0 0 0 3px var(--color-primary-bg) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  box-shadow: 0 0 0 3px var(--color-primary-bg) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.ant-picker-focused {
+  box-shadow: 0 0 0 3px var(--color-primary-bg) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ===== Table 表格增强 ===== */
+.ant-table-row {
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--color-primary-bg) !important;
+}
+
+/* 表格选中行 */
+.ant-table-row-selected > td {
+  background: var(--color-primary-bg-hover) !important;
+}
+
+/* ===== Menu 菜单增强 ===== */
+.ant-menu-item {
+  transition: all var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-md);
+  margin: 2px 8px;
+}
+
+.ant-menu-item-selected {
+  font-weight: var(--font-weight-semibold);
+}
+
+.ant-menu-dark.ant-menu-inline .ant-menu-item,
+.ant-menu-dark.ant-menu-inline .ant-menu-submenu-title {
+  height: 44px;
+  line-height: 44px;
+}
+
+.ant-menu-submenu-title {
+  border-radius: var(--radius-md);
+  margin: 2px 8px;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.ant-menu-submenu-arrow {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.ant-menu-dark.ant-menu-inline .ant-menu-item {
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: rgba(8, 145, 178, 0.15);
+  border-radius: var(--radius-md);
+}
+
+.ant-menu-dark .ant-menu-item:hover:not(.ant-menu-item-selected) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ant-menu-dark .ant-menu-submenu-title:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ant-menu-inline-collapsed .ant-menu-item {
+  margin-left: 8px !important;
+  margin-right: 8px !important;
+}
+
+.ant-menu-inline-collapsed .ant-menu-submenu-title {
+  margin-left: 8px !important;
+  margin-right: 8px !important;
+}
+
+.ant-menu-item .anticon,
+.ant-menu-submenu-title .anticon {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.ant-menu-item:hover .anticon:not(.ant-menu-submenu-arrow) {
+  transform: scale(1.1);
+}
+
+.ant-menu-submenu-popup {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+}
+
+.ant-menu-item-divider {
+  margin: 8px 16px;
+}
+
+.ant-menu-dark .ant-menu-sub {
+  background: #1c1917;
+}
+
+.ant-menu-dark.ant-menu-submenu-popup > .ant-menu {
+  background: #1c1917;
+  border-radius: var(--radius-md);
+  padding: 4px 0;
+}
+
+.ant-menu-dark.ant-menu-submenu-popup > .ant-menu .ant-menu-item {
+  margin: 0 4px;
+}
+
+/* ===== Tabs 标签页增强 ===== */
+.ant-tabs-tab {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Modal 模态框增强 ===== */
+html.dark .ant-modal-content {
+  background: #0c0a09 !important;
+  border: 1px solid #334155 !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-4);
+}
+
+html.dark .ant-modal-header {
+  background: linear-gradient(135deg, #1c1917, #0c0a09) !important;
+  border-bottom: 1px solid #334155 !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+html.dark .ant-modal-title {
+  color: #e2e8f0 !important;
+}
+
+html.dark .ant-modal-body {
+  background: #0c0a09 !important;
+  color: #e2e8f0;
+}
+
+html.dark .ant-modal-footer {
+  background: #0c0a09 !important;
+  border-top: 1px solid #334155 !important;
+}
+
+/* 确认弹窗（Modal.confirm / App.useApp 的 modal.confirm） */
+html.dark .ant-modal-confirm .ant-modal-content {
+  background: #0c0a09 !important;
+}
+
+html.dark .ant-modal-confirm-body .ant-modal-confirm-title {
+  color: #e2e8f0 !important;
+}
+
+html.dark .ant-modal-confirm-body .ant-modal-confirm-content {
+  color: #a8a29e !important;
+}
+
+/* 弹窗确认/取消按钮深色 */
+html.dark .ant-btn-default.ant-modal-confirm-btns .ant-btn {
+  background: #292524 !important;
+  border-color: #44403c !important;
+  color: #e2e8f0 !important;
+}
+
+/* ===== Drawer 抽屉增强 ===== */
+.ant-drawer-content-wrapper {
+  box-shadow: var(--shadow-4) !important;
+}
+
+/* ===== Popover 弹出层增强 ===== */
+.ant-popover-inner {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+}
+
+/* ===== Dropdown 下拉菜单增强 ===== */
+.ant-dropdown-menu {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+}
+
+.ant-dropdown-menu-item {
+  transition: background var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-sm);
+  margin: 2px 4px;
+}
+
+/* ===== Pagination 分页增强 ===== */
+.ant-pagination-item {
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.ant-pagination-item:hover {
+  border-color: var(--color-primary);
+}
+
+/* ===== Tag 标签增强 ===== */
+.ant-tag {
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.ant-tag:hover {
+  opacity: 0.85;
+}
+
+/* ===== Switch 开关增强 ===== */
+.ant-switch {
+  transition: background var(--duration-normal) var(--ease-out);
+}
+
+/* ===== Slider 滑块增强 ===== */
+.ant-slider-handle {
+  transition: transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ant-slider-handle:hover {
+  transform: scale(1.2);
+}
+
+/* ===== Steps 步骤条增强 ===== */
+.ant-steps-item-icon {
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+/* ===== Collapse 折叠面板增强 ===== */
+.ant-collapse-header {
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Transfer 穿梭框增强 ===== */
+.ant-transfer-list-header {
+  background: var(--color-bg-layout);
+}
+
+/* ===== Tree 树形控件增强 ===== */
+.ant-tree-treenode {
+  transition: background var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-sm);
+}
+
+.ant-tree-treenode:hover {
+  background: var(--color-primary-bg);
+}
+
+/* ===== Upload 上传增强 ===== */
+.ant-upload-drag {
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.ant-upload-drag:hover {
+  border-color: var(--color-primary);
+}
+
+/* ===== Alert 警告提示增强 ===== */
+.ant-alert {
+  border-radius: var(--radius-md);
+}
+
+/* ===== Notification 通知增强 ===== */
+.ant-notification-notice {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+}
+
+/* ===== Message 全局提示增强 ===== */
+.ant-message-notice-content {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+}
+
+/* ===== Tooltip 文字提示增强 ===== */
+.ant-tooltip-inner {
+  border-radius: var(--radius-sm);
+}
+
+/* ===== Badge 徽标增强 ===== */
+.ant-badge-count {
+  box-shadow: 0 0 0 2px var(--color-bg-container);
+}
+
+/* ===== Avatar 头像增强 ===== */
+.ant-avatar {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.ant-avatar:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Progress 进度条增强 ===== */
+.ant-progress-bg {
+  transition: width 0.6s var(--ease-out);
+}
+
+/* ===== Rate 评分增强 ===== */
+.ant-rate-star {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.ant-rate-star:hover {
+  transform: scale(1.15);
+}
+
+/* ===== Calendar 日历增强 ===== */
+.ant-picker-calendar-date {
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Descriptions 描述列表增强 ===== */
+.ant-descriptions-item-label {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ===== List 列表增强 ===== */
+.ant-list-item {
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.ant-list-item:hover {
+  background: var(--color-primary-bg);
+}
+
+/* ===== Statistic 统计数值增强 ===== */
+.ant-statistic-content-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Timeline 时间线增强 ===== */
+.ant-timeline-item-content {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Segmented 分段控制器增强 ===== */
+.ant-segmented {
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ant-segmented:hover {
+  box-shadow: var(--shadow-1);
+}
+
+.ant-segmented-item {
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Skeleton 骨架屏增强 ===== */
+.ant-skeleton {
+  animation: skeletonPulse 1.8s ease-in-out infinite;
+}
+
+/* ===== Spin 加载中增强 ===== */
+.ant-spin {
+  color: var(--color-primary);
+}
+
+/* ===== Empty 空状态增强 ===== */
+.ant-empty {
+  opacity: 0.85;
+}
+
+/* ===== BackTop 回到顶部增强 ===== */
+.ant-back-top {
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+/* ===== Anchor 锚点增强 ===== */
+.ant-anchor-ink-ball {
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Breadcrumb 面包屑增强 ===== */
+.ant-breadcrumb a {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* ===== Result 结果页增强 ===== */
+.ant-result {
+  padding: var(--space-12) var(--space-6);
+}
+
+/* ===== PageHeader 页头增强 ===== */
+.ant-page-header {
+  background: var(--color-bg-container);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+/* ===== Comment 评论增强 ===== */
+.ant-comment-content-author-name {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ===== Mentions 提及增强 ===== */
+.ant-mentions-dropdown-menu-item {
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+/* ===== AutoComplete 自动完成增强 ===== */
+.ant-select-dropdown {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+}
+
+/* ===== Cascader 级联选择增强 ===== */
+.ant-cascader-menu-item {
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+/* ===== ColorPicker 颜色选择器增强 ===== */
+.ant-color-picker-trigger {
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+/* ===== QRCode 二维码增强 ===== */
+.ant-qrcode {
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  background: var(--color-bg-container);
+}
+
+/* ===== Tour 漫游式引导增强 ===== */
+.ant-tour-inner {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-4);
+}
+
+/* ===== FloatButton 浮动按钮增强 ===== */
+.ant-float-btn {
+  box-shadow: var(--shadow-2);
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.ant-float-btn:hover {
+  box-shadow: var(--shadow-3);
+  transform: translateY(-2px);
+}
+
+.ant-float-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* ===== Watermark 水印增强 ===== */
+.ant-watermark {
+  pointer-events: none;
+}
+
+/* ===== Affix 固钉增强 ===== */
+.ant-affix {
+  z-index: var(--z-sticky);
+}
+
+/* ===== ConfigProvider 全局配置 ===== */
+/* 确保所有组件继承过渡效果 */
+.ant-click-animating-node {
+  transition: all var(--duration-normal) var(--ease-out);
+}

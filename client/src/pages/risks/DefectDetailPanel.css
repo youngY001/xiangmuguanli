@@ -1,0 +1,363 @@
+/* ============ 缺陷详情侧边面板 ============ */
+
+.defect-panel-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  animation: defectPanelFadeIn 0.15s ease;
+}
+
+@keyframes defectPanelFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.defect-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 640px;
+  max-width: 90vw;
+  height: 100vh;
+  background: var(--color-bg-container);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.defect-panel--open {
+  transform: translateX(0);
+}
+
+/* ============ 头部 ============ */
+
+.defect-panel__header {
+  padding: 16px 20px 12px;
+  flex-shrink: 0;
+}
+
+.defect-panel__header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.defect-panel__header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.defect-panel__close-btn,
+.defect-panel__nav-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #8c8c8c;
+  transition: all 0.15s ease;
+}
+
+.defect-panel__close-btn:hover,
+.defect-panel__nav-btn:hover {
+  background: #f5f5f5;
+  color: #262626;
+}
+
+.defect-panel__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.defect-panel__title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.defect-panel__title-input {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ============ 元信息 ============ */
+
+.defect-panel__meta {
+  margin-top: 8px;
+}
+
+.defect-panel__meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ============ 快捷操作 ============ */
+
+.defect-panel__quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.defect-panel__quick-action-label {
+  font-size: 12px;
+  color: #8c8c8c;
+  white-space: nowrap;
+}
+
+/* ============ 内容区 ============ */
+
+.defect-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 20px 16px;
+}
+
+.defect-panel__body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.defect-panel__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.defect-panel__body::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 2px;
+}
+
+.defect-panel__body::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+/* ============ 底部 ============ */
+
+.defect-panel__footer {
+  padding: 12px 20px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: #fafafa;
+}
+
+/* ============ 信息Tab表单 ============ */
+
+.defect-info-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.defect-info-form .ant-form-item {
+  margin-bottom: 14px;
+}
+
+.defect-info-form .ant-form-item-label > label {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.defect-info-form--full {
+  grid-column: 1 / -1;
+}
+
+/* ============ 活动时间线 ============ */
+
+.defect-activity-timeline {
+  margin-top: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* ============ 响应式 ============ */
+
+@media (max-width: 768px) {
+  .defect-panel {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .defect-info-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============ 深色模式 ============ */
+
+html.dark .defect-panel {
+  background: #1f1f1f;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .defect-panel-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+html.dark .defect-panel__close-btn:hover,
+html.dark .defect-panel__nav-btn:hover {
+  background: #303030;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .defect-panel__quick-actions {
+  border-top-color: #303030;
+}
+
+html.dark .defect-panel__footer {
+  border-top-color: #303030;
+  background: #141414;
+}
+
+html.dark .defect-panel__body::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+html.dark .defect-panel__body::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* ========== 评论标签样式（复用自 TaskDetailSidePanel） ========== */
+
+.defect-panel .comment-tab__input {
+  margin-bottom: 16px;
+}
+
+.defect-panel .comment-tab__input-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.defect-panel .comment-tab__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.defect-panel .comment-item {
+  position: relative;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.defect-panel .comment-item:last-child {
+  border-bottom: none;
+}
+
+.defect-panel .comment-item__content {
+  min-width: 0;
+}
+
+.defect-panel .comment-item__header {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.defect-panel .comment-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.defect-panel .comment-item__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 4px;
+}
+
+.defect-panel .comment-item__text {
+  line-height: 1.6;
+}
+
+.defect-panel .comment-item__reply-btn {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.defect-panel .comment-item:hover .comment-item__reply-btn {
+  opacity: 1;
+}
+
+.defect-panel .comment-item__reply-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  margin-left: 38px;
+}
+
+.defect-panel .comment-item__replies {
+  margin-left: 40px;
+  padding-left: 12px;
+  border-left: 2px solid #e8e8e8;
+}
+
+.defect-panel .comment-item--reply {
+  padding: 8px 0;
+  border-bottom: none;
+}
+
+.defect-panel .comment-item--reply .comment-item__header {
+  gap: 8px;
+}
+
+.defect-panel .comment-item__thread-line {
+  position: absolute;
+  left: 13px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: #e8e8e8;
+}
+
+.defect-panel .comment-tab__reply-bar {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-bg-container);
+  padding: 8px 0;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 8px;
+}
+
+html.dark .defect-panel .comment-item {
+  border-bottom-color: #303030;
+}
+
+html.dark .defect-panel .comment-item__replies {
+  border-left-color: #444;
+}
+
+html.dark .defect-panel .comment-item__thread-line {
+  background: #444;
+}
+
+html.dark .defect-panel .comment-tab__reply-bar {
+  border-top-color: #303030;
+}

@@ -1,0 +1,562 @@
+/** ========================================
+ *  Dark Theme - 深色模式主题 v2
+ *  覆盖所有 Ant Design 组件及自定义组件
+ *  暖调深色，避免纯黑冷硬感
+ * ======================================== */
+
+html.dark {
+  /* 背景层级 — 暖调深色 */
+  --color-bg-layout: #1c1917;
+  --color-bg-container: #292524;
+  --color-bg-elevated: #44403c;
+  --color-bg-spotlight: rgba(255, 255, 255, 0.08);
+  --color-bg-mask: rgba(12, 10, 9, 0.65);
+
+  /* 文字层级 */
+  --color-text: rgba(255, 255, 255, 0.90);
+  --color-text-secondary: rgba(255, 255, 255, 0.65);
+  --color-text-tertiary: rgba(255, 255, 255, 0.45);
+  --color-text-quaternary: rgba(255, 255, 255, 0.28);
+  --color-text-disabled: rgba(255, 255, 255, 0.25);
+
+  /* 边框 */
+  --color-border: #44403c;
+  --color-border-secondary: #57534e;
+  --color-border-tertiary: #78716c;
+
+  /* 阴影 - 深色模式下更柔和 */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-3: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-4: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-5: 0 12px 36px rgba(0, 0, 0, 0.65);
+
+  /* 选中文本 */
+  --selection-bg: rgba(8, 145, 178, 0.25);
+  --selection-color: rgba(255, 255, 255, 0.9);
+
+  /* 语义化浅色背景 - 深色模式 */
+  --color-bg-blue: rgba(8, 145, 178, 0.12);
+  --color-bg-blue-light: rgba(8, 145, 178, 0.06);
+  --color-bg-green: rgba(22, 163, 74, 0.12);
+  --color-bg-orange: rgba(217, 119, 6, 0.12);
+  --color-bg-red: rgba(220, 38, 38, 0.12);
+  --color-bg-purple: rgba(147, 51, 234, 0.12);
+  --color-bg-cyan: rgba(8, 145, 178, 0.12);
+  --color-bg-geekblue: rgba(8, 145, 178, 0.08);
+  --color-bg-magenta: rgba(219, 39, 119, 0.12);
+  --color-bg-gold: rgba(217, 119, 6, 0.12);
+  --color-bg-lime: rgba(132, 204, 22, 0.12);
+}
+
+html.dark ::selection {
+  background: var(--selection-bg);
+  color: var(--selection-color);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #78716c;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* ===== Ant Design 组件深色适配 ===== */
+
+/* Layout */
+html.dark .ant-layout-sider {
+  background: var(--color-bg-layout) !important;
+}
+
+html.dark .ant-layout-header {
+  background: rgba(41, 37, 36, 0.85) !important;
+  backdrop-filter: blur(8px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(180%) !important;
+  will-change: backdrop-filter;
+  border-bottom-color: rgba(68, 64, 60, 0.6) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+@supports not (backdrop-filter: blur(8px)) {
+  html.dark .ant-layout-header {
+    background: var(--color-bg-container) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+html.dark .ant-layout-footer {
+  background: var(--color-bg-layout);
+  color: var(--color-text-tertiary);
+}
+
+/* Typography */
+html.dark .ant-typography {
+  color: var(--color-text);
+}
+
+html.dark .ant-typography-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* Card */
+html.dark .ant-card {
+  background: var(--color-bg-container);
+  border-color: var(--color-border);
+}
+
+html.dark .ant-card-hoverable:hover {
+  border-color: var(--color-border-secondary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Modal / Drawer */
+html.dark .ant-modal-content,
+html.dark .ant-modal-header,
+html.dark .ant-drawer-content,
+html.dark .ant-drawer-header {
+  background: var(--color-bg-container);
+}
+
+html.dark .ant-modal-title,
+html.dark .ant-drawer-title {
+  color: var(--color-text);
+}
+
+/* Popover / Tooltip */
+html.dark .ant-popover-inner {
+  background: var(--color-bg-container);
+  border: 1px solid var(--color-border);
+}
+
+html.dark .ant-popover-title {
+  color: var(--color-text);
+}
+
+/* Table */
+html.dark .ant-table {
+  background: var(--color-bg-container);
+  color: var(--color-text);
+}
+
+html.dark .ant-table-thead > tr > th {
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+  border-bottom-color: var(--color-border);
+}
+
+html.dark .ant-table-tbody > tr > td {
+  border-bottom-color: var(--color-border);
+}
+
+html.dark .ant-table-tbody > tr:hover > td {
+  background: var(--color-bg-elevated);
+}
+
+/* Input / Select / DatePicker */
+html.dark .ant-input,
+html.dark .ant-input-number-input,
+html.dark .ant-picker,
+html.dark .ant-select-selector,
+html.dark .ant-input-affix-wrapper {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border-secondary);
+  color: var(--color-text);
+}
+
+html.dark .ant-input::placeholder,
+html.dark .ant-input-number-input::placeholder {
+  color: var(--color-text-quaternary);
+}
+
+/* Segmented */
+html.dark .ant-segmented {
+  background: var(--color-bg-elevated);
+}
+
+html.dark .ant-segmented-item {
+  color: var(--color-text-secondary);
+}
+
+html.dark .ant-segmented-item-selected {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Tag */
+html.dark .ant-tag {
+  border-color: var(--color-border);
+}
+
+/* Empty */
+html.dark .ant-empty-description {
+  color: var(--color-text-tertiary);
+}
+
+/* Spin */
+html.dark .ant-spin-dot-item {
+  background-color: var(--color-primary);
+}
+
+/* Menu */
+html.dark .ant-menu {
+  background: transparent;
+}
+
+html.dark .ant-menu-item {
+  color: var(--color-text-secondary);
+}
+
+html.dark .ant-menu-item-selected,
+html.dark .ant-menu-item:hover {
+  color: var(--color-primary);
+}
+
+/* Pagination */
+html.dark .ant-pagination-item {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border);
+}
+
+html.dark .ant-pagination-item a {
+  color: var(--color-text-secondary);
+}
+
+html.dark .ant-pagination-item-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+html.dark .ant-pagination-item-active a {
+  color: #fff;
+}
+
+/* Tabs */
+html.dark .ant-tabs-tab {
+  color: var(--color-text-secondary);
+}
+
+html.dark .ant-tabs-tab-active {
+  color: var(--color-primary);
+}
+
+/* Dropdown */
+html.dark .ant-dropdown-menu {
+  background: var(--color-bg-container);
+  box-shadow: var(--shadow-3);
+}
+
+html.dark .ant-dropdown-menu-item {
+  color: var(--color-text);
+}
+
+html.dark .ant-dropdown-menu-item:hover {
+  background: var(--color-bg-elevated);
+}
+
+/* Steps */
+html.dark .ant-steps-item-title {
+  color: var(--color-text);
+}
+
+html.dark .ant-steps-item-description {
+  color: var(--color-text-secondary);
+}
+
+/* Timeline */
+html.dark .ant-timeline-item-head {
+  background: var(--color-bg-container);
+}
+
+html.dark .ant-timeline-item-content {
+  color: var(--color-text);
+}
+
+/* Descriptions */
+html.dark .ant-descriptions-item-label {
+  color: var(--color-text-secondary);
+}
+
+html.dark .ant-descriptions-item-content {
+  color: var(--color-text);
+}
+
+/* Statistic */
+html.dark .ant-statistic-title {
+  color: var(--color-text-secondary);
+}
+
+html.dark .ant-statistic-content {
+  color: var(--color-text);
+}
+
+/* List */
+html.dark .ant-list-item {
+  border-bottom-color: var(--color-border);
+}
+
+/* Collapse */
+html.dark .ant-collapse {
+  background: var(--color-bg-container);
+  border-color: var(--color-border);
+}
+
+html.dark .ant-collapse-header {
+  color: var(--color-text);
+}
+
+/* Transfer */
+html.dark .ant-transfer-list {
+  background: var(--color-bg-container);
+  border-color: var(--color-border);
+}
+
+/* Tree */
+html.dark .ant-tree-treenode {
+  color: var(--color-text);
+}
+
+/* Calendar */
+html.dark .ant-picker-calendar {
+  background: var(--color-bg-container);
+}
+
+html.dark .ant-picker-calendar-date {
+  color: var(--color-text);
+}
+
+/* Badge */
+html.dark .ant-badge-status-text {
+  color: var(--color-text);
+}
+
+/* Rate */
+html.dark .ant-rate-star-first,
+html.dark .ant-rate-star-second {
+  color: var(--color-border-secondary);
+}
+
+/* Slider */
+html.dark .ant-slider-rail {
+  background: var(--color-border);
+}
+
+/* Switch */
+html.dark .ant-switch {
+  background: var(--color-border-secondary);
+}
+
+/* Toast - Sonner 适配 */
+html.dark [data-sonner-toaster] {
+  --normal-bg: var(--color-bg-container);
+  --normal-border: var(--color-border);
+  --normal-text: var(--color-text);
+  --success-bg: var(--color-success-bg-dark);
+  --success-border: var(--color-success-border);
+  --error-bg: var(--color-danger-bg-dark);
+  --error-border: var(--color-danger-border);
+  --warning-bg: var(--color-warning-bg-dark);
+  --warning-border: var(--color-warning-border);
+}
+
+/* ===== 自定义组件深色适配 ===== */
+
+/* 登录/注册页 */
+html.dark .auth-bg {
+  background: var(--color-bg-layout);
+}
+
+html.dark .auth-card {
+  background: var(--color-bg-container);
+  box-shadow: var(--shadow-4);
+}
+
+/* 统计徽章 */
+html.dark .stat-badge {
+  background: var(--color-bg-container);
+  border-color: var(--color-border);
+}
+
+html.dark .stat-badge:hover {
+  border-color: var(--color-primary);
+}
+
+html.dark .stat-badge--overdue {
+  background: var(--color-danger-bg-dark);
+}
+
+html.dark .stat-label {
+  color: var(--color-text-tertiary);
+}
+
+html.dark .stat-value {
+  color: var(--color-text);
+}
+
+/* 日历工具栏 */
+html.dark .calendar-toolbar {
+  background: var(--color-bg-container);
+  border-color: var(--color-border);
+}
+
+html.dark .calendar-toolbar-divider {
+  background: var(--color-border);
+}
+
+html.dark .calendar-nav-title {
+  color: var(--color-text);
+}
+
+/* 日历单元格 */
+html.dark .calendar-cell-item:hover {
+  background: rgba(8, 145, 178, 0.12);
+}
+
+html.dark .drawer-event-item:hover {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border);
+}
+
+/* 甘特图 */
+html.dark .milestone-table-container svg text {
+  fill: #d6d3d1;
+}
+
+html.dark .milestone-table-container svg line[x1][stroke="#f0f0f0"] {
+  stroke: var(--color-border);
+}
+
+/* 里程碑行 */
+html.dark .milestone-row-overdue td {
+  background: #450a0a !important;
+}
+
+html.dark .milestone-row-overdue:hover td {
+  background: #450a0a !important;
+}
+
+html.dark .milestone-row-completed td {
+  opacity: 0.6;
+}
+
+html.dark .milestone-row:hover td {
+  background: rgba(8, 145, 178, 0.08) !important;
+}
+
+/* 时间线 */
+html.dark .milestone-timeline-item:hover {
+  background: rgba(8, 145, 178, 0.08);
+}
+
+html.dark .milestone-timeline-item:focus-visible {
+  outline-color: var(--color-primary-hover);
+}
+
+/* 焦点环 */
+html.dark .milestone-table-container *:focus-visible,
+html.dark .milestone-stats-card[role="button"]:focus-visible {
+  outline-color: var(--color-primary-hover);
+}
+
+/* 搜索框 */
+html.dark .milestone-table-container .ant-input-affix-wrapper:focus-within {
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.2) !important;
+}
+
+/* 快捷键提示 */
+html.dark .milestone-keyboard-hint {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-tertiary);
+}
+
+/* 预算页 */
+html.dark .budget-stat-card:hover {
+  box-shadow: var(--shadow-3);
+  border-color: var(--color-border-secondary);
+}
+
+html.dark .budget-stat-title {
+  color: var(--color-text-tertiary);
+}
+
+html.dark .budget-toolbar:hover {
+  box-shadow: var(--shadow-2);
+}
+
+html.dark .budget-empty-card {
+  background: var(--color-bg-container);
+}
+
+/* 表格行 */
+html.dark .budget-table-card .ant-table-row:hover {
+  background: rgba(8, 145, 178, 0.06);
+}
+
+/* 行内编辑 */
+html.dark .budget-table-card .ant-input-number,
+html.dark .budget-table-card .ant-input {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.15);
+}
+
+/* 可编辑单元格 */
+html.dark .budget-table-card td[data-editable="true"]:hover::after {
+  color: var(--color-primary);
+}
+
+/* 预算趋势卡片 */
+html.dark .budget-trend-card,
+html.dark .budget-pie-card,
+html.dark .budget-table-card {
+  background: var(--color-bg-container);
+}
+
+/* 过期边框脉冲 - 深色 */
+html.dark .milestone-stats-card--overdue {
+  animation-name: borderPulseDark;
+}
+
+html.dark .milestone-stats-card:hover {
+  box-shadow: var(--shadow-3);
+  border-color: var(--color-border-secondary);
+}
+
+/* 空状态按钮 */
+html.dark .milestone-table-container .ant-empty .ant-btn-primary {
+  animation-name: pulseRingDark;
+}
+
+@keyframes pulseRingDark {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(8, 145, 178, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(8, 145, 178, 0.1); }
+}
+
+/* 优先级 Tag */
+html.dark .milestone-table-container .ant-tag[style*="background"] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .milestone-table-container [data-index="tags"] .ant-tag {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 优先级分布条形图 */
+html.dark .milestone-stats-card [style*="#dc2626"] {
+  filter: brightness(1.2);
+}
+
+html.dark .milestone-stats-card [style*="#d97706"] {
+  filter: brightness(1.15);
+}
+
+html.dark .milestone-stats-card [style*="#16a34a"] {
+  filter: brightness(1.25);
+}
+
+/* 日历卡片 */
+html.dark .calendar-card {
+  border-color: var(--color-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,494 @@
+/* ========== 项目详情页样式 ========== */
+
+/* ── 玻璃态基础变量 ── */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.10);
+  --card-gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --card-gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --card-gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --card-gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --card-gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+/* ── 统计卡片微动效 + 玻璃态 ── */
+.project-stat-card {
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s ease;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  will-change: backdrop-filter;
+  contain: layout style paint;
+}
+
+.project-stat-card:hover {
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-3px);
+  border-color: rgba(8, 145, 178, 0.3);
+}
+
+.project-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 12px 12px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-stat-card:nth-child(1)::before { background: var(--card-gradient-1); }
+.project-stat-card:nth-child(2)::before { background: var(--card-gradient-2); }
+.project-stat-card:nth-child(3)::before { background: var(--card-gradient-3); }
+.project-stat-card:nth-child(4)::before { background: var(--card-gradient-4); }
+.project-stat-card:nth-child(5)::before { background: var(--card-gradient-5); }
+
+.project-stat-card:hover::before {
+  opacity: 1;
+}
+
+/* ── 项目列表卡片悬停 (增强玻璃态+光晕) ── */
+.project-card {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.35s ease;
+  border: 1px solid transparent;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(8, 145, 178, 0.12),
+              0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(8, 145, 178, 0.15);
+}
+
+/* 卡片光晕扫过效果 */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── 页面内容淡入 + Tab 切换弹性过渡 ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Spring 弹性淡入 (Tab切换) */
+@keyframes tabSpringIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.01) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.project-tabs-wrapper {
+  margin-top: 0;
+}
+
+/* Tab 导航下划线弹性动画 */
+.project-tabs-wrapper .ant-tabs-ink-bar {
+  transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.project-tabs-wrapper .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+/* Tab 内容区切换过渡 */
+.project-tabs-wrapper .ant-tabs-content-holder {
+  animation: tabSpringIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── 概览区延期任务行高亮 ── */
+.overdue-task-row {
+  transition: background-color 0.2s ease;
+}
+
+.overdue-task-row:hover {
+  background-color: var(--color-bg-red) !important;
+}
+
+/* ── 深色模式适配 ── */
+html.dark :root {
+  --glass-bg: rgba(30, 30, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .project-stat-card {
+  background: rgba(30, 30, 30, 0.8);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .project-stat-card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgba(64, 150, 255, 0.25);
+}
+
+html.dark .overdue-task-row:hover {
+  background-color: rgba(255, 77, 79, 0.15) !important;
+}
+
+html.dark .project-card:hover {
+  box-shadow: 0 16px 48px rgba(64, 150, 255, 0.15),
+              0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(64, 150, 255, 0.15);
+}
+
+/* ── 审批卡片悬停 ── */
+.approval-card {
+  transition: border-left-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.approval-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transform: translateX(2px);
+}
+
+.approval-card.ant-card-selected {
+  border-left: 3px solid #0891b2;
+}
+
+/* ── 响应式适配 ── */
+@media (max-width: 1200px) {
+  .project-header-wrap {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+
+  .budget-stat-value {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-stat-card .ant-statistic-content-value {
+    font-size: 20px !important;
+  }
+
+  .project-tabs-wrapper .ant-tabs-tab {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .budget-stat-value {
+    font-size: 16px !important;
+  }
+
+  .budget-stat-title {
+    font-size: 11px;
+  }
+
+  .budget-trend-card .ant-card-body {
+    padding: 12px;
+  }
+
+  .budget-table-card .ant-card-body {
+    padding: 12px;
+  }
+
+  .budget-toolbar .ant-space:first-child {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .budget-toolbar .ant-space-item .ant-segmented {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-tabs-wrapper .ant-tabs-nav-list {
+    gap: 0;
+  }
+
+  .project-tabs-wrapper .ant-tabs-tab {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .project-tabs-wrapper .ant-tabs-tab .anticon {
+    margin-right: 4px;
+  }
+
+  .project-stat-card .ant-card-body {
+    padding: 12px;
+  }
+
+  .project-card {
+    border-radius: 8px !important;
+  }
+
+  .budget-stat-card .ant-card-body {
+    padding: 10px 12px;
+  }
+
+  .budget-stat-value {
+    font-size: 14px !important;
+  }
+
+  .budget-skeleton .ant-card-body {
+    padding: 10px;
+  }
+}
+
+/* ═══════════════════════ 预算成本模块样式 ═══════════════════════ */
+
+/* ── 统计卡片 ── */
+.budget-stat-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.budget-stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* 统计卡片左侧色条 */
+.budget-stat-card--total  { border-left: 3px solid #0891b2; }
+.budget-stat-card--spent  { border-left: 3px solid #cf1322; }
+.budget-stat-card--remain { border-left: 3px solid #3f8600; }
+.budget-stat-card--remain.is-over  { border-left-color: #cf1322; }
+.budget-stat-card--usage  { border-left: 3px solid #0891b2; }
+.budget-stat-card--usage.is-warn  { border-left-color: #fa8c16; }
+.budget-stat-card--usage.is-over  { border-left-color: #cf1322; }
+
+.budget-stat-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.budget-stat-title {
+  font-size: 12px;
+}
+
+.budget-stat-value {
+  font-size: 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.budget-stat-value--primary { color: #0891b2; }
+.budget-stat-value--danger  { color: #cf1322; }
+.budget-stat-value--success { color: #3f8600; }
+.budget-stat-value--warn    { color: #fa8c16; }
+
+/* ── 工具栏 ── */
+.budget-toolbar {
+  transition: box-shadow 0.2s ease;
+  background: var(--color-bg-container);
+  z-index: 1; /* 避免覆盖 Ant Tabs 导航栏 */
+}
+
+.budget-toolbar:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.budget-toolbar:has(.ant-card-body) {
+  background: var(--color-bg-container);
+}
+
+/* ── 批量选择区域 ── */
+.budget-batch-bar {
+  padding: 8px 12px;
+  background: var(--color-bg-blue);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.2s ease-out;
+}
+
+/* ── 趋势图卡片 ── */
+.budget-trend-card {
+  transition: box-shadow 0.2s ease;
+}
+
+.budget-trend-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ── 饼图卡片 ── */
+.budget-pie-card {
+  transition: box-shadow 0.2s ease;
+  height: fit-content;
+}
+
+.budget-pie-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ── 表格卡片 ── */
+.budget-table-card {
+  transition: box-shadow 0.2s ease;
+}
+
+.budget-table-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ── 骨架屏动画 ── */
+.budget-skeleton {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* ── 深色模式 ── */
+html.dark .budget-stat-card:hover {
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+html.dark .budget-toolbar:hover,
+html.dark .budget-trend-card:hover,
+html.dark .budget-pie-card:hover,
+html.dark .budget-table-card:hover {
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.04);
+}
+
+html.dark .budget-stat-card {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+html.dark .budget-toolbar,
+html.dark .budget-trend-card,
+html.dark .budget-pie-card,
+html.dark .budget-table-card {
+  background: #141414;
+  border-color: #303030;
+}
+
+html.dark .budget-toolbar {
+  background: #141414;
+}
+
+html.dark .budget-batch-bar {
+  background: #111d2c;
+}
+
+html.dark .budget-stat-value--primary { color: #4096ff; }
+html.dark .budget-stat-value--danger  { color: #ff4d4f; }
+html.dark .budget-stat-value--success { color: #52c41a; }
+html.dark .budget-stat-value--warn    { color: #faad14; }
+
+html.dark .budget-stat-card--total  { border-left-color: #4096ff; }
+html.dark .budget-stat-card--spent  { border-left-color: #ff4d4f; }
+html.dark .budget-stat-card--remain { border-left-color: #52c41a; }
+html.dark .budget-stat-card--remain.is-over { border-left-color: #ff4d4f; }
+html.dark .budget-stat-card--usage  { border-left-color: #4096ff; }
+html.dark .budget-stat-card--usage.is-warn { border-left-color: #faad14; }
+html.dark .budget-stat-card--usage.is-over { border-left-color: #ff4d4f; }
+
+/* ── prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .budget-stat-card,
+  .budget-toolbar,
+  .budget-trend-card,
+  .budget-pie-card,
+  .budget-table-card,
+  .project-stat-card,
+  .project-card,
+  .approval-card {
+    transition: none !important;
+  }
+
+  .budget-stat-card:hover,
+  .project-stat-card:hover,
+  .project-card:hover,
+  .approval-card:hover {
+    transform: none !important;
+  }
+
+  .project-tabs-wrapper,
+  .project-tabs-wrapper .ant-tabs-content-holder,
+  .budget-skeleton {
+    animation: none !important;
+  }
+
+  .project-tabs-wrapper .ant-tabs-ink-bar {
+    transition: none !important;
+  }
+}
+
+/* ── ⌨ 打印样式 ── */
+@media print {
+  .budget-toolbar,
+  .budget-toolbar *,
+  .budget-table-card .ant-space,
+  .budget-table-card button,
+  .budget-trend-card button,
+  .budget-pie-card button,
+  .approval-card .ant-btn,
+  .project-tabs-wrapper .ant-tabs-nav,
+  .ant-modal,
+  .ant-drawer {
+    display: none !important;
+  }
+
+  .budget-stat-card,
+  .budget-trend-card,
+  .budget-pie-card,
+  .budget-table-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border: 1px solid #e8e8e8 !important;
+  }
+
+  .project-stat-card:hover,
+  .project-card:hover,
+  .budget-stat-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .budget-stat-value {
+    color: #000 !important;
+  }
+
+  .approval-card {
+    border-left-color: transparent !important;
+  }
+}

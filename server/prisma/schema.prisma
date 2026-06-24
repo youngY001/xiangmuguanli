@@ -1,0 +1,1683 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ========== 系统模块定义 ==========
+enum SystemModule {
+  PROJECT_MANAGEMENT
+  REQUIREMENT_MANAGEMENT
+  TASK_MANAGEMENT
+  MILESTONE_MANAGEMENT
+  SPRINT_MANAGEMENT
+  WIKI_MANAGEMENT
+  REPORT_MANAGEMENT
+  USER_MANAGEMENT
+  ROLE_MANAGEMENT
+  TAG_MANAGEMENT
+  WORKFLOW_MANAGEMENT
+  FILE_MANAGEMENT
+  CALENDAR
+  DASHBOARD
+  ANALYTICS
+  DISCUSSIONS
+  BUDGET_MANAGEMENT
+  RISK_MANAGEMENT
+  DEFECT_MANAGEMENT
+  RELEASE_MANAGEMENT
+  OKR_MANAGEMENT
+  TEST_MANAGEMENT
+  INTEGRATION_MANAGEMENT
+  SETTINGS
+  AUDIT_LOG
+  APPROVAL_CENTER
+  DAILY_REPORT
+  SCHEME_MANAGEMENT
+  TRASH
+}
+
+// ========== 系统权限定义 ==========
+model SystemPermission {
+  id          String        @id @default(uuid())
+  module      SystemModule
+  action      String
+  name        String
+  description String?
+  createdAt   DateTime      @default(now()) @map("created_at")
+
+  rolePermissions SystemRolePermission[]
+
+  @@unique([module, action])
+  @@map("system_permissions")
+}
+
+// ========== 系统级角色 ==========
+model SystemRole {
+  id          String             @id @default(uuid())
+  name        String             @unique
+  description String?
+  isSystem    Boolean            @default(false) // 是否为系统预设角色
+  permissions SystemRolePermission[]
+  users       UserSystemRole[]
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  @@map("system_roles")
+}
+
+model SystemRolePermission {
+  id               String          @id @default(uuid())
+  systemRoleId     String          @map("system_role_id")
+  systemPermissionId String        @map("system_permission_id")
+
+  systemRole     SystemRole     @relation(fields: [systemRoleId], references: [id], onDelete: Cascade)
+  systemPermission SystemPermission @relation(fields: [systemPermissionId], references: [id], onDelete: Cascade)
+
+  @@unique([systemRoleId, systemPermissionId])
+  @@map("system_role_permissions")
+}
+
+// ========== 用户 - 系统角色关联 ==========
+model UserSystemRole {
+  id           String     @id @default(uuid())
+  userId       String     @map("user_id")
+  systemRoleId String     @map("system_role_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  systemRole   SystemRole @relation(fields: [systemRoleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, systemRoleId])
+  @@map("user_system_roles")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String?  @unique
+  employeeId String?  @unique @map("employee_id")
+  username   String   @unique
+  password   String
+  avatar     String?
+  // 保留 role 字段用于向后兼容，但优先使用 systemRoles
+  role       String   @default("developer")
+  isActive   Boolean  @default(true) @map("is_active")
+  notificationPreferences Json? @map("notification_preferences")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // 系统级角色关联
+  systemRoles UserSystemRole[]
+  // 项目相关关联
+  projectMembers ProjectMember[]
+  taskAssignees  TaskAssignee[]
+  taskComments   TaskComment[]
+  notifications  Notification[]
+  activityLogs   ActivityLog[]
+  createdRequirements Requirement[] @relation("RequirementCreator")
+  reviewedRequirements Requirement[] @relation("RequirementReviewer")
+  timeEntries        TimeEntry[]
+  approvedEntries    TimeEntry[] @relation("TimeEntryApprover")
+  createdWikiPages   WikiPage[] @relation("WikiPageCreatedBy")
+  updatedWikiPages   WikiPage[] @relation("WikiPageUpdatedBy")
+  wikiVersions       WikiVersion[]
+  createdTemplates   ProjectTemplate[]
+  memberRoles        MemberRole[]
+  files              FileRecord[]
+  apiKeys            ApiKey[]
+  discussions        Discussion[]        @relation("DiscussionCreatedBy")
+  discussionReplies  DiscussionReply[]   @relation("DiscussionReplyUser")
+  costEntries        CostEntry[]         @relation("CostEntryCreatedBy")
+  approvedCostEntries CostEntry[]         @relation("CostEntryApprover")
+  auditLogs          AuditLog[]
+  dashboardWidgets   DashboardWidget[]
+  approvalRecords    ApprovalRecord[] @relation("ApprovalRecordApprover")
+  modifiedApprovalRecords ApprovalRecord[] @relation("ApprovalRecordModifier")
+  ownedRisks         Risk[]
+  reportedDefects    Defect[] @relation("DefectReporter")
+  assignedDefects    Defect[] @relation("DefectAssignee")
+  defectComments     DefectComment[]
+  createdReleases    Release[] @relation("ReleaseCreator")
+  ownedObjectives    Objective[] @relation("ObjectiveOwner")
+  managedDepartments Department[] @relation("DeptManager")
+  ledTeams           Team[] @relation("TeamLeader")
+  departmentId       String? @map("department_id")
+  department         Department? @relation("UserDepartment", fields: [departmentId], references: [id])
+  teamId             String? @map("team_id")
+  team               Team? @relation("UserTeam", fields: [teamId], references: [id])
+  createdTestPlans   TestPlan[] @relation("TestPlanCreator")
+  createdTestCases   TestCase[] @relation("TestCaseCreator")
+  testExecutions     TestExecution[] @relation("TestExecutionUser")
+  dailyReports       DailyReport[]
+  compiledReports    CompiledReport[]
+  createdSchemes     Scheme[] @relation("SchemeCreator")
+  updatedSchemes     Scheme[] @relation("SchemeUpdater")
+  reviewedSchemes    Scheme[] @relation("SchemeReviewer")
+  schemeVersions     SchemeVersion[] @relation("SchemeVersionCreator")
+  schemeAssociations SchemeAssociation[] @relation("SchemeAssociationCreator")
+  schemeReviews      SchemeReview[] @relation("SchemeReviewReviewer")
+  schemeComments     SchemeComment[] @relation("SchemeCommentCreator")
+  schemeCostEstimates SchemeCostEstimate[] @relation("SchemeCostCreator")
+  integrations       Integration[]
+  savedViews         SavedView[]
+  taskTemplates      TaskTemplate[]
+
+  @@map("users")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  status      String   @default("active")
+  startDate   DateTime? @map("start_date")
+  endDate     DateTime? @map("end_date")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  integrationConfig Json?   @map("integration_config")
+
+  members      ProjectMember[]
+  requirements Requirement[]
+  tasks        Task[]
+  milestones   Milestone[]
+  reports      Report[]
+  sprints      Sprint[]
+  workflows    Workflow[]
+  wikiPages    WikiPage[]
+  customRoles  CustomRole[]
+  memberRoles  MemberRole[]
+  epics        Epic[]
+  tags         Tag[]
+  files        FileRecord[]
+  discussions  Discussion[]
+  budgets         Budget[]
+  auditLogs       AuditLog[]
+  automationRules AutomationRule[]
+  risks           Risk[]
+  defects         Defect[]
+  releases        Release[]
+  objectives      Objective[]
+  testPlans       TestPlan[]
+  testCases       TestCase[]
+  testSuites      TestSuite[]
+  dailyReportItems DailyReportItem[]
+  compiledReports  CompiledReport[]
+  schemes          Scheme[]
+  customFields     CustomField[]
+  integrationRecords Integration[]
+  savedViews       SavedView[]
+  taskTemplates    TaskTemplate[]
+  baselines        Baseline[]
+
+  @@index([status, deletedAt])
+  @@map("projects")
+}
+
+// 工作流定义
+model Workflow {
+  id         String   @id @default(uuid())
+  projectId  String   @map("project_id")
+  name       String
+  entityType String   @default("task") @map("entity_type")
+  isDefault  Boolean  @default(false) @map("is_default")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  project     Project              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  states      WorkflowState[]
+  transitions WorkflowTransition[]
+
+  @@index([projectId, entityType, isDefault])
+  @@map("workflows")
+}
+
+// 工作流状态
+model WorkflowState {
+  id        String @id @default(uuid())
+  workflowId String @map("workflow_id")
+  name      String
+  color     String @default("#8c8c8c")
+  sortOrder Int    @default(0) @map("sort_order")
+
+  workflow        Workflow              @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  fromTransitions WorkflowTransition[]  @relation("FromState")
+  toTransitions   WorkflowTransition[]  @relation("ToState")
+
+  @@map("workflow_states")
+}
+
+// 工作流状态转换规则
+model WorkflowTransition {
+  id          String  @id @default(uuid())
+  workflowId  String  @map("workflow_id")
+  fromStateId String  @map("from_state_id")
+  toStateId   String  @map("to_state_id")
+  name        String?
+
+  workflow   Workflow      @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  fromState  WorkflowState @relation("FromState", fields: [fromStateId], references: [id], onDelete: Cascade)
+  toState    WorkflowState @relation("ToState", fields: [toStateId], references: [id], onDelete: Cascade)
+
+  @@map("workflow_transitions")
+}
+
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String   @map("project_id")
+  userId    String   @map("user_id")
+  role      String   @default("developer")
+  joinedAt  DateTime @default(now()) @map("joined_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([userId])
+  @@map("project_members")
+}
+
+model Epic {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  title       String
+  description String?
+  color       String?
+  status      String    @default("active")
+  startDate   DateTime? @map("start_date")
+  endDate     DateTime? @map("end_date")
+  sortOrder   Int       @default(0) @map("sort_order")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requirements Requirement[]
+
+  @@index([projectId, deletedAt])
+  @@map("epics")
+}
+
+model Requirement {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  epicId      String?   @map("epic_id")
+  parentId    String?   @map("parent_id")
+  title       String
+  description String?
+  priority    String    @default("P2")
+  status      String    @default("pending_review")
+  storyPoints Int?      @map("story_points")
+  creatorId   String    @map("creator_id")
+  reviewerId  String?   @map("reviewer_id")
+  reviewNote  String?   @map("review_note")
+  reviewLevel Int       @default(0) @map("review_level")
+  sortOrder   Int       @default(0) @map("sort_order")
+  tags        String[]  @default([])
+  deletedAt   DateTime? @map("deleted_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  epic    Epic?   @relation(fields: [epicId], references: [id], onDelete: SetNull)
+  parent  Requirement?  @relation("RequirementHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children Requirement[] @relation("RequirementHierarchy")
+  creator  User    @relation("RequirementCreator", fields: [creatorId], references: [id])
+  reviewer User?   @relation("RequirementReviewer", fields: [reviewerId], references: [id])
+  tasks    Task[]
+  defects  Defect[]
+  testCases TestCase[]
+
+  @@index([projectId, deletedAt])
+  @@index([status])
+  @@index([parentId])
+  @@map("requirements")
+}
+
+model Task {
+  id              String    @id @default(uuid())
+  projectId       String    @map("project_id")
+  requirementId   String?   @map("requirement_id")
+  title           String
+  description     String?
+  descriptionHtml String?   @map("description_html")
+  priority        String    @default("medium")
+  status        String    @default("todo")
+  startDate     DateTime? @map("start_date")
+  endDate       DateTime? @map("end_date")
+  estimatedHours Float?  @map("estimated_hours")
+  actualHours    Float?  @map("actual_hours")
+  progress      Int       @default(0)
+  storyPoints   Int?      @map("story_points")
+  parentId      String?   @map("parent_id")
+  isKeyTask     Boolean   @default(false) @map("is_key_task")
+  // 管制计划表相关字段（仅关键任务使用）
+  taskGoal       String?  @map("task_goal")
+  helpers        String[] @default([])
+  implementationPlan String? @map("implementation_plan") // 备选：未关联方案时手动填写
+  schemeId       String?  @map("scheme_id") // 关联方案管理模块的方案
+  acceptanceStandard String? @map("acceptance_standard")
+  acceptanceDate     DateTime? @map("acceptance_date")
+  acceptanceLeaderId String?  @map("acceptance_leader_id")
+  acceptanceParticipantIds String[] @default([]) @map("acceptance_participant_ids")
+  taskRemark     String?  @map("task_remark")
+  deletedAt     DateTime? @map("deleted_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requirement  Requirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  assignees    TaskAssignee[]
+  parent       Task?        @relation("TaskHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children     Task[]       @relation("TaskHierarchy")
+  dependencies TaskDependency[] @relation("TaskDependencySource")
+  dependents   TaskDependency[] @relation("TaskDependencyTarget")
+  comments     TaskComment[]
+  timeEntries  TimeEntry[]
+  milestoneId  String?      @map("milestone_id")
+  milestone    Milestone?   @relation(fields: [milestoneId], references: [id], onDelete: SetNull)
+  sprintId     String?      @map("sprint_id")
+  sprint       Sprint?      @relation(fields: [sprintId], references: [id], onDelete: SetNull)
+  scheme       Scheme?     @relation("TaskScheme", fields: [schemeId], references: [id], onDelete: SetNull)
+  files        FileRecord[]
+  tags         TaskTag[]
+  defects      Defect[]
+  testCases    TestCase[]
+  dailyReportItems DailyReportItem[]
+
+  @@index([projectId, deletedAt])
+  @@index([status])
+  @@index([sprintId])
+  @@index([milestoneId])
+  @@index([parentId])
+  @@index([priority])
+  @@index([endDate])
+  @@index([updatedAt])
+  @@map("tasks")
+}
+
+model Tag {
+  id        String   @id @default(uuid())
+  projectId String   @map("project_id")
+  name      String
+  color     String   @default("#1677ff")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  project Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks   TaskTag[]
+  defectTags DefectTag[]
+
+  @@unique([projectId, name])
+  @@map("tags")
+}
+
+model TaskTag {
+  taskId String @map("task_id")
+  tagId  String @map("tag_id")
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, tagId])
+  @@map("task_tags")
+}
+
+model TaskAssignee {
+  id     String @id @default(uuid())
+  taskId String @map("task_id")
+  userId String @map("user_id")
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, userId])
+  @@index([userId])
+  @@map("task_assignees")
+}
+
+model TaskDependency {
+  id           String @id @default(uuid())
+  sourceTaskId String @map("source_task_id")
+  targetTaskId String @map("target_task_id")
+  type         String @default("FS")
+
+  sourceTask Task @relation("TaskDependencySource", fields: [sourceTaskId], references: [id], onDelete: Cascade)
+  targetTask Task @relation("TaskDependencyTarget", fields: [targetTaskId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceTaskId, targetTaskId])
+  @@map("task_dependencies")
+}
+
+model CustomField {
+  id          String   @id @default(uuid())
+  name        String
+  key         String
+  fieldType   String   @map("field_type")
+  options     String?
+  required    Boolean  @default(false)
+  sortOrder   Int      @default(0) @map("sort_order")
+  projectId   String   @map("project_id")
+  entityType  String   @default("task") @map("entity_type")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  values      CustomFieldValue[]
+
+  @@unique([projectId, key])
+  @@map("custom_fields")
+}
+
+model CustomFieldValue {
+  id          String   @id @default(uuid())
+  fieldId     String   @map("field_id")
+  entityId    String   @map("entity_id")
+  value       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  field       CustomField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@unique([fieldId, entityId])
+  @@index([entityId])
+  @@map("custom_field_values")
+}
+
+model SavedView {
+  id          String   @id @default(uuid())
+  name        String
+  entityType  String   @map("entity_type")
+  viewConfig  String   @map("view_config")
+  isDefault   Boolean  @default(false) @map("is_default")
+  isShared    Boolean  @default(false) @map("is_shared")
+  projectId   String?  @map("project_id")
+  userId      String   @map("user_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, userId])
+  @@index([projectId])
+  @@map("saved_views")
+}
+
+model TaskComment {
+  id        String        @id @default(uuid())
+  taskId    String        @map("task_id")
+  userId    String        @map("user_id")
+  content   String
+  parentId  String?       @map("parent_id")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  task    Task          @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent  TaskComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies TaskComment[] @relation("CommentReplies")
+
+  @@index([taskId])
+  @@index([parentId])
+  @@map("task_comments")
+}
+
+model Milestone {
+  id              String    @id @default(uuid())
+  projectId       String    @map("project_id")
+  name            String
+  description     String?
+  dueDate         DateTime? @map("due_date")
+  actualStartDate DateTime? @map("actual_start_date")
+  actualEndDate   DateTime? @map("actual_end_date")
+  status          String    @default("pending")
+  sortOrder       Int       @default(0) @map("sort_order")
+  progress        Int       @default(0)
+  priority        String    @default("medium")
+  tags            String[]  @default([])
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  project      Project              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks        Task[]
+  predecessors MilestoneDependency[] @relation("Predecessor")
+  successors   MilestoneDependency[] @relation("Successor")
+
+  @@index([projectId, deletedAt])
+  @@index([projectId, sortOrder])
+  @@index([projectId, priority])
+  @@map("milestones")
+}
+
+// 里程碑依赖关系
+model MilestoneDependency {
+  id            String @id @default(uuid())
+  predecessorId String @map("predecessor_id")
+  successorId   String @map("successor_id")
+
+  predecessor Milestone @relation("Predecessor", fields: [predecessorId], references: [id], onDelete: Cascade)
+  successor   Milestone @relation("Successor", fields: [successorId], references: [id], onDelete: Cascade)
+
+  @@unique([predecessorId, successorId])
+  @@map("milestone_dependencies")
+}
+
+model Report {
+  id        String   @id @default(uuid())
+  projectId String   @map("project_id")
+  title     String
+  type      String   @default("weekly")
+  templateId String? @map("template_id")
+  content   String?
+  config    Json?    // 自定义报表配置（数据源、维度、指标、筛选条件等）
+  status    String   @default("draft")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  project  Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  template ReportTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  @@map("reports")
+}
+
+model ReportTemplate {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   @default("weekly")
+  content   String
+  isDefault Boolean  @default(false) @map("is_default")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  reports Report[]
+
+  @@map("report_templates")
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  title       String
+  content     String
+  type        String    @default("info")
+  isRead      Boolean   @default(false) @map("is_read")
+  link        String?
+  groupId     String?   @map("group_id")
+  entityType  String?   @map("entity_type")
+  entityId    String?   @map("entity_id")
+  isMuted     Boolean   @default(false) @map("is_muted")
+  mutedUntil  DateTime? @map("muted_until")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([userId, createdAt])
+  @@index([groupId])
+  @@map("notifications")
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  action    String
+  target    String
+  targetId  String   @map("target_id")
+  detail    String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("activity_logs")
+}
+
+model Sprint {
+  id        String    @id @default(uuid())
+  projectId String    @map("project_id")
+  name      String
+  goal      String?
+  startDate DateTime? @map("start_date")
+  endDate   DateTime? @map("end_date")
+  status    String    @default("planning")
+  sortOrder Int       @default(0) @map("sort_order")
+  deletedAt DateTime? @map("deleted_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+  releases Release[]
+  testPlans TestPlan[]
+
+  @@index([projectId, deletedAt])
+  @@map("sprints")
+}
+
+model TimeEntry {
+  id          String    @id @default(uuid())
+  taskId      String    @map("task_id")
+  userId      String    @map("user_id")
+  date        DateTime
+  hours       Float
+  description String?
+  status      String    @default("pending")
+  approverId  String?   @map("approver_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  task      Task  @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user      User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  approver  User? @relation("TimeEntryApprover", fields: [approverId], references: [id], onDelete: SetNull)
+  costEntries CostEntry[] @relation("CostEntryTimeEntry")
+
+  @@index([taskId])
+  @@index([userId])
+  @@map("time_entries")
+}
+
+model FileRecord {
+  id           String    @id @default(uuid())
+  projectId    String    @map("project_id")
+  taskId       String?   @map("task_id")
+  userId       String    @map("user_id")
+  fileName     String    @map("file_name")
+  originalName String    @map("original_name")
+  mimeType     String    @map("mime_type")
+  size         Int
+  objectKey    String    @map("object_key")
+  category     String    @default("other") @map("category")
+  description  String?   @map("description")
+  accessLevel  String    @default("project") @map("access_level")
+  version      Int       @default(1)
+  parentFileId String?   @map("parent_file_id")
+  tags         String[]  @default([])
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  task      Task?       @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentFile FileRecord?  @relation("FileVersionChain", fields: [parentFileId], references: [id], onDelete: SetNull)
+  childFiles FileRecord[] @relation("FileVersionChain")
+
+  @@index([projectId, deletedAt])
+  @@index([category])
+  @@index([accessLevel])
+  @@index([parentFileId])
+  @@index([projectId, category])
+  @@map("file_records")
+}
+
+// ========== 项目 Wiki 页面 ==========
+
+model WikiPage {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  title       String
+  content     String    @db.Text
+  contentHtml String?   @map("content_html") @db.Text
+  parentId    String?   @map("parent_id")
+  sortOrder   Int       @default(0) @map("sort_order")
+  viewCount   Int       @default(0) @map("view_count")
+  isPinned    Boolean   @default(false) @map("is_pinned")
+  createdById String    @map("created_by_id")
+  updatedById String?   @map("updated_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  parent    WikiPage?     @relation("WikiHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children  WikiPage[]    @relation("WikiHierarchy")
+  versions  WikiVersion[]
+  createdBy User          @relation("WikiPageCreatedBy", fields: [createdById], references: [id])
+  updatedBy User?         @relation("WikiPageUpdatedBy", fields: [updatedById], references: [id])
+
+  @@index([projectId, deletedAt])
+  @@index([parentId])
+  @@index([projectId, title])
+  @@map("wiki_pages")
+}
+
+// ========== Wiki 页面版本历史 ==========
+
+model WikiVersion {
+  id          String   @id @default(uuid())
+  pageId      String   @map("page_id")
+  title       String
+  content     String   @db.Text
+  contentHtml String?  @map("content_html") @db.Text
+  version     Int
+  createdById String   @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  page      WikiPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  createdBy User     @relation(fields: [createdById], references: [id])
+
+  @@index([pageId, version])
+  @@map("wiki_versions")
+}
+
+// ========== 项目模板 ==========
+
+model ProjectTemplate {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  config      Json
+  createdById String    @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  @@map("project_templates")
+}
+
+// ========== 自定义角色 ==========
+
+model CustomRole {
+  id          String   @id @default(uuid())
+  projectId   String   @map("project_id")
+  name        String
+  permissions Json
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  project Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  members MemberRole[]
+
+  @@unique([projectId, name])
+  @@map("custom_roles")
+}
+
+model MemberRole {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  projectId    String    @map("project_id")
+  customRoleId String?   @map("custom_role_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project    Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  customRole CustomRole? @relation(fields: [customRoleId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, projectId])
+  @@map("member_roles")
+}
+
+// ========== 项目讨论 ==========
+
+model Discussion {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  title       String
+  content     String    @db.Text
+  category    String    @default("general")
+  isPinned    Boolean   @default(false) @map("is_pinned")
+  isResolved  Boolean   @default(false) @map("is_resolved")
+  viewCount   Int       @default(0) @map("view_count")
+  createdById String    @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  project   Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy User               @relation("DiscussionCreatedBy", fields: [createdById], references: [id])
+  replies   DiscussionReply[]
+
+  @@index([projectId, deletedAt])
+  @@index([projectId, category])
+  @@map("discussions")
+}
+
+model DiscussionReply {
+  id           String    @id @default(uuid())
+  discussionId String    @map("discussion_id")
+  userId       String    @map("user_id")
+  content      String    @db.Text
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  discussion Discussion @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  user       User       @relation("DiscussionReplyUser", fields: [userId], references: [id])
+
+  @@index([discussionId, deletedAt])
+  @@map("discussion_replies")
+}
+
+// ========== API Key 认证 ==========
+
+model ApiKey {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  name       String
+  keyPrefix  String    @map("key_prefix")
+  keyHash    String    @map("key_hash")
+  lastUsedAt DateTime? @map("last_used_at")
+  expiresAt  DateTime? @map("expires_at")
+  isActive   Boolean   @default(true) @map("is_active")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([keyPrefix, isActive])
+  @@map("api_keys")
+}
+
+// ========== 成本管理与预算 ==========
+
+model Budget {
+  id           String   @id @default(uuid())
+  projectId    String   @map("project_id")
+  totalBudget  Float    @map("total_budget")
+  laborRate    Float?   @map("labor_rate")
+  name         String?
+  description  String?
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  project     Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  costEntries CostEntry[]
+  categories  BudgetCategory[]
+
+  @@index([projectId])
+  @@map("budgets")
+}
+
+model BudgetCategory {
+  id        String   @id @default(uuid())
+  budgetId  String   @map("budget_id")
+  name      String
+  color     String   @default("#1677ff")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  budget      Budget      @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  costEntries CostEntry[]
+
+  @@unique([budgetId, name])
+  @@map("budget_categories")
+}
+
+model CostEntry {
+  id          String   @id @default(uuid())
+  budgetId    String   @map("budget_id")
+  category    String   // labor / material / other / custom
+  categoryId  String?  @map("category_id")
+  description String
+  amount      Float
+  date        DateTime
+  status      String   @default("pending_approval") @map("status")
+  approverId  String?  @map("approver_id")
+  reviewNote  String?  @map("review_note")
+  timeEntryId String?  @map("time_entry_id")
+  createdById String   @map("created_by_id")
+  isRecurring Boolean  @default(false) @map("is_recurring")
+  recurringInterval String? @map("recurring_interval") // monthly / quarterly / yearly
+  lastRecurredAt DateTime? @map("last_recurred_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  budget    Budget            @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  categoryRel BudgetCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdBy User              @relation("CostEntryCreatedBy", fields: [createdById], references: [id])
+  timeEntry TimeEntry?        @relation("CostEntryTimeEntry", fields: [timeEntryId], references: [id], onDelete: SetNull)
+  approver  User?             @relation("CostEntryApprover", fields: [approverId], references: [id], onDelete: SetNull)
+
+  @@index([budgetId])
+  @@index([budgetId, category])
+  @@index([categoryId])
+  @@index([status])
+  @@map("cost_entries")
+}
+
+// ========== 审计日志 ==========
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  action     String   // CREATE / UPDATE / DELETE / RESTORE / APPROVE / REJECT
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  entityName String?  @map("entity_name")
+  projectId  String?  @map("project_id")
+  changes    Json?
+  ipAddress  String?  @map("ip_address")
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user    User     @relation(fields: [userId], references: [id])
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([projectId])
+  @@index([createdAt])
+  @@index([userId])
+  @@map("audit_logs")
+}
+
+// ========== 自定义仪表盘 Widget ==========
+
+model DashboardWidget {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  widgetKey String   @map("widget_key")
+  config    Json?
+  position  Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, widgetKey])
+  @@map("dashboard_widgets")
+}
+
+// ========== 审批记录 ==========
+
+model ApprovalRecord {
+  id           String   @id @default(uuid())
+  entityType   String   @map("entity_type")   // requirement / time_entry
+  entityId     String   @map("entity_id")      // 关联的需求/工时ID
+  entityName   String?  @map("entity_name")    // 需求标题/工时描述
+  projectId    String?  @map("project_id")
+  result       String   // approved / rejected
+  reviewNote   String?  @map("review_note")
+  approverId   String   @map("approver_id")    // 审批人
+  modifiedFrom String?  @map("modified_from")  // 修改前的审批结果
+  modifiedBy   String?  @map("modified_by")    // 修改人ID
+  modifiedAt   DateTime? @map("modified_at")   // 修改时间
+  modifyNote   String?  @map("modify_note")    // 修改原因
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  approver     User     @relation("ApprovalRecordApprover", fields: [approverId], references: [id])
+  modifier     User?    @relation("ApprovalRecordModifier", fields: [modifiedBy], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([projectId])
+  @@index([approverId])
+  @@index([createdAt])
+  @@map("approval_records")
+}
+
+// ========== 系统设置 ==========
+
+model SystemSettings {
+  key       String   @id
+  value     String   @db.Text
+  category  String   @default("general")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@map("system_settings")
+}
+
+// ========== 风险管理 ==========
+
+model Risk {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  title       String
+  description String?
+  probability String    @default("medium")  // low / medium / high / critical
+  impact      String    @default("medium")  // low / medium / high / critical
+  riskLevel   String    @default("medium")  // low / medium / high / critical (auto-calculated)
+  status      String    @default("identified")  // identified / analyzing / mitigated / closed
+  mitigation  String?
+  ownerId     String    @map("owner_id")
+  closedAt    DateTime? @map("closed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  owner   User    @relation(fields: [ownerId], references: [id])
+
+  @@index([projectId])
+  @@index([status])
+  @@map("risks")
+}
+
+// ========== 缺陷/Bug管理 ==========
+
+model Defect {
+  id            String    @id @default(uuid())
+  projectId     String    @map("project_id")
+  title         String
+  description   String?
+  severity      String    @default("medium")  // low / medium / high / critical
+  priority      String    @default("medium") @map("priority") // immediate / high / medium / low
+  status        String    @default("new")     // new / confirmed / fixing / fixed / verified / closed / reopened
+  resolution    String?   @map("resolution")  // fixed / wontfix / duplicate / invalid / later
+  stepsToRepro  String?   @map("steps_to_repro")
+  environment   String?   // 环境信息
+  requirementId String?   @map("requirement_id")
+  taskId        String?   @map("task_id")
+  assignedToId  String?   @map("assigned_to_id")
+  reportedById  String    @map("reported_by_id")
+  dueDate       DateTime? @map("due_date")
+  deletedAt     DateTime? @map("deleted_at")
+  version       String?   // 发现版本
+  fixedVersion  String?   @map("fixed_version")
+  resolvedAt    DateTime? @map("resolved_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requirement Requirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  task        Task?        @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  assignedTo  User?        @relation("DefectAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  reportedBy  User         @relation("DefectReporter", fields: [reportedById], references: [id])
+  comments    DefectComment[]
+  tags        DefectTag[]
+  testCases   TestCase[]
+
+  @@index([projectId])
+  @@index([status])
+  @@index([severity])
+  @@index([assignedToId])
+  @@index([deletedAt])
+  @@map("defects")
+}
+
+model DefectComment {
+  id        String   @id @default(uuid())
+  defectId  String   @map("defect_id")
+  userId    String   @map("user_id")
+  content   String   @db.Text
+  parentId  String?  @map("parent_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  defect   Defect         @relation(fields: [defectId], references: [id], onDelete: Cascade)
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent   DefectComment? @relation("DefectCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  DefectComment[] @relation("DefectCommentReplies")
+
+  @@index([defectId])
+  @@index([parentId])
+  @@map("defect_comments")
+}
+
+model DefectTag {
+  id       String @id @default(uuid())
+  defectId String @map("defect_id")
+  tagId    String @map("tag_id")
+
+  defect Defect @relation(fields: [defectId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([defectId, tagId])
+  @@index([defectId])
+  @@index([tagId])
+  @@map("defect_tags")
+}
+
+model AutomationRule {
+  id               String   @id @default(uuid())
+  projectId        String   @map("project_id")
+  name             String
+  triggerEvent     String   @map("trigger_event")
+  triggerCondition String?  @map("trigger_condition") @db.Text
+  actionType       String   @map("action_type")
+  actionConfig     Json?    @map("action_config")
+  enabled          Boolean  @default(true)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  executionLogs AutomationExecutionLog[]
+
+  @@index([projectId])
+  @@index([triggerEvent])
+  @@map("automation_rules")
+}
+
+model AutomationExecutionLog {
+  id           String   @id @default(uuid())
+  ruleId       String   @map("rule_id")
+  triggerEvent String   @map("trigger_event")
+  entityType   String?  @map("entity_type")
+  entityId     String?  @map("entity_id")
+  success      Boolean  @default(true)
+  error        String?
+  executionMs  Int?     @map("execution_ms")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  rule AutomationRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId])
+  @@index([createdAt])
+  @@map("automation_execution_logs")
+}
+
+// ========== 发布管理 ==========
+
+model Release {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  version     String
+  name        String
+  description String?
+  status      String    @default("planned") // planned / in_progress / testing / released / rolled_back
+  releaseDate DateTime? @map("release_date")
+  notes       String?   @map("release_notes") @db.Text
+  sprintId    String?   @map("sprint_id")
+  createdById String    @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sprint    Sprint? @relation(fields: [sprintId], references: [id], onDelete: SetNull)
+  createdBy User    @relation("ReleaseCreator", fields: [createdById], references: [id])
+
+  @@index([projectId])
+  @@index([status])
+  @@map("releases")
+}
+
+// ========== OKR 目标管理 ==========
+
+model Objective {
+  id          String   @id @default(uuid())
+  projectId   String?  @map("project_id")
+  title       String
+  description String?
+  status      String   @default("active") // active / completed / cancelled
+  progress    Int      @default(0)
+  period      String   @default("quarterly") // weekly / monthly / quarterly / annual
+  periodStart DateTime? @map("period_start")
+  periodEnd   DateTime? @map("period_end")
+  parentId    String?  @map("parent_id")
+  ownerId     String   @map("owner_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  project  Project?    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  owner    User        @relation("ObjectiveOwner", fields: [ownerId], references: [id])
+  parent   Objective?  @relation("SubObjectives", fields: [parentId], references: [id], onDelete: SetNull)
+  children Objective[] @relation("SubObjectives")
+  keyResults KeyResult[]
+
+  @@index([projectId])
+  @@index([status])
+  @@map("objectives")
+}
+
+model KeyResult {
+  id          String   @id @default(uuid())
+  objectiveId String   @map("objective_id")
+  title       String
+  type        String   @default("percentage") // percentage / number / boolean
+  unit        String?
+  target      Float    @default(100)
+  current     Float    @default(0)
+  status      String   @default("not_started") // not_started / on_track / at_risk / behind / completed
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  objective Objective @relation(fields: [objectiveId], references: [id], onDelete: Cascade)
+
+  @@index([objectiveId])
+  @@map("key_results")
+}
+
+// ========== 团队组织管理 ==========
+
+model Department {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  parentId    String?  @map("parent_id")
+  managerId   String?  @map("manager_id")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  parent   Department?  @relation("DeptHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Department[] @relation("DeptHierarchy")
+  manager  User?        @relation("DeptManager", fields: [managerId], references: [id], onDelete: SetNull)
+  members  User[]       @relation("UserDepartment")
+  teams    Team[]
+
+  @@map("departments")
+}
+
+model Team {
+  id           String   @id @default(uuid())
+  name         String
+  description  String?
+  departmentId String?  @map("department_id")
+  leaderId     String?  @map("leader_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  leader     User?       @relation("TeamLeader", fields: [leaderId], references: [id], onDelete: SetNull)
+  members    User[]      @relation("UserTeam")
+
+  @@map("teams")
+}
+
+// ========== 测试用例管理 ==========
+
+model TestPlan {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  name        String
+  description String?
+  status      String    @default("draft") // draft / active / completed
+  sprintId    String?   @map("sprint_id")
+  startDate   DateTime? @map("start_date")
+  endDate     DateTime? @map("end_date")
+  createdById String    @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  project    Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sprint     Sprint?       @relation(fields: [sprintId], references: [id], onDelete: SetNull)
+  createdBy  User          @relation("TestPlanCreator", fields: [createdById], references: [id])
+  executions TestExecution[]
+  testCases  TestCase[]
+
+  @@index([projectId])
+  @@map("test_plans")
+}
+
+model TestSuite {
+  id          String   @id @default(uuid())
+  projectId   String   @map("project_id")
+  name        String
+  description String?  @db.Text
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  testCases TestCase[]
+
+  @@index([projectId])
+  @@map("test_suites")
+}
+
+model TestCase {
+  id            String    @id @default(uuid())
+  projectId     String    @map("project_id")
+  testPlanId    String?   @map("test_plan_id")
+  title         String
+  description   String?
+  steps         String?   @db.Text    // JSON array of steps
+  expectedResult String?  @map("expected_result") @db.Text
+  type          String    @default("functional")  // functional / performance / security / ui / api
+  priority      String    @default("medium")      // low / medium / high / critical
+  status        String    @default("draft")       // draft / ready / running / passed / failed / skipped
+  requirementId String?   @map("requirement_id")
+  taskId        String?   @map("task_id")
+  defectId      String?   @map("defect_id")
+  testSuiteId   String?   @map("test_suite_id")
+  sortOrder     Int       @default(0) @map("sort_order")
+  createdById   String    @map("created_by_id")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  testPlan    TestPlan?    @relation(fields: [testPlanId], references: [id], onDelete: SetNull)
+  requirement Requirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  task        Task?        @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  defect      Defect?      @relation(fields: [defectId], references: [id], onDelete: SetNull)
+  testSuite   TestSuite?   @relation(fields: [testSuiteId], references: [id], onDelete: SetNull)
+  createdBy   User         @relation("TestCaseCreator", fields: [createdById], references: [id])
+  executions  TestExecution[]
+
+  @@index([projectId])
+  @@index([testPlanId])
+  @@index([defectId])
+  @@index([testSuiteId])
+  @@map("test_cases")
+}
+
+model TestExecution {
+  id          String    @id @default(uuid())
+  testCaseId  String    @map("test_case_id")
+  testPlanId  String    @map("test_plan_id")
+  executedById String   @map("executed_by_id")
+  status      String    @default("pending")  // pending / passed / failed / blocked / skipped
+  actualResult String?  @map("actual_result") @db.Text
+  notes       String?
+  executedAt  DateTime? @map("executed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  testCase   TestCase @relation(fields: [testCaseId], references: [id], onDelete: Cascade)
+  testPlan   TestPlan @relation(fields: [testPlanId], references: [id], onDelete: Cascade)
+  executedBy User     @relation("TestExecutionUser", fields: [executedById], references: [id])
+
+  @@index([testCaseId])
+  @@index([testPlanId])
+  @@index([status])
+  @@map("test_executions")
+}
+
+// ========== 日报汇报系统 ==========
+
+model DailyReport {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  reportDate DateTime  @map("report_date")
+  title      String?
+  summary    String?   @db.Text
+  risks      String?   @db.Text
+  notes      String?   @db.Text
+  status     String    @default("draft") // draft / submitted
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  deletedAt  DateTime? @map("deleted_at")
+
+  user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items DailyReportItem[]
+
+  @@unique([userId, reportDate])
+  @@index([userId, reportDate])
+  @@index([status])
+  @@map("daily_reports")
+}
+
+model DailyReportItem {
+  id            String   @id @default(uuid())
+  reportId      String   @map("report_id")
+  projectId     String   @map("project_id")
+  taskId        String?  @map("task_id")
+  sortOrder     Int      @default(0) @map("sort_order")
+  workType      String   @default("development") // development / testing / meeting / document / review / maintenance / other
+  workContent   String   @db.Text
+  workHours     Float?   @map("work_hours")
+  progressDelta Int?     @map("progress_delta")
+  status        String   @default("completed") // completed / in_progress / blocked
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  report  DailyReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  task    Task?       @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  project Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+  @@index([taskId])
+  @@index([projectId])
+  @@map("daily_report_items")
+}
+
+model CompiledReport {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  projectId    String?   @map("project_id")
+  type         String    // weekly / monthly / project
+  periodStart  DateTime  @map("period_start")
+  periodEnd    DateTime  @map("period_end")
+  title        String
+  status       String    @default("draft") // draft / processed / published
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  deletedAt    DateTime? @map("deleted_at")
+
+  user     User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project  Project?              @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  versions CompiledReportVersion[]
+
+  @@index([userId, type])
+  @@index([projectId, type])
+  @@index([periodStart, periodEnd])
+  @@map("compiled_reports")
+}
+
+model CompiledReportVersion {
+  id             String   @id @default(uuid())
+  compiledReportId String @map("compiled_report_id")
+  versionNumber  Int      @map("version_number")
+  sourceType     String   @map("source_type") // compiled / ai_processed
+  content        String   @db.Text
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  compiledReport CompiledReport @relation(fields: [compiledReportId], references: [id], onDelete: Cascade)
+
+  @@index([compiledReportId])
+  @@map("compiled_report_versions")
+}
+
+// ========== 方案管理模块 ==========
+
+model Scheme {
+  id          String    @id @default(uuid())
+  projectId   String    @map("project_id")
+  title       String
+  content     String?   @db.Text
+  contentHtml String?   @map("content_html") @db.Text
+  status      String    @default("draft")
+  priority    String    @default("medium")
+  category    String?   @default("general")
+  tags        String[]  @default([])
+  createdById String    @map("created_by_id")
+  updatedById String?   @map("updated_by_id")
+  reviewerId  String?   @map("reviewer_id")
+  reviewNote  String?   @map("review_note") @db.Text
+  submittedAt DateTime? @map("submitted_at")
+  reviewedAt  DateTime? @map("reviewed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy   User      @relation("SchemeCreator", fields: [createdById], references: [id])
+  updatedBy   User?     @relation("SchemeUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+  reviewer    User?     @relation("SchemeReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  versions    SchemeVersion[]
+  flowcharts  SchemeFlowchart[]
+  mindmaps    SchemeMindMap[]
+  associations SchemeAssociation[]
+  reviews     SchemeReview[]
+  comments    SchemeComment[]
+  costEstimates SchemeCostEstimate[]
+  tasks       Task[]          @relation("TaskScheme")
+
+  @@index([projectId, deletedAt])
+  @@index([status])
+  @@map("schemes")
+}
+
+model SchemeVersion {
+  id            String   @id @default(uuid())
+  schemeId      String   @map("scheme_id")
+  title         String
+  content       String?  @db.Text
+  contentHtml   String?  @map("content_html") @db.Text
+  flowchartSnap String?  @map("flowchart_snap") @db.Text
+  version       Int
+  changeNote    String?  @map("change_note") @db.Text
+  createdById   String   @map("created_by_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  scheme        Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+  createdBy     User     @relation("SchemeVersionCreator", fields: [createdById], references: [id])
+
+  @@index([schemeId, version])
+  @@map("scheme_versions")
+}
+
+model SchemeFlowchart {
+  id          String   @id @default(uuid())
+  schemeId    String   @map("scheme_id")
+  name        String
+  description String?
+  nodesData   String   @map("nodes_data") @db.Text
+  edgesData   String   @map("edges_data") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  scheme      Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+
+  @@index([schemeId])
+  @@map("scheme_flowcharts")
+}
+
+model SchemeMindMap {
+  id          String   @id @default(uuid())
+  schemeId    String   @map("scheme_id")
+  name        String
+  description String?
+  content     String   @db.Text          // Markdown格式内容
+  layout      String   @default("tree")  // tree/radial/fishbone
+  theme       String   @default("default") // default/dark/colorful
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  scheme      Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+
+  @@index([schemeId])
+  @@map("scheme_mindmaps")
+}
+
+model SchemeAssociation {
+  id          String   @id @default(uuid())
+  schemeId    String   @map("scheme_id")
+  entityType  String   @map("entity_type")
+  entityId    String   @map("entity_id")
+  entityName  String?  @map("entity_name")
+  note        String?
+  createdById String   @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  scheme      Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+  createdBy   User     @relation("SchemeAssociationCreator", fields: [createdById], references: [id])
+
+  @@unique([schemeId, entityType, entityId])
+  @@index([schemeId])
+  @@index([entityType, entityId])
+  @@map("scheme_associations")
+}
+
+model SchemeReview {
+  id         String   @id @default(uuid())
+  schemeId   String   @map("scheme_id")
+  action     String
+  reviewNote String?  @map("review_note") @db.Text
+  reviewerId String   @map("reviewer_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  scheme     Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+  reviewer   User     @relation("SchemeReviewReviewer", fields: [reviewerId], references: [id])
+
+  @@index([schemeId])
+  @@index([reviewerId])
+  @@map("scheme_reviews")
+}
+
+model SchemeComment {
+  id           String   @id @default(uuid())
+  schemeId     String   @map("scheme_id")
+  content      String   @db.Text
+  parentId     String?  @map("parent_id")
+  targetType   String?  @map("target_type")   // "content" | "flowchart" | "mindmap" | null(全局)
+  targetId     String?  @map("target_id")     // 关联的目标ID（流程图节点ID等）
+  quoteText    String?  @map("quote_text")    // 引用的原文片段
+  resolved     Boolean  @default(false)
+  createdById  String   @map("created_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  scheme       Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+  parent       SchemeComment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies      SchemeComment[] @relation("CommentReplies")
+  createdBy    User     @relation("SchemeCommentCreator", fields: [createdById], references: [id])
+
+  @@index([schemeId])
+  @@index([parentId])
+  @@index([createdById])
+  @@map("scheme_comments")
+}
+
+model SchemeCostEstimate {
+  id           String   @id @default(uuid())
+  schemeId     String   @map("scheme_id")
+  type         String   @default("labor")    // "labor" | "resource" | "other"
+  role         String?                      // 角色（前端/后端/测试等）
+  description  String?                      // 描述
+  unit         String   @default("人天")     // 单位
+  quantity     Float    @default(0)          // 数量
+  unitCost     Float    @default(0) @map("unit_cost")  // 单价
+  totalCost    Float    @default(0) @map("total_cost")  // 小计
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdById  String   @map("created_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  scheme       Scheme   @relation(fields: [schemeId], references: [id], onDelete: Cascade)
+  createdBy    User     @relation("SchemeCostCreator", fields: [createdById], references: [id])
+
+  @@index([schemeId])
+  @@map("scheme_cost_estimates")
+}
+
+model Integration {
+  id           String   @id @default(uuid())
+  projectId    String   @map("project_id")
+  name         String
+  type         String
+  config       Json?
+  webhookToken String?  @map("webhook_token")
+  createdBy    String   @map("created_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [createdBy], references: [id])
+
+  @@unique([webhookToken])
+  @@index([projectId])
+  @@index([type])
+  @@map("integrations")
+}
+
+model TaskTemplate {
+  id             String    @id @default(uuid())
+  name           String
+  description    String?
+  titlePattern   String?   @map("title_pattern")
+  priority       String?
+  estimatedHours Float?    @map("estimated_hours")
+  projectId      String?   @map("project_id")
+  userId         String    @map("user_id")
+  isShared       Boolean   @default(false) @map("is_shared")
+  checklist      String?
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([projectId])
+  @@map("task_templates")
+}
+
+model Baseline {
+  id           String   @id @default(uuid())
+  name         String
+  projectId    String   @map("project_id")
+  snapshotData String   @map("snapshot_data") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("baselines")
+}

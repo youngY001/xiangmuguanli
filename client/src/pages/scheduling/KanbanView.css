@@ -1,0 +1,732 @@
+/* ============ 排序工具栏 ============ */
+
+.kanban-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 4px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ============ 泳道视图 ============ */
+
+.kanban-swimlane-container {
+  overflow: auto;
+  max-height: calc(100vh - 280px);
+}
+
+.kanban-swimlane-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg-container);
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 2px;
+}
+
+.kanban-swimlane-header__spacer {
+  width: 140px;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.kanban-swimlane-header__col {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 3px solid transparent;
+  background: #fafafa;
+  border-radius: 6px 6px 0 0;
+  margin: 0 2px;
+}
+
+.kanban-swimlane-row {
+  display: flex;
+  border-bottom: 1px solid #f5f5f5;
+  min-height: 80px;
+  transition: background-color 0.15s ease;
+}
+
+.kanban-swimlane-row:hover {
+  background: #fafafa;
+}
+
+.kanban-swimlane-row__label {
+  width: 140px;
+  min-width: 140px;
+  flex-shrink: 0;
+  padding: 12px 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border-left: 3px solid transparent;
+  background: #fafafa;
+}
+
+.kanban-swimlane-row__label-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.kanban-swimlane-row__cell {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 60px;
+}
+
+.kanban-swimlane-row__cell-empty {
+  min-height: 40px;
+  border: 1px dashed #f0f0f0;
+  border-radius: 6px;
+}
+
+/* 深色模式泳道 */
+
+html.dark .kanban-swimlane-header {
+  background: #1f1f1f;
+  border-bottom-color: #303030;
+}
+
+html.dark .kanban-swimlane-header__col {
+  background: #1f1f1f;
+}
+
+html.dark .kanban-swimlane-row {
+  border-bottom-color: #303030;
+}
+
+html.dark .kanban-swimlane-row:hover {
+  background: #1f1f1f;
+}
+
+html.dark .kanban-swimlane-row__label {
+  background: #1f1f1f;
+}
+
+html.dark .kanban-swimlane-row__cell-empty {
+  border-color: #434343;
+}
+
+/* ============ 看板容器 ============ */
+
+.kanban-board {
+  display: flex;
+  gap: 16px;
+  height: calc(100vh - 260px);
+  min-height: 500px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+/* ============ 列样式 ============ */
+
+.kanban-column {
+  flex: 1;
+  min-width: 280px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border-top: 3px solid transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kanban-column--over {
+  background: var(--color-bg-blue);
+  box-shadow: inset 0 0 0 2px #91caff;
+}
+
+/* 折叠列 */
+
+.kanban-column--collapsed {
+  flex: 0 0 48px;
+  min-width: 48px;
+  max-width: 48px;
+  align-items: center;
+}
+
+.kanban-column--collapsed .kanban-column__header-left {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.kanban-column--collapsed .kanban-column__label {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.kanban-column--collapsed .kanban-column__count {
+  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+}
+
+/* 列头 */
+
+.kanban-column__header {
+  padding: 12px 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.kanban-column__header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kanban-column__stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 0;
+}
+
+.kanban-column__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #8c8c8c;
+  background: #f5f5f5;
+  padding: 1px 6px;
+  border-radius: 4px;
+  line-height: 18px;
+}
+
+.kanban-column__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kanban-column__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.kanban-column__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c8c8c;
+  background: #e8e8e8;
+  border-radius: 10px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.kanban-column__count--over {
+  background: #ff4d4f;
+  color: #fff;
+  animation: pulse-wip 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-wip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* WIP 限制标签 */
+
+.kanban-column__wip {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8c8c8c;
+  background: #f0f0f0;
+  padding: 1px 6px;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.kanban-column__wip--over {
+  color: #ff4d4f;
+  background: #fff2f0;
+  font-weight: 600;
+}
+
+/* 列体 */
+
+.kanban-column__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+  contain: layout style paint;
+  will-change: scroll-position;
+}
+
+/* 列空状态 */
+
+.kanban-column__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+/* ============ 任务卡片 ============ */
+
+.kanban-card {
+  background: var(--color-bg-container);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0f0f0;
+  border-left: 3px solid transparent;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+  outline: none;
+  position: relative;
+}
+
+.kanban-card:hover {
+  border-color: #d9d9d9;
+  outline: 1px solid rgba(0, 0, 0, 0.06);
+  outline-offset: -1px;
+  transform: translateY(-1px);
+}
+
+.kanban-card:focus-visible {
+  box-shadow: 0 0 0 2px #0891b2;
+  border-color: #0891b2;
+}
+
+/* 选中状态 */
+
+.kanban-card--selected {
+  border-color: #0891b2;
+  background: var(--color-bg-blue-light);
+  box-shadow: 0 0 0 1px #0891b2, 0 2px 8px rgba(8, 145, 178, 0.15);
+}
+
+.kanban-card--selected:hover {
+  background: #e6f0ff;
+}
+
+/* 卡片复选框 */
+
+.kanban-card__checkbox {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+}
+
+.kanban-card__checkbox .ant-checkbox {
+  transform: scale(1.1);
+}
+
+/* 优先级左边框指示 */
+.kanban-card--priority-critical { border-left-color: #ff4d4f; }
+.kanban-card--priority-high { border-left-color: #fa8c16; }
+.kanban-card--priority-medium { border-left-color: #0891b2; }
+.kanban-card--priority-low { border-left-color: #8c8c8c; }
+
+/* 已延期卡片样式 */
+
+.kanban-card--overdue {
+  border-left-color: #ff4d4f !important;
+  background: #fff2f0;
+}
+
+html.dark .kanban-card--overdue {
+  background: #2c1618;
+}
+
+/* 拖拽覆盖层 */
+
+.kanban-card--overlay {
+  width: 268px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: rotate(2deg);
+  cursor: grabbing;
+  border-color: #91caff;
+}
+
+/* 卡片头部：标题 + 优先级 */
+
+.kanban-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* 卡片进度条 */
+
+.kanban-card__progress {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
+
+.kanban-card__progress .ant-progress {
+  flex: 1;
+  margin: 0;
+}
+
+/* 卡片底部：指派人 + 截止日期 */
+
+.kanban-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kanban-card__footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.kanban-card__assignees {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============ 快速添加任务 ============ */
+
+.kanban-quick-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 8px;
+  background: transparent;
+  color: #8c8c8c;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.kanban-quick-add:hover {
+  border-color: #0891b2;
+  color: #0891b2;
+  background: var(--color-bg-blue-light);
+}
+
+.kanban-quick-add--editing {
+  margin-top: 4px;
+}
+
+.kanban-quick-add--editing .ant-input {
+  border-radius: 6px;
+}
+
+/* ============ 批量操作提示 ============ */
+
+.kanban-batch-hint {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--color-bg-blue-light);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+/* ============ WIP 限制设置弹窗 ============ */
+
+.kanban-wip-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.kanban-wip-modal {
+  background: var(--color-bg-container);
+  border-radius: 12px;
+  padding: 20px 24px;
+  min-width: 360px;
+  max-width: 440px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.kanban-wip-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.kanban-wip-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kanban-wip-modal__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kanban-wip-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ============ 滚动条美化 ============ */
+
+.kanban-column__body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kanban-column__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-column__body::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 2px;
+}
+
+.kanban-column__body::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.kanban-board::-webkit-scrollbar {
+  height: 6px;
+}
+
+.kanban-board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-board::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.kanban-board::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+/* ============ 响应式布局 ============ */
+
+@media (max-width: 1200px) {
+  .kanban-board {
+    gap: 12px;
+  }
+
+  .kanban-column {
+    min-width: 240px;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kanban-board {
+    gap: 8px;
+    height: auto;
+    min-height: 400px;
+    overflow-y: auto;
+    flex-wrap: wrap;
+  }
+
+  .kanban-column {
+    min-width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    margin-bottom: 8px;
+  }
+
+  .kanban-toolbar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .kanban-column {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ============ 深色模式适配 ============ */
+
+html.dark .kanban-column {
+  background: #1f1f1f;
+}
+
+html.dark .kanban-column--over {
+  background: #111d2c;
+  box-shadow: inset 0 0 0 2px #15395b;
+}
+
+html.dark .kanban-column__label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .kanban-column__count {
+  color: rgba(255, 255, 255, 0.45);
+  background: #303030;
+}
+
+html.dark .kanban-column__count--over {
+  background: #a8071a;
+  color: #fff;
+}
+
+html.dark .kanban-column__wip {
+  color: rgba(255, 255, 255, 0.45);
+  background: #303030;
+}
+
+html.dark .kanban-column__wip--over {
+  color: #ff7875;
+  background: #2c1618;
+}
+
+html.dark .kanban-card {
+  background: #262626;
+  border-color: #303030;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .kanban-card:hover {
+  border-color: #434343;
+  outline: 1px solid rgba(255, 255, 255, 0.06);
+  outline-offset: -1px;
+}
+
+html.dark .kanban-card:focus-visible {
+  box-shadow: 0 0 0 2px #0891b2;
+  border-color: #0891b2;
+}
+
+html.dark .kanban-card--selected {
+  border-color: #0891b2;
+  background: #111d2c;
+  box-shadow: 0 0 0 1px #0891b2, 0 2px 8px rgba(8, 145, 178, 0.2);
+}
+
+html.dark .kanban-card--selected:hover {
+  background: #0d1b2a;
+}
+
+html.dark .kanban-card--overlay {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-color: #15395b;
+}
+
+html.dark .kanban-column__empty {
+  border-color: #434343;
+}
+
+html.dark .kanban-quick-add {
+  border-color: #434343;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+html.dark .kanban-quick-add:hover {
+  border-color: #0891b2;
+  color: #4096ff;
+  background: #111d2c;
+}
+
+html.dark .kanban-batch-hint {
+  background: #111d2c;
+}
+
+html.dark .kanban-wip-modal {
+  background: #1f1f1f;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .kanban-wip-modal__row {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .kanban-column__body::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+html.dark .kanban-column__body::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+html.dark .kanban-board::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+html.dark .kanban-board::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+html.dark .kanban-card__footer-left .ant-typography {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+html.dark .kanban-wip-modal .ant-checkbox-wrapper {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .kanban-column__stat {
+  background: #303030;
+  color: rgba(255, 255, 255, 0.45);
+}

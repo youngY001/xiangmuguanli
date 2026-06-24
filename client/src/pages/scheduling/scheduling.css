@@ -1,0 +1,171 @@
+/* ============ 排期管理模块全局样式 ============ */
+
+/* 视图切换过渡动画 */
+.scheduling-view-enter {
+  animation: schedulingViewFadeIn 0.3s ease-out;
+}
+
+@keyframes schedulingViewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 批量操作栏动画 */
+.batch-bar-enter {
+  animation: batchBarSlideDown 0.25s ease-out;
+}
+
+@keyframes batchBarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ 筛选栏样式 ============ */
+
+.filter-bar-container {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+html.dark .filter-bar-container {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+/* ============ 表格行悬停增强 ============ */
+
+.ant-table-tbody > tr.scheduling-row-overdue {
+  background-color: #fff2f0;
+}
+
+.ant-table-tbody > tr.scheduling-row-overdue:hover > td {
+  background-color: #ffebe8 !important;
+}
+
+html.dark .ant-table-tbody > tr.scheduling-row-overdue {
+  background-color: #2c1618;
+}
+
+html.dark .ant-table-tbody > tr.scheduling-row-overdue:hover > td {
+  background-color: #3c1e20 !important;
+}
+
+.ant-table-tbody > tr.scheduling-row-selected {
+  background-color: var(--color-bg-blue);
+}
+
+html.dark .ant-table-tbody > tr.scheduling-row-selected {
+  background-color: #111d2c;
+}
+
+/* ============ 卡片工具提示增强 ============ */
+
+.scheduling-toolbar-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #8c8c8c;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f5f5f5;
+}
+
+html.dark .scheduling-toolbar-tip {
+  color: rgba(255, 255, 255, 0.45);
+  background: #262626;
+}
+
+/* ============ 甘特图容器 ============ */
+
+.gantt-container {
+  background: var(--color-bg-container);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+html.dark .gantt-container {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+/* ============ 资源负载表格行高亮 ============ */
+
+.resource-overload-row {
+  background-color: #fff2f0 !important;
+}
+
+html.dark .resource-overload-row {
+  background-color: #2c1618 !important;
+}
+
+/* ============ 响应式增量优化 ============ */
+
+@media (max-width: 1200px) {
+  .scheduling-header-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .scheduling-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .scheduling-header-actions .ant-select,
+  .scheduling-header-actions .ant-input-affix-wrapper {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .scheduling-header-actions .ant-segmented {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .filter-bar-container .ant-row {
+    row-gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scheduling-header-actions {
+    flex-direction: column;
+  }
+
+  .scheduling-header-actions > * {
+    width: 100%;
+  }
+}
+
+/* ============ 任务表单双列网格 ============ */
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+@media (max-width: 520px) {
+  .task-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

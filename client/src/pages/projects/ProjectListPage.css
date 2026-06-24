@@ -1,0 +1,682 @@
+/* ========== 项目列表页样式 ========== */
+
+/* ── StatsBar 统计摘要栏 ── */
+.stats-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.stats-bar-item {
+  flex: 1 1 0;
+  min-width: 120px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* StatsBar 颜色变体 - 使用CSS变量 */
+.stats-bar-item[data-color="primary"] {
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.03), rgba(8, 145, 178, 0.08));
+  border: 1px solid rgba(8, 145, 178, 0.12);
+}
+
+.stats-bar-item[data-color="success"] {
+  background: linear-gradient(135deg, rgba(82, 196, 26, 0.03), rgba(82, 196, 26, 0.08));
+  border: 1px solid rgba(82, 196, 26, 0.12);
+}
+
+.stats-bar-item[data-color="tertiary"] {
+  background: linear-gradient(135deg, rgba(140, 140, 140, 0.03), rgba(140, 140, 140, 0.08));
+  border: 1px solid rgba(140, 140, 140, 0.12);
+}
+
+.stats-bar-item[data-color="warning"] {
+  background: linear-gradient(135deg, rgba(250, 140, 22, 0.03), rgba(250, 140, 22, 0.08));
+  border: 1px solid rgba(250, 140, 22, 0.12);
+}
+
+.stats-bar-item[data-color="danger"] {
+  background: linear-gradient(135deg, rgba(255, 77, 79, 0.03), rgba(255, 77, 79, 0.08));
+  border: 1px solid rgba(255, 77, 79, 0.12);
+}
+
+.stats-bar-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.stats-bar-icon[data-color="primary"] {
+  background: rgba(8, 145, 178, 0.08);
+  color: var(--color-primary);
+}
+
+.stats-bar-icon[data-color="success"] {
+  background: rgba(82, 196, 26, 0.08);
+  color: var(--color-success);
+}
+
+.stats-bar-icon[data-color="tertiary"] {
+  background: rgba(140, 140, 140, 0.08);
+  color: var(--color-text-tertiary);
+}
+
+.stats-bar-icon[data-color="warning"] {
+  background: rgba(250, 140, 22, 0.08);
+  color: var(--color-warning);
+}
+
+.stats-bar-icon[data-color="danger"] {
+  background: rgba(255, 77, 79, 0.08);
+  color: var(--color-danger);
+}
+
+.stats-bar-label {
+  font-size: 11px;
+  display: block;
+  line-height: 16px;
+  color: var(--color-text-secondary);
+}
+
+.stats-bar-value {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.stats-bar-value[data-color="primary"] {
+  color: var(--color-primary);
+}
+
+.stats-bar-value[data-color="success"] {
+  color: var(--color-success);
+}
+
+.stats-bar-value[data-color="tertiary"] {
+  color: var(--color-text-tertiary);
+}
+
+.stats-bar-value[data-color="warning"] {
+  color: var(--color-warning);
+}
+
+.stats-bar-value[data-color="danger"] {
+  color: var(--color-danger);
+}
+
+/* ── ProjectListItem 列表视图行 ── */
+.project-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-container);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 4px;
+}
+
+.project-list-item:hover {
+  border-color: var(--color-border-secondary);
+}
+
+.project-list-item--selected {
+  border-color: var(--color-primary);
+  background: var(--color-bg-blue-light);
+}
+
+.project-list-item--selected:hover {
+  border-color: var(--color-primary);
+}
+
+.project-list-item__favorite-btn {
+  padding: 0 4px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.project-list-item__favorite-icon {
+  color: var(--color-warning);
+}
+
+.project-list-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-list-item__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-list-item__name {
+  font-size: 14px;
+  flex: 1;
+}
+
+.project-list-item__tag {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.project-list-item__desc {
+  font-size: 12px;
+  display: block;
+  margin-top: 2px;
+}
+
+.project-list-item__progress {
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.project-list-item__progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.project-list-item__progress-label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.project-list-item__progress-value {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.project-list-item__progress-value--complete {
+  color: var(--color-success);
+}
+
+.project-list-item__progress-value--active {
+  color: var(--color-primary);
+}
+
+.project-list-item__date {
+  width: 100px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.project-list-item__members {
+  width: 80px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.project-list-item__member-avatar {
+  background-color: var(--color-primary);
+  font-size: 11px;
+}
+
+.project-list-item__actions {
+  flex-shrink: 0;
+}
+
+.project-list-item__action-btn {
+  font-size: 11px;
+}
+
+/* ── SkeletonCard 骨架屏卡片 ── */
+.skeleton-card {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.skeleton-card__avatars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ── DateRangeDisplay 日期范围展示 ── */
+.date-range-display {
+  font-size: 12px;
+}
+
+.date-range-display__icon {
+  color: var(--color-text-tertiary);
+}
+
+.date-range-display__no-date {
+  font-size: 12px;
+}
+
+.date-range-display__overdue-tag {
+  font-size: 10px;
+  margin-left: 4px;
+  line-height: 16px;
+}
+
+/* ── ProjectCard 项目卡片 ── */
+.project-card-wrapper {
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+  border: 1px solid var(--color-border);
+  will-change: transform, box-shadow;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.project-card-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.project-card-wrapper--selected {
+  border-color: var(--color-primary);
+}
+
+/* 卡片浮动操作区 */
+.project-card__float-actions {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+}
+
+.project-card__favorite-btn {
+  padding: 0 4px;
+  height: 22px;
+}
+
+.project-card__favorite-icon {
+  color: var(--color-warning);
+}
+
+/* 卡片头部 */
+.project-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  padding-left: 48px;
+}
+
+.project-card__title {
+  margin: 0;
+  flex: 1;
+  font-size: 15px;
+}
+
+.project-card__status-tag {
+  margin-left: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.project-card__status-arrow {
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+/* 卡片描述 */
+.project-card__desc {
+  margin-bottom: 12px;
+  min-height: 40px;
+  font-size: 13px;
+}
+
+/* 卡片进度条 */
+.project-card__progress {
+  margin-bottom: 12px;
+}
+
+.project-card__progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.project-card__progress-label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.project-card__progress-value {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-card__progress-value--complete {
+  color: var(--color-success);
+}
+
+.project-card__progress-value--active {
+  color: var(--color-primary);
+}
+
+.project-card__progress-value--zero {
+  color: var(--color-text-tertiary);
+}
+
+/* 卡片日期区 */
+.project-card__date {
+  margin-bottom: 12px;
+}
+
+/* 卡片底部 */
+.project-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-card__member-avatar {
+  background-color: var(--color-primary);
+}
+
+.project-card__member-count {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.project-card__action-btn {
+  font-size: 11px;
+}
+
+/* ── 主页面布局 ── */
+.project-list-page {
+  /* 容器 */
+}
+
+.project-list-page__banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.project-list-page__title {
+  margin: 0;
+}
+
+.project-list-page__search-suffix-fetching {
+  color: var(--color-primary);
+  font-size: 12px;
+}
+
+.project-list-page__search-suffix-hint {
+  font-size: 10px;
+}
+
+.project-list-page__shortcut-btn {
+  opacity: 0.5;
+  font-size: 11px;
+}
+
+.project-list-page__keyboard-alert {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+/* 无障碍通知 */
+.project-list-page__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* 状态筛选区 */
+.project-list-page__filter {
+  margin-bottom: 12px;
+}
+
+.project-list-page__filter-tab {
+  padding: 0 8px;
+}
+
+/* 最近访问 */
+.project-list-page__recent {
+  margin-bottom: 16px;
+}
+
+.project-list-page__recent-icon {
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.project-list-page__recent-label {
+  font-size: 12px;
+}
+
+/* 批量操作栏 */
+.project-list-page__batch-bar {
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.project-list-page__batch-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 内容区域 */
+.project-list-page__content {
+  position: relative;
+}
+
+/* 后台刷新遮罩 */
+.project-list-page__refresh-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.project-list-page__refresh-tag {
+  border-radius: 12px;
+  opacity: 0.9;
+}
+
+/* 分页 */
+.project-list-page__pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* 创建弹窗 */
+.project-list-page__create-form {
+  margin-top: 16px;
+}
+
+.project-list-page__create-mode {
+  margin-bottom: 8px;
+}
+
+.project-list-page__template-hint {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--color-success-bg);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--color-success);
+}
+
+.project-list-page__shortcut-hint {
+  text-align: right;
+  margin-top: -8px;
+  margin-bottom: -8px;
+  font-size: 12px;
+}
+
+/* ═══════════════════════ 深色模式适配 ═══════════════════════ */
+
+/* StatsBar 深色模式 */
+html.dark .stats-bar-item[data-color="primary"] {
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.06), rgba(8, 145, 178, 0.12));
+  border-color: rgba(8, 145, 178, 0.18);
+}
+
+html.dark .stats-bar-item[data-color="success"] {
+  background: linear-gradient(135deg, rgba(82, 196, 26, 0.06), rgba(82, 196, 26, 0.12));
+  border-color: rgba(82, 196, 26, 0.18);
+}
+
+html.dark .stats-bar-item[data-color="tertiary"] {
+  background: linear-gradient(135deg, rgba(140, 140, 140, 0.06), rgba(140, 140, 140, 0.12));
+  border-color: rgba(140, 140, 140, 0.18);
+}
+
+html.dark .stats-bar-item[data-color="warning"] {
+  background: linear-gradient(135deg, rgba(250, 140, 22, 0.06), rgba(250, 140, 22, 0.12));
+  border-color: rgba(250, 140, 22, 0.18);
+}
+
+html.dark .stats-bar-item[data-color="danger"] {
+  background: linear-gradient(135deg, rgba(255, 77, 79, 0.06), rgba(255, 77, 79, 0.12));
+  border-color: rgba(255, 77, 79, 0.18);
+}
+
+html.dark .stats-bar-icon[data-color="primary"] {
+  background: rgba(8, 145, 178, 0.15);
+}
+
+html.dark .stats-bar-icon[data-color="success"] {
+  background: rgba(82, 196, 26, 0.15);
+}
+
+html.dark .stats-bar-icon[data-color="tertiary"] {
+  background: rgba(140, 140, 140, 0.15);
+}
+
+html.dark .stats-bar-icon[data-color="warning"] {
+  background: rgba(250, 140, 22, 0.15);
+}
+
+html.dark .stats-bar-icon[data-color="danger"] {
+  background: rgba(255, 77, 79, 0.15);
+}
+
+html.dark .stats-bar-value[data-color="primary"] {
+  color: var(--color-primary-400);
+}
+
+html.dark .stats-bar-value[data-color="success"] {
+  color: var(--color-success-hover);
+}
+
+html.dark .stats-bar-value[data-color="tertiary"] {
+  color: var(--color-text-tertiary);
+}
+
+html.dark .stats-bar-value[data-color="warning"] {
+  color: var(--color-warning-hover);
+}
+
+html.dark .stats-bar-value[data-color="danger"] {
+  color: var(--color-danger-hover);
+}
+
+/* ProjectListItem 深色模式 */
+html.dark .project-list-item {
+  border-color: var(--color-border);
+  background: var(--color-bg-container);
+}
+
+html.dark .project-list-item:hover {
+  border-color: var(--color-border-secondary);
+}
+
+html.dark .project-list-item--selected {
+  border-color: var(--color-primary);
+  background: var(--color-bg-blue);
+}
+
+html.dark .project-list-item--selected:hover {
+  border-color: var(--color-primary);
+}
+
+html.dark .project-list-item__progress-value--active {
+  color: var(--color-primary-400);
+}
+
+html.dark .project-list-item__member-avatar {
+  background-color: var(--color-primary-600);
+}
+
+/* ProjectCard 深色模式 */
+html.dark .project-card-wrapper {
+  border-color: var(--color-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+html.dark .project-card-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .project-card__footer {
+  border-top-color: var(--color-border);
+}
+
+html.dark .project-card__progress-value--active {
+  color: var(--color-primary-400);
+}
+
+html.dark .project-card__member-avatar {
+  background-color: var(--color-primary-600);
+}
+
+/* 模板提示深色模式 */
+html.dark .project-list-page__template-hint {
+  background: var(--color-success-bg-dark);
+  color: var(--color-success-hover);
+}
+
+/* 最近访问深色模式 */
+html.dark .project-list-page__recent-icon {
+  color: var(--color-text-tertiary);
+}
+
+/* ── prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .project-card-wrapper,
+  .project-list-item {
+    transition: none !important;
+  }
+
+  .project-card-wrapper:hover {
+    transform: none !important;
+  }
+}

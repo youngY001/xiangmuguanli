@@ -1,0 +1,28 @@
+{
+  "name": "project-manager",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "lint": "cd server && npm run lint && cd ../client && npm run lint",
+    "format": "cd server && npm run format && cd ../client && npm run format",
+    "test": "cd server && npm test && cd ../client && npm test"
+  },
+  "lint-staged": {
+    "server/src/**/*.ts": [
+      "cd server && npx eslint --fix --no-ignore",
+      "cd server && npx prettier --write"
+    ],
+    "client/src/**/*.{ts,tsx}": [
+      "cd client && npx eslint --fix --no-ignore",
+      "cd client && npx prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "npx prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.5",
+    "prettier": "^3.8.3"
+  }
+}

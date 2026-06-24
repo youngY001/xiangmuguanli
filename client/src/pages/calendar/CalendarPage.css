@@ -1,0 +1,390 @@
+/* ============ 页面容器 ============ */
+
+.calendar-page {
+  padding: 0;
+}
+
+/* ============ 顶部标题栏 ============ */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.calendar-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-header-icon {
+  font-size: 24px;
+  color: #0891b2;
+  margin-right: 12px;
+}
+
+/* ============ 统计卡片行 ============ */
+
+.calendar-stats-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  cursor: default;
+  transition: box-shadow 0.2s ease;
+}
+
+.stat-badge:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 统计徽章 hover/active 交互（替代 framer-motion whileHover/whileTap） */
+.calendar-stat-badge {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.calendar-stat-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.calendar-stat-badge:active {
+  transform: translateY(0);
+}
+
+/* 逾期徽章脉冲动画（替代 framer-motion animate boxShadow） */
+.calendar-stat-badge--pulse {
+  animation: overdue-pulse 2s ease-in-out infinite;
+}
+
+@keyframes overdue-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 77, 79, 0); }
+}
+
+.stat-badge__icon {
+  font-size: 16px;
+  color: #8c8c8c;
+}
+
+.stat-badge__label {
+  font-size: 13px;
+  color: #8c8c8c;
+}
+
+.stat-badge__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #262626;
+  margin-left: 2px;
+}
+
+.stat-badge--task {
+  border-left: 3px solid #0891b2;
+}
+
+.stat-badge--task .stat-badge__icon {
+  color: #0891b2;
+}
+
+.stat-badge--milestone {
+  border-left: 3px solid #fa8c16;
+}
+
+.stat-badge--milestone .stat-badge__icon {
+  color: #fa8c16;
+}
+
+.stat-badge--sprint {
+  border-left: 3px solid #9333ea;
+}
+
+.stat-badge--sprint .stat-badge__icon {
+  color: #9333ea;
+}
+
+.stat-badge--overdue {
+  border-left: 3px solid #ff4d4f;
+  background: #fff2f0;
+}
+
+.stat-badge--overdue .stat-badge__icon {
+  color: #ff4d4f;
+}
+
+.stat-badge--overdue .stat-badge__value {
+  color: #ff4d4f;
+}
+
+/* ============ 筛选工具栏 ============ */
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calendar-toolbar-divider {
+  width: 1px;
+  height: 16px;
+  background: #d9d9d9;
+  margin: 0 4px;
+}
+
+/* ============ 日历卡片 ============ */
+
+.calendar-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.calendar-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* ============ 日历单元格事件 ============ */
+
+.calendar-cell-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-cell-item {
+  cursor: pointer;
+  padding: 1px 2px;
+  border-radius: 3px;
+  transition: background 0.15s ease;
+}
+
+.calendar-cell-item:hover {
+  background: rgba(8, 145, 178, 0.06);
+}
+
+.calendar-cell-more {
+  cursor: pointer;
+  font-size: 11px;
+  color: #0891b2;
+  font-weight: 500;
+  padding-left: 2px;
+  padding-top: 1px;
+  transition: color 0.15s ease;
+}
+
+.calendar-cell-more:hover {
+  color: #4096ff;
+  text-decoration: underline;
+}
+
+/* ============ 日历导航 ============ */
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calendar-nav-center {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-nav-title {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 120px;
+  text-align: center;
+  color: #262626;
+}
+
+/* ============ 抽屉事件列表 ============ */
+
+.calendar-drawer .ant-drawer-body {
+  padding: 12px 8px;
+}
+
+.drawer-event-item {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px 12px !important;
+  margin-bottom: 4px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.drawer-event-item:hover {
+  background: rgba(8, 145, 178, 0.04);
+  border-color: rgba(8, 145, 178, 0.15);
+  transform: translateX(4px);
+}
+
+.drawer-event-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.drawer-event-item:hover .drawer-event-dot {
+  transform: scale(1.3);
+}
+
+.drawer-event-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.drawer-event-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ============ 深色模式 ============ */
+
+html.dark .stat-badge {
+  background: #262626;
+  border-color: #303030;
+}
+
+html.dark .stat-badge:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .calendar-stat-badge:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .stat-badge__label {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+html.dark .stat-badge__value {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .stat-badge--overdue {
+  background: #2a1215;
+}
+
+html.dark .calendar-toolbar {
+  background: #262626;
+}
+
+html.dark .calendar-toolbar-divider {
+  background: #434343;
+}
+
+html.dark .calendar-nav-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .calendar-cell-item:hover {
+  background: rgba(8, 145, 178, 0.12);
+}
+
+html.dark .drawer-event-item:hover {
+  background: rgba(8, 145, 178, 0.08);
+  border-color: rgba(8, 145, 178, 0.2);
+}
+
+html.dark .calendar-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+html.dark .calendar-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ============ 响应式 ============ */
+
+@media (max-width: 768px) {
+  .calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .calendar-header-right {
+    width: 100%;
+  }
+
+  .calendar-header-right .ant-select {
+    width: 100% !important;
+  }
+
+  .calendar-stats-row {
+    gap: 8px;
+  }
+
+  .stat-badge {
+    padding: 6px 12px;
+    flex: 1 1 calc(50% - 8px);
+    min-width: 120px;
+  }
+
+  .calendar-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calendar-nav-center {
+    justify-content: center;
+  }
+
+  .calendar-card .ant-picker-calendar .ant-picker-cell {
+    padding: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-header-icon {
+    font-size: 20px;
+  }
+
+  .calendar-header-left .ant-typography {
+    font-size: 18px !important;
+  }
+
+  .calendar-stats-row {
+    gap: 6px;
+  }
+
+  .stat-badge {
+    padding: 6px 10px;
+    flex: 1 1 100%;
+  }
+
+  .stat-badge__value {
+    font-size: 16px;
+  }
+
+  .calendar-toolbar {
+    padding: 6px 8px;
+  }
+}

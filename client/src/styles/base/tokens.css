@@ -1,0 +1,225 @@
+/** ========================================
+ *  Design Tokens - 设计令牌系统 v2
+ *  参考: taste-skill + Ant Design + Shadcn/ui
+ *  策略: Restrained — 染色中性色 + 单一强调色
+ *  DESIGN_VARIANCE: 6 | MOTION_INTENSITY: 5 | VISUAL_DENSITY: 5
+ * ======================================== */
+
+:root {
+  /* ----------------------------------------
+   * 主色阶 Primary Scale
+   * 从通用 Ant Design 蓝迁移至深青色系
+   * 辨识度高，专业感强，避免 AI 模板化
+   * ---------------------------------------- */
+  --color-primary-50: #ecfeff;
+  --color-primary-100: #cffafe;
+  --color-primary-200: #a5f3fc;
+  --color-primary-300: #67e8f9;
+  --color-primary-400: #22d3ee;
+  --color-primary-500: #0891b2;
+  --color-primary-600: #0e7490;
+  --color-primary-700: #155e75;
+  --color-primary-800: #164e63;
+  --color-primary-900: #083344;
+
+  --color-primary: var(--color-primary-500);
+  --color-primary-hover: var(--color-primary-400);
+  --color-primary-active: var(--color-primary-600);
+  --color-primary-bg: rgba(8, 145, 178, 0.06);
+  --color-primary-bg-hover: rgba(8, 145, 178, 0.10);
+  --color-primary-border: rgba(8, 145, 178, 0.20);
+
+  /* 强调色 Accent — 暖色点缀，用于 CTA 和关键操作 */
+  --color-accent: #d97706;
+  --color-accent-hover: #f59e0b;
+  --color-accent-active: #b45309;
+  --color-accent-bg: rgba(217, 119, 6, 0.06);
+  --color-accent-border: rgba(217, 119, 6, 0.20);
+
+  /* ----------------------------------------
+   * 功能色 Functional Colors
+   * ---------------------------------------- */
+  --color-success: #16a34a;
+  --color-success-hover: #22c55e;
+  --color-success-active: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-bg-dark: #14532d;
+  --color-success-border: #86efac;
+
+  --color-warning: #d97706;
+  --color-warning-hover: #f59e0b;
+  --color-warning-active: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-bg-dark: #451a03;
+  --color-warning-border: #fcd34d;
+
+  --color-danger: #dc2626;
+  --color-danger-hover: #ef4444;
+  --color-danger-active: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-bg-dark: #450a0a;
+  --color-danger-border: #fca5a5;
+
+  --color-info: var(--color-primary);
+  --color-info-bg: var(--color-primary-bg);
+  --color-info-border: var(--color-primary-200);
+
+  --color-bg-blue: rgba(8, 145, 178, 0.06);
+  --color-bg-blue-light: rgba(8, 145, 178, 0.03);
+  --color-bg-green: #f0fdf4;
+  --color-bg-orange: #fffbeb;
+  --color-bg-red: #fef2f2;
+  --color-bg-purple: #faf5ff;
+  --color-bg-cyan: #ecfeff;
+  --color-bg-gold: #fffbeb;
+  --color-bg-magenta: #fdf2f8;
+  --color-bg-geekblue: #eff6ff;
+  --color-bg-lime: #f7fee7;
+
+  /* ----------------------------------------
+   * 中性色 Neutral Scale
+   * 微暖色调，避免纯灰的冷硬感
+   * ---------------------------------------- */
+  --color-gray-50: #fafaf9;
+  --color-gray-100: #f5f5f4;
+  --color-gray-200: #e7e5e4;
+  --color-gray-300: #d6d3d1;
+  --color-gray-400: #a8a29e;
+  --color-gray-500: #78716c;
+  --color-gray-600: #57534e;
+  --color-gray-700: #44403c;
+  --color-gray-800: #292524;
+  --color-gray-900: #1c1917;
+  --color-gray-950: #0c0a09;
+
+  /* 文字色 — 暖色调底色 */
+  --color-text: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-tertiary: #78716c;
+  --color-text-quaternary: #a8a29e;
+  --color-text-disabled: rgba(28, 25, 23, 0.3);
+
+  /* 边框色 */
+  --color-border: var(--color-gray-200);
+  --color-border-secondary: var(--color-gray-300);
+  --color-border-tertiary: var(--color-gray-700);
+
+  /* 背景色 — 暖白底色 */
+  --color-bg-layout: #f5f5f4;
+  --color-bg-container: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-bg-spotlight: rgba(28, 25, 23, 0.45);
+  --color-bg-mask: rgba(28, 25, 23, 0.45);
+
+  /* ----------------------------------------
+   * 阴影系统 Shadow System
+   * 更柔和、更弥散的阴影，避免硬边
+   * ---------------------------------------- */
+  --shadow-1: 0 1px 2px rgba(28, 25, 23, 0.04), 0 1px 3px rgba(28, 25, 23, 0.02);
+  --shadow-2: 0 2px 4px rgba(28, 25, 23, 0.04), 0 4px 8px rgba(28, 25, 23, 0.02);
+  --shadow-3: 0 4px 12px rgba(28, 25, 23, 0.06), 0 2px 4px rgba(28, 25, 23, 0.03);
+  --shadow-4: 0 8px 24px rgba(28, 25, 23, 0.08), 0 4px 8px rgba(28, 25, 23, 0.03);
+  --shadow-5: 0 12px 36px rgba(28, 25, 23, 0.10), 0 6px 12px rgba(28, 25, 23, 0.04);
+
+  /* 旧版兼容 */
+  --shadow-sm: var(--shadow-1);
+  --shadow-md: var(--shadow-3);
+  --shadow-lg: var(--shadow-4);
+
+  /* ----------------------------------------
+   * 圆角系统 Radius System
+   * ---------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* ----------------------------------------
+   * 间距系统 Spacing System (8px基准)
+   * ---------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ----------------------------------------
+   * 排版系统 Typography
+   * 标题使用衬线体增加编辑感，正文保持无衬线
+   * ---------------------------------------- */
+  --font-display: 'Noto Serif SC', 'Source Serif 4', Georgia, 'Noto Serif SC', serif;
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica,
+    Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+
+  --font-size-hero: clamp(32px, 5vw, 48px);
+  --font-size-h1: clamp(24px, 3.5vw, 32px);
+  --font-size-h2: clamp(20px, 2.5vw, 24px);
+  --font-size-h3: 18px;
+  --font-size-body: 14px;
+  --font-size-small: 13px;
+  --font-size-caption: 12px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+
+  /* ----------------------------------------
+   * 动画系统 Animation
+   * 弹簧物理曲线，避免线性默认值
+   * ---------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-anticipate: cubic-bezier(0.36, 0, 0.66, -0.56);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+
+  /* ----------------------------------------
+   * Z-Index 层级
+   * ---------------------------------------- */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+
+  /* ----------------------------------------
+   * 断点 Breakpoints (用于CSS变量引用)
+   * ---------------------------------------- */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-xxl: 1400px;
+}

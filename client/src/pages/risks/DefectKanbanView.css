@@ -1,0 +1,331 @@
+/* ============ 缺陷看板视图 ============ */
+
+.defect-kanban-board {
+  display: flex;
+  gap: 16px;
+  height: calc(100vh - 320px);
+  min-height: 400px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+/* ============ 列样式 ============ */
+
+.defect-kanban-column {
+  flex: 1;
+  min-width: 220px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border-top: 3px solid transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.defect-kanban-column--over {
+  background: var(--color-bg-blue);
+  box-shadow: inset 0 0 0 2px #91caff;
+}
+
+/* 折叠列 */
+.defect-kanban-column--collapsed {
+  flex: 0 0 48px;
+  min-width: 48px;
+  max-width: 48px;
+  align-items: center;
+}
+
+.defect-kanban-column--collapsed .defect-kanban-column__header-left {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.defect-kanban-column--collapsed .defect-kanban-column__label {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.defect-kanban-column--collapsed .defect-kanban-column__count {
+  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+}
+
+/* 列头 */
+.defect-kanban-column__header {
+  padding: 12px 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.defect-kanban-column__header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.defect-kanban-column__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.defect-kanban-column__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.defect-kanban-column__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c8c8c;
+  background: #e8e8e8;
+  border-radius: 10px;
+}
+
+/* 列体 */
+.defect-kanban-column__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+  contain: layout style paint;
+  will-change: scroll-position;
+}
+
+/* 列空状态 */
+.defect-kanban-column__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+/* ============ 缺陷卡片 ============ */
+
+.defect-kanban-card {
+  background: var(--color-bg-container);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0f0f0;
+  border-left: 3px solid transparent;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+  outline: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.defect-kanban-card:hover {
+  border-color: #d9d9d9;
+  outline: 1px solid rgba(0, 0, 0, 0.06);
+  outline-offset: -1px;
+  transform: translateY(-1px);
+}
+
+.defect-kanban-card:focus-visible {
+  box-shadow: 0 0 0 2px #0891b2;
+  border-color: #0891b2;
+}
+
+/* 严重级别左边框指示 */
+.defect-kanban-card--severity-critical { border-left-color: #ff4d4f; }
+.defect-kanban-card--severity-high { border-left-color: #fa8c16; }
+.defect-kanban-card--severity-medium { border-left-color: #faad14; }
+.defect-kanban-card--severity-low { border-left-color: #52c41a; }
+
+/* 拖拽覆盖层 */
+.defect-kanban-card--overlay {
+  width: 240px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: rotate(2deg);
+  cursor: grabbing;
+  border-color: #91caff;
+}
+
+/* 卡片头部 */
+.defect-kanban-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* 卡片底部 */
+.defect-kanban-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.defect-kanban-card__footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============ 滚动条美化 ============ */
+
+.defect-kanban-column__body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.defect-kanban-column__body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.defect-kanban-column__body::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 2px;
+}
+
+.defect-kanban-column__body::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+.defect-kanban-board::-webkit-scrollbar {
+  height: 6px;
+}
+
+.defect-kanban-board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.defect-kanban-board::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+
+.defect-kanban-board::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+/* ============ 响应式布局 ============ */
+
+@media (max-width: 1200px) {
+  .defect-kanban-board {
+    gap: 12px;
+  }
+
+  .defect-kanban-column {
+    min-width: 200px;
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .defect-kanban-board {
+    gap: 8px;
+    height: auto;
+    min-height: 400px;
+    overflow-y: auto;
+    flex-wrap: wrap;
+  }
+
+  .defect-kanban-column {
+    min-width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .defect-kanban-column {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ============ 深色模式适配 ============ */
+
+html.dark .defect-kanban-column {
+  background: #1f1f1f;
+}
+
+html.dark .defect-kanban-column--over {
+  background: #111d2c;
+  box-shadow: inset 0 0 0 2px #15395b;
+}
+
+html.dark .defect-kanban-column__label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html.dark .defect-kanban-column__count {
+  color: rgba(255, 255, 255, 0.45);
+  background: #303030;
+}
+
+html.dark .defect-kanban-card {
+  background: #262626;
+  border-color: #303030;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .defect-kanban-card:hover {
+  border-color: #434343;
+  outline: 1px solid rgba(255, 255, 255, 0.06);
+  outline-offset: -1px;
+}
+
+html.dark .defect-kanban-card:focus-visible {
+  box-shadow: 0 0 0 2px #0891b2;
+  border-color: #0891b2;
+}
+
+html.dark .defect-kanban-card--overlay {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-color: #15395b;
+}
+
+html.dark .defect-kanban-column__empty {
+  border-color: #434343;
+}
+
+html.dark .defect-kanban-column__body::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+html.dark .defect-kanban-column__body::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+html.dark .defect-kanban-board::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+html.dark .defect-kanban-board::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+html.dark .defect-kanban-card__footer-left .ant-typography {
+  color: rgba(255, 255, 255, 0.45);
+}

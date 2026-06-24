@@ -1,0 +1,630 @@
+﻿
+> client@0.0.0 lint
+> eslint src --ext .ts,.tsx
+
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\App.tsx
+  28:36  warning  Unexpected console statement  no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\__tests__\components\common\GlobalSearch.test.tsx
+   25:20  warning  Unexpected any. Specify a different type           @typescript-eslint/no-explicit-any
+  152:11  warning  '_clearButton' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\__tests__\pages\LoginPage.test.tsx
+  27:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\composite\ActivityLog.tsx
+  250:74  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\composite\CommandPalette.tsx
+  194:58  warning  React Hook useMemo has an unnecessary dependency: 'open'. Either exclude it or remove the dependency array          react-hooks/exhaustive-deps
+  205:6   warning  React Hook useMemo has an unnecessary dependency: 'open'. Either exclude it or remove the dependency array          react-hooks/exhaustive-deps
+  225:6   warning  React Hook useMemo has an unnecessary dependency: 'open'. Either exclude it or remove the dependency array          react-hooks/exhaustive-deps
+  281:6   warning  React Hook useMemo has an unnecessary dependency: 'displayItems'. Either exclude it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\composite\FilePreview.tsx
+  184:6  warning  React Hook useEffect has a missing dependency: 'onClose'. Either include it or remove the dependency array. If 'onClose' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\composite\GlobalSearch.tsx
+   86:27  warning  Unexpected any. Specify a different type                                                                               @typescript-eslint/no-explicit-any
+  164:6   warning  React Hook useCallback has a missing dependency: 'navigateToEntity'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  178:61  warning  React Hook useMemo has an unnecessary dependency: 'open'. Either exclude it or remove the dependency array             react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\composite\ViewSelector.tsx
+  36:9  warning  Unexpected console statement  no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\composite\commandRegistry.tsx
+  248:5  warning  Unexpected console statement  no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\feedback\ChartErrorBoundary.tsx
+  34:5  warning  Unexpected console statement  no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\guide\OnboardingGuide.tsx
+  5:3  warning  'CalendarOutlined' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\integrations\CiCdActivity.tsx
+  35:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\layout\MainLayout.tsx
+  198:53  warning  Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  401:6   warning  React Hook useMemo has a missing dependency: 'handleMenuHover'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  503:31  warning  Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\layout\MobileBottomNav.tsx
+  4:8  warning  'useAuthStore' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\layout\NotificationPanel.tsx
+  241:107  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  363:56   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  395:32   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  395:50   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\layout\TabBar.tsx
+   9:10  warning  '_contextMenuTabKey' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  16:40  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+  36:32  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+  36:52  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+  38:15  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\milestones\MilestoneGantt.tsx
+  6:9  warning  'Text' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\milestones\MilestoneTable.tsx
+  163:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\components\ui\LazyChart.tsx
+  16:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\hooks\useFormModal.ts
+  69:6  warning  React Hook useEffect has a missing dependency: 'onClose'. Either include it or remove the dependency array. If 'onClose' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\analytics\AnalyticsPage.tsx
+  6:3  warning  'DatePicker' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\approvals\ApprovalCenterPage.tsx
+   249:45  warning  Unexpected any. Specify a different type                                                                                                                                                                  @typescript-eslint/no-explicit-any
+   498:9   warning  The 'requirements' logical expression could make the dependencies of useMemo Hook (at line 513) change on every render. To fix this, wrap the initialization of 'requirements' in its own useMemo() Hook  react-hooks/exhaustive-deps
+   498:9   warning  The 'requirements' logical expression could make the dependencies of useMemo Hook (at line 519) change on every render. To fix this, wrap the initialization of 'requirements' in its own useMemo() Hook  react-hooks/exhaustive-deps
+   499:9   warning  The 'timeEntries' logical expression could make the dependencies of useMemo Hook (at line 513) change on every render. To fix this, wrap the initialization of 'timeEntries' in its own useMemo() Hook    react-hooks/exhaustive-deps
+   499:9   warning  The 'timeEntries' logical expression could make the dependencies of useMemo Hook (at line 525) change on every render. To fix this, wrap the initialization of 'timeEntries' in its own useMemo() Hook    react-hooks/exhaustive-deps
+  1484:47  warning  Unexpected any. Specify a different type                                                                                                                                                                  @typescript-eslint/no-explicit-any
+  1485:46  warning  Unexpected any. Specify a different type                                                                                                                                                                  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\audit\AuditLogPage.tsx
+   15:15  warning  'ExportField' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   77:63  warning  Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+  144:6   warning  React Hook useEffect has a missing dependency: 'page'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  259:25  warning  Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\budgets\BudgetPage.tsx
+   94:45  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  244:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  275:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  329:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  376:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  406:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  417:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  550:22  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  637:29  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  639:30  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  642:38  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  860:6   warning  React Hook useMemo has unnecessary dependencies: 'animatedPercentage', 'animatedRemaining', 'animatedTotalBudget', and 'animatedTotalCost'. Either exclude them or remove the dependency array. Outer scope values like 'animatedTotalBudget' aren't valid dependencies because mutating them doesn't re-render the component  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\calendar\CalendarPage.tsx
+  173:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  326:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  367:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  387:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  546:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\cross-project\CrossProjectGantt.tsx
+   12:9   warning  'Text' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  141:23  warning  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  142:26  warning  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  227:26  warning  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  244:29  warning  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  332:47  warning  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  362:29  warning  Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\cross-project\CrossProjectKanban.tsx
+  283:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\daily-report\DailyReportPage.tsx
+  578:6  warning  React Hook useEffect has a missing dependency: 'report'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\dashboard\DashboardPage.tsx
+  231:6   warning  React Hook useMemo has a missing dependency: 'navigate'. Either include it or remove the dependency array                                                react-hooks/exhaustive-deps
+  233:84  warning  React Hook useMemo has unnecessary dependencies: 'personalData' and 'viewMode'. Either exclude them or remove the dependency array                       react-hooks/exhaustive-deps
+  320:6   warning  React Hook useMemo has missing dependencies: 'handleNavigateDelayed' and 'handleNavigateScheduling'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  342:6   warning  React Hook useMemo has a missing dependency: 'navigate'. Either include it or remove the dependency array                                                react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\dashboard\PortfolioView.tsx
+  24:3  warning  'CheckCircleOutlined' is defined but never used  @typescript-eslint/no-unused-vars
+  36:3  warning  'PlusOutlined' is defined but never used         @typescript-eslint/no-unused-vars
+  45:8  warning  'AnimatedCounter' is defined but never used      @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\discussions\DiscussionDetailPage.tsx
+  180:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  182:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\discussions\DiscussionListPage.tsx
+  158:6   warning  React Hook useEffect has a missing dependency: 'selectedProject'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  164:45  warning  Unexpected any. Specify a different type                                                                            @typescript-eslint/no-explicit-any
+  270:9   warning  'handleSearch' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  291:23  warning  Unexpected any. Specify a different type                                                                            @typescript-eslint/no-explicit-any
+  292:28  warning  Unexpected any. Specify a different type                                                                            @typescript-eslint/no-explicit-any
+  364:9   warning  '_renderSkeletons' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\epics\EpicDetailPage.tsx
+  173:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  188:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  205:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  220:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  253:5   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\epics\EpicListPage.tsx
+  232:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  251:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  267:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  297:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  804:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\files\FileListPage.tsx
+   47:3   warning  'TagsOutlined' is defined but never used                                                                                                                                                        @typescript-eslint/no-unused-vars
+  179:17  warning  '_categories' is assigned a value but never used                                                                                                                                                @typescript-eslint/no-unused-vars
+  208:9   warning  The 'files' logical expression could make the dependencies of useCallback Hook (at line 281) change on every render. To fix this, wrap the initialization of 'files' in its own useMemo() Hook  react-hooks/exhaustive-deps
+  293:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array                                                                                      react-hooks/exhaustive-deps
+  866:41  warning  Unexpected any. Specify a different type                                                                                                                                                        @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\graphs\BusinessGraphPage.tsx
+  171:48   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  208:17   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  209:56   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  209:82   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  211:56   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  211:80   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  221:17   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  225:34   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  226:26   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  226:34   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  227:25   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  227:33   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  228:24   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  228:32   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  231:33   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  236:13   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  237:13   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  253:32   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  253:40   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  254:29   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  254:37   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  257:54   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  257:73   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  258:40   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  258:136  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  266:32   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  266:67   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  266:102  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  266:137  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  267:32   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  267:85   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  268:40   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  465:79   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  465:101  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\graphs\DatabaseGraphPage.tsx
+  500:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  500:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  504:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  505:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  506:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  510:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  511:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  525:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  529:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  535:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  536:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  536:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  540:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  540:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  541:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  541:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  546:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  557:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  579:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  581:28  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  589:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  594:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  600:58  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  601:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  602:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  617:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  617:60  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  618:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  618:60  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  621:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  622:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  624:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  659:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  660:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  661:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  681:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  682:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  683:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  693:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  694:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  700:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  701:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  803:82  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  804:82  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\import\ZenTaoImportPage.tsx
+  26:10  warning  '_migrating' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  27:10  warning  '_completed' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  36:36  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  46:9   warning  '_migrateMutation' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\notifications\NotificationCenterPage.tsx
+  153:9    warning  '_groups' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  155:31   warning  Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+  167:29   warning  Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+  293:107  warning  Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+  445:54   warning  Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+  680:144  warning  Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\okr\OKRPage.tsx
+   83:29  warning  '_isLoading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   92:32  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  111:32  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\projects\ApprovalTab.tsx
+     2:10  warning  'useNavigate' is defined but never used                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   191:45  warning  Unexpected any. Specify a different type                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   397:9   warning  The 'requirements' logical expression could make the dependencies of useCallback Hook (at line 425) change on every render. To fix this, wrap the initialization of 'requirements' in its own useMemo() Hook  react-hooks/exhaustive-deps
+   398:9   warning  The 'timeEntries' logical expression could make the dependencies of useCallback Hook (at line 433) change on every render. To fix this, wrap the initialization of 'timeEntries' in its own useMemo() Hook    react-hooks/exhaustive-deps
+   399:9   warning  The 'costEntries' logical expression could make the dependencies of useCallback Hook (at line 441) change on every render. To fix this, wrap the initialization of 'costEntries' in its own useMemo() Hook    react-hooks/exhaustive-deps
+  1068:47  warning  Unexpected any. Specify a different type                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  1069:46  warning  Unexpected any. Specify a different type                                                                                                                                                                      @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\projects\BudgetTab.tsx
+  118:22  warning  'setSearchText' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  128:10  warning  'importResult' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  731:9   warning  '_isSearchActive' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\projects\MemberTab.tsx
+  154:6  warning  React Hook useEffect has a missing dependency: 'form'. Either include it or remove the dependency array            react-hooks/exhaustive-deps
+  445:6  warning  React Hook useMemo has an unnecessary dependency: 'customRoles'. Either exclude it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\projects\ProjectDetailPage.tsx
+   28:3   warning  'Divider' is defined but never used               @typescript-eslint/no-unused-vars
+   67:8   warning  'AnimatedCounter' is defined but never used       @typescript-eslint/no-unused-vars
+  489:10  warning  '_statsReady' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  572:65  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\projects\ProjectListPage.tsx
+  316:96  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  464:9   warning  The 'projects' logical expression could make the dependencies of useMemo Hook (at line 486) change on every render. To fix this, wrap the initialization of 'projects' in its own useMemo() Hook      react-hooks/exhaustive-deps
+  464:9   warning  The 'projects' logical expression could make the dependencies of useCallback Hook (at line 500) change on every render. To fix this, wrap the initialization of 'projects' in its own useMemo() Hook  react-hooks/exhaustive-deps
+  632:39  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  633:51  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  636:42  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  636:75  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  650:54  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  669:30  warning  '_error' is defined but never used                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  941:52  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+  954:65  warning  Unexpected any. Specify a different type                                                                                                                                                              @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\projects\ResourceLoadPage.tsx
+   4:31  warning  'Table' is defined but never used                                                                                                                                                               @typescript-eslint/no-unused-vars
+  63:9   warning  The 'members' logical expression could make the dependencies of useMemo Hook (at line 94) change on every render. To fix this, wrap the initialization of 'members' in its own useMemo() Hook   react-hooks/exhaustive-deps
+  63:9   warning  The 'members' logical expression could make the dependencies of useMemo Hook (at line 116) change on every render. To fix this, wrap the initialization of 'members' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\releases\ReleasePage.tsx
+   74:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  105:86  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  106:86  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  135:71  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  136:69  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\reports\CustomReportBuilder.tsx
+  192:40  warning  Unexpected any. Specify a different type                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  211:39  warning  Unexpected any. Specify a different type                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  230:9   warning  The 'currentFields' logical expression could make the dependencies of useMemo Hook (at line 330) change on every render. To fix this, wrap the initialization of 'currentFields' in its own useMemo() Hook  react-hooks/exhaustive-deps
+  230:9   warning  The 'currentFields' logical expression could make the dependencies of useMemo Hook (at line 343) change on every render. To fix this, wrap the initialization of 'currentFields' in its own useMemo() Hook  react-hooks/exhaustive-deps
+  281:11  warning  '_dimLabels' is assigned a value but never used                                                                                                                                                             @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\reports\ExcelExport.ts
+   1:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  23:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\reports\PdfExport.ts
+   1:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  46:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\reports\ReportListPage.tsx
+  3:111  warning  'Empty' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\reports\ReportPreviewPage.tsx
+  104:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  116:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\reports\TemplateEditorPage.tsx
+  53:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  86:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\requirements\RequirementDetailPage.tsx
+  213:6  warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  224:6  warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\requirements\RequirementListPage.tsx
+   386:10  warning  '_pageSize' is assigned a value but never used                                                                                                                 @typescript-eslint/no-unused-vars
+   386:21  warning  'setPageSize' is assigned a value but never used                                                                                                               @typescript-eslint/no-unused-vars
+   484:45  warning  Unexpected any. Specify a different type                                                                                                                       @typescript-eslint/no-explicit-any
+   876:23  warning  Unexpected any. Specify a different type                                                                                                                       @typescript-eslint/no-explicit-any
+   930:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array                                                     react-hooks/exhaustive-deps
+   963:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array                                                     react-hooks/exhaustive-deps
+  1206:6   warning  React Hook useMemo has missing dependencies: 'deleteMutation', 'handleStartEdit', 'modal', and 'navigate'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  2153:49  warning  Unexpected any. Specify a different type                                                                                                                       @typescript-eslint/no-explicit-any
+  2154:48  warning  Unexpected any. Specify a different type                                                                                                                       @typescript-eslint/no-explicit-any
+  2181:47  warning  Unexpected any. Specify a different type                                                                                                                       @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\requirements\ReviewWorkbenchPage.tsx
+  99:9  warning  '_displayReqs' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\risks\DefectDetailPanel.tsx
+  646:9  warning  '_queryClient' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\risks\RiskPage.tsx
+    8:34  warning  'DeleteOutlined' is defined but never used   @typescript-eslint/no-unused-vars
+    8:50  warning  'ReloadOutlined' is defined but never used   @typescript-eslint/no-unused-vars
+    9:3   warning  'ProjectOutlined' is defined but never used  @typescript-eslint/no-unused-vars
+    9:34  warning  'RiseOutlined' is defined but never used     @typescript-eslint/no-unused-vars
+    9:48  warning  'FallOutlined' is defined but never used     @typescript-eslint/no-unused-vars
+  115:32  warning  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+  225:65  warning  Unexpected any. Specify a different type     @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\roadmap\RoadmapView.tsx
+  629:6  warning  React Hook useCallback has a missing dependency: 'message'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\GanttView.tsx
+  138:44  warning  'baselineLoading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  227:49  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  275:22  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  279:11  warning  '_getColor' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  290:29  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  404:47  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  442:29  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  681:39  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+  754:20  warning  Unexpected any. Specify a different type              @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\KanbanView.tsx
+   32:3   warning  'Badge' is defined but never used                                                                             @typescript-eslint/no-unused-vars
+   33:3   warning  'Modal' is defined but never used                                                                             @typescript-eslint/no-unused-vars
+  418:59  warning  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  466:28  warning  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  969:5   warning  React Hook useCallback has a missing dependency: 'message'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\ResourceLoad.tsx
+  128:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  142:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\SchedulingPage.tsx
+  235:33  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  237:30  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  239:27  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  297:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  333:27  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\components\DependencyTab.tsx
+   77:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  350:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  381:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  415:60  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  429:66  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\components\FileManagementTab.tsx
+   46:10  warning  '_previewFileId' is assigned a value but never used    @typescript-eslint/no-unused-vars
+   46:26  warning  'setPreviewFileId' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  169:7   warning  '_Form' is assigned a value but only used as a type    @typescript-eslint/no-unused-vars
+  170:6   warning  '_FormInstance' is defined but never used              @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\components\FilterBar.tsx
+  129:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  130:82  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\components\TaskDetailSidePanel.tsx
+   26:8   warning  'useAuthStore' is defined but never used                  @typescript-eslint/no-unused-vars
+   77:9   warning  '_queryClient' is assigned a value but never used         @typescript-eslint/no-unused-vars
+   91:45  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+   92:53  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+   94:38  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+   95:42  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+   96:39  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+   97:44  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  135:9   warning  '_handleValuesChange' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  165:23  warning  '_tagIds' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  175:15  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+  185:43  warning  Unexpected any. Specify a different type                  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\components\TaskForm.tsx
+  148:9  warning  '_queryClient' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\components\TaskFormModal.tsx
+  104:6   warning  React Hook useEffect has a missing dependency: 'defaultValues'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  133:23  warning  '_tagIds' is assigned a value but never used                                                                      @typescript-eslint/no-unused-vars
+  151:87  warning  Unexpected console statement                                                                                      no-console
+  163:31  warning  '_handleValuesChange' is assigned a value but never used                                                          @typescript-eslint/no-unused-vars
+  163:80  warning  '_shortcutHint' is assigned a value but never used                                                                @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\hooks\useTaskData.ts
+  137:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\scheduling\hooks\useTaskOperations.ts
+   31:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  139:79  warning  Unexpected console statement              no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\schemes\FlowchartEditor.tsx
+   750:58  warning  Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  1683:10  warning  'historyStack' is assigned a value but never used                                                                  @typescript-eslint/no-unused-vars
+  1758:9   warning  '_shiftDragRef' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  2060:6   warning  React Hook useCallback has an unnecessary dependency: 'edges'. Either exclude it or remove the dependency array    react-hooks/exhaustive-deps
+  2204:5   warning  React Hook useCallback has an unnecessary dependency: 'rfStore'. Either exclude it or remove the dependency array  react-hooks/exhaustive-deps
+  2838:5   warning  React Hook useCallback has a missing dependency: 'message'. Either include it or remove the dependency array       react-hooks/exhaustive-deps
+  2863:9   warning  'getElk' is assigned a value but never used                                                                        @typescript-eslint/no-unused-vars
+  3294:15  warning  '_isSimpleVertical' is assigned a value but never used                                                             @typescript-eslint/no-unused-vars
+  3298:15  warning  '_isSimpleHorizontal' is assigned a value but never used                                                           @typescript-eslint/no-unused-vars
+  3324:5   warning  React Hook useCallback has a missing dependency: 'getNodeSize'. Either include it or remove the dependency array   react-hooks/exhaustive-deps
+  3832:13  warning  'firstSize' is assigned a value but never used                                                                     @typescript-eslint/no-unused-vars
+  3922:7   warning  Unexpected console statement                                                                                       no-console
+  3944:7   warning  Unexpected console statement                                                                                       no-console
+  3970:7   warning  Unexpected console statement                                                                                       no-console
+  4108:30  warning  'label' is assigned a value but never used                                                                         @typescript-eslint/no-unused-vars
+  4171:7   warning  Unexpected console statement                                                                                       no-console
+  5746:99  warning  'idx' is defined but never used. Allowed unused args must match /^_/u                                              @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\schemes\FlowchartFullPage.tsx
+  8:3  warning  'ExpandOutlined' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\schemes\SchemeDetailPage.tsx
+  305:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  319:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  334:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  349:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  366:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  381:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  398:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  412:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  418:9   warning  '_updateFlowchartMutation' is assigned a value but never used                                               @typescript-eslint/no-unused-vars
+  427:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  444:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  458:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  476:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  490:22  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  533:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  543:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  557:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  568:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\schemes\SchemeListPage.tsx
+  350:6   warning  React Hook useEffect has missing dependencies: 'createForm' and 'effectiveProjectId'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  451:42  warning  '_detailLoading' is assigned a value but never used                                                                                       @typescript-eslint/no-unused-vars
+  710:6   warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array                                react-hooks/exhaustive-deps
+  875:6   warning  React Hook useMemo has missing dependencies: 'handleStartEdit' and 'modal'. Either include them or remove the dependency array            react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\search\SearchResultPage.tsx
+   99:27   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  100:9    warning  '_resultsRef' is assigned a value but never used                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  110:6    warning  React Hook useEffect has a missing dependency: 'searchHistory'. Either include it or remove the dependency array                                                                                                                                                                        react-hooks/exhaustive-deps
+  144:45   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  145:60   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  146:20   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  203:11   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  288:50   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  288:78   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  297:17   warning  Assignments to the 'globalIdx' variable from inside React Hook useMemo will be lost after each render. To preserve the value over time, store it in a useRef Hook and keep the mutable value in the '.current' property. Otherwise, you can move this variable directly inside useMemo  react-hooks/exhaustive-deps
+  378:137  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  379:125  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  380:153  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  383:149  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  519:49   warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\settings\AutomationRulesPage.tsx
+  138:47  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  166:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  173:9   warning  Unexpected console statement              no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\settings\BackupSchedulePage.tsx
+  149:150  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\settings\SettingsPage.tsx
+  322:20  warning  '_message' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  578:20  warning  '_message' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  753:93  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\settings\SmtpConfigPage.tsx
+  92:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\sprints\SprintDetailPage.tsx
+  49:5  warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  91:5  warning  React Hook useCallback has a missing dependency: 'modal'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\sprints\SprintListPage.tsx
+  145:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  164:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\sprints\hooks\useSprintDetail.ts
+  60:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  77:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\standup\StandupPage.tsx
+  529:9   warning  '_today' is assigned a value but never used                                                                  @typescript-eslint/no-unused-vars
+  530:9   warning  '_yesterday' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  561:93  warning  '_refetch' is assigned a value but never used                                                                @typescript-eslint/no-unused-vars
+  596:66  warning  '_otherTasks' is assigned a value but never used                                                             @typescript-eslint/no-unused-vars
+  736:6   warning  React Hook useEffect has a missing dependency: 'allTasks'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\system\SystemHealthPage.tsx
+  35:36  warning  '_isLoading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  35:57  warning  '_refetch' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\tasks\TaskBoardPage.tsx
+  409:10  warning  '_page' is assigned a value but never used                                                                     @typescript-eslint/no-unused-vars
+  409:17  warning  '_setPage' is assigned a value but never used                                                                  @typescript-eslint/no-unused-vars
+  410:10  warning  '_pageSize' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  410:21  warning  '_setPageSize' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  468:42  warning  '_isBoardLoading' is assigned a value but never used                                                           @typescript-eslint/no-unused-vars
+  482:9   warning  '_total' is assigned a value but never used                                                                    @typescript-eslint/no-unused-vars
+  764:6   warning  React Hook useCallback has a missing dependency: 'withUndo'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\tests\TestPage.tsx
+  138:17  warning  '_executions' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  150:32  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  161:32  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  172:26  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  191:86  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  192:86  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  213:92  warning  Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\time\TimeReportPage.tsx
+  140:17  warning  '_projectTimeData' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\users\UserManagementPage.tsx
+  236:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  254:34  warning  Unexpected console statement              no-console
+  267:14  warning  '_err' is defined but never used          @typescript-eslint/no-unused-vars
+  293:14  warning  '_err' is defined but never used          @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\wiki\WikiPage.tsx
+  418:9  warning  '_reorderMutation' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\workflows\WorkflowPage.tsx
+  47:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\workflows\components\StateTable.tsx
+  18:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\workflows\components\TransitionTable.tsx
+  16:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\pages\workflows\components\WorkflowCanvas.tsx
+  254:32  warning  The ref value 'dragInfoRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'dragInfoRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\services\socket.ts
+  21:32  warning  Unexpected console statement  no-console
+  25:32  warning  Unexpected console statement  no-console
+  59:32  warning  Unexpected console statement  no-console
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\stores\authStore.ts
+  102:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  103:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\妗岄潰\trae椤圭洰\椤圭洰绠＄悊鍣╘client\src\stores\themeStore.ts
+  38:5  warning  Unexpected console statement  no-console
+
+鉁?429 problems (0 errors, 429 warnings)
+

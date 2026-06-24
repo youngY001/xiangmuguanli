@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目管理器 - 数据库关系网络图</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e1a; color: #e0e6f0; overflow: hidden; }
+
+#toolbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10, 14, 26, 0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 12px 24px; display: flex; align-items: center; gap: 16px;
+}
+#toolbar h1 { font-size: 16px; font-weight: 600; color: #7eb8ff; white-space: nowrap; }
+#toolbar h1 span { color: #4a6a8a; font-weight: 400; margin-left: 8px; font-size: 12px; }
+
+#search-box {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 6px 12px; color: #e0e6f0; font-size: 13px;
+  width: 220px; outline: none; transition: border-color 0.2s;
+}
+#search-box:focus { border-color: #7eb8ff; }
+#search-box::placeholder { color: #4a6a8a; }
+
+.filter-group { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
+  color: #8aa; transition: all 0.2s; white-space: nowrap;
+}
+.filter-btn:hover { background: rgba(255,255,255,0.1); }
+.filter-btn.active { border-color: var(--layer-color); color: var(--layer-color); background: rgba(255,255,255,0.08); }
+
+#stats {
+  margin-left: auto; font-size: 11px; color: #4a6a8a; white-space: nowrap;
+}
+
+#graph-container { width: 100vw; height: 100vh; }
+
+svg { width: 100%; height: 100%; }
+
+.link {
+  stroke: rgba(255,255,255,0.08); stroke-width: 1;
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+.link.highlighted { stroke: rgba(126,184,255,0.5); stroke-width: 2; }
+.link-label {
+  font-size: 8px; fill: rgba(255,255,255,0.25); pointer-events: none;
+}
+
+.node-circle {
+  stroke-width: 2; cursor: pointer;
+  transition: filter 0.2s;
+}
+.node-circle:hover { filter: brightness(1.4) drop-shadow(0 0 8px var(--layer-color)); }
+
+.node-label {
+  font-size: 10px; fill: rgba(255,255,255,0.7); pointer-events: none;
+  text-anchor: middle; font-weight: 500;
+}
+.node-count {
+  font-size: 8px; fill: rgba(255,255,255,0.4); pointer-events: none;
+  text-anchor: middle;
+}
+
+#detail-panel {
+  position: fixed; right: -420px; top: 52px; bottom: 0; width: 400px; z-index: 99;
+  background: rgba(10, 14, 26, 0.95); backdrop-filter: blur(16px);
+  border-left: 1px solid rgba(255,255,255,0.06);
+  transition: right 0.3s ease; overflow-y: auto; padding: 20px;
+}
+#detail-panel.open { right: 0; }
+
+#detail-panel .close-btn {
+  position: absolute; top: 12px; right: 12px; background: none; border: none;
+  color: #4a6a8a; font-size: 20px; cursor: pointer;
+}
+#detail-panel .close-btn:hover { color: #e0e6f0; }
+
+#detail-panel .table-name {
+  font-size: 20px; font-weight: 700; margin-bottom: 4px;
+}
+#detail-panel .table-layer {
+  font-size: 11px; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 12px;
+}
+#detail-panel .section-title {
+  font-size: 12px; color: #4a6a8a; text-transform: uppercase; letter-spacing: 1px;
+  margin: 16px 0 8px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 4px;
+}
+#detail-panel .field-list { list-style: none; }
+#detail-panel .field-item {
+  display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 12px;
+}
+#detail-panel .field-name { color: #7eb8ff; font-family: 'Fira Code', monospace; font-size: 11px; }
+#detail-panel .field-type { color: #4a6a8a; font-size: 10px; }
+#detail-panel .field-badge {
+  font-size: 9px; padding: 1px 4px; border-radius: 3px;
+}
+.badge-pk { background: rgba(255,183,77,0.15); color: #ffb74d; }
+.badge-fk { background: rgba(126,184,255,0.15); color: #7eb8ff; }
+.badge-unique { background: rgba(171,130,255,0.15); color: #ab82ff; }
+.badge-index { background: rgba(78,204,163,0.15); color: #4ecca3; }
+.badge-softdel { background: rgba(255,107,107,0.15); color: #ff6b6b; }
+
+#detail-panel .relation-list { list-style: none; }
+#detail-panel .relation-item {
+  display: flex; align-items: center; gap: 6px; padding: 4px 8px; margin: 2px 0;
+  background: rgba(255,255,255,0.03); border-radius: 6px; font-size: 12px; cursor: pointer;
+}
+#detail-panel .relation-item:hover { background: rgba(255,255,255,0.08); }
+#detail-panel .relation-arrow { color: #4a6a8a; }
+#detail-panel .relation-type { font-size: 9px; color: #4a6a8a; margin-left: auto; }
+#detail-panel .relation-cascade { font-size: 9px; color: #ff6b6b; }
+
+#detail-panel .index-list { list-style: none; }
+#detail-panel .index-item {
+  padding: 3px 8px; margin: 2px 0; background: rgba(255,255,255,0.03);
+  border-radius: 4px; font-size: 11px; font-family: 'Fira Code', monospace;
+}
+
+#detail-panel .query-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+#detail-panel .stat-card {
+  background: rgba(255,255,255,0.04); border-radius: 8px; padding: 10px; text-align: center;
+}
+#detail-panel .stat-value { font-size: 22px; font-weight: 700; }
+#detail-panel .stat-label { font-size: 10px; color: #4a6a8a; }
+
+#legend {
+  position: fixed; bottom: 16px; left: 16px; z-index: 100;
+  background: rgba(10,14,26,0.9); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+  padding: 12px 16px;
+}
+#legend h3 { font-size: 11px; color: #4a6a8a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+.legend-item { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 11px; cursor: pointer; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+#zoom-controls {
+  position: fixed; bottom: 16px; right: 16px; z-index: 100;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.zoom-btn {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(10,14,26,0.9); color: #e0e6f0; font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.zoom-btn:hover { background: rgba(255,255,255,0.1); }
+
+#minimap {
+  position: fixed; bottom: 16px; right: 60px; z-index: 100;
+  width: 160px; height: 120px; border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(10,14,26,0.9);
+}
+
+.tooltip {
+  position: absolute; padding: 8px 12px; background: rgba(10,14,26,0.95);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+  font-size: 12px; pointer-events: none; z-index: 200; display: none;
+  max-width: 280px;
+}
+.tooltip .tt-name { font-weight: 600; color: #7eb8ff; margin-bottom: 4px; }
+.tooltip .tt-info { color: #8aa; font-size: 11px; }
+
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+.loading-pulse { animation: pulse 1.5s infinite; }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <h1>🗄️ 数据库关系网络 <span>Database Relationship Graph</span></h1>
+  <input type="text" id="search-box" placeholder="搜索表名..." />
+  <div class="filter-group" id="filters"></div>
+  <div id="stats"></div>
+</div>
+
+<div id="graph-container"></div>
+
+<div id="detail-panel">
+  <button class="close-btn" onclick="closePanel()">✕</button>
+  <div id="detail-content"></div>
+</div>
+
+<div id="legend">
+  <h3>架构分层</h3>
+  <div id="legend-items"></div>
+</div>
+
+<div id="zoom-controls">
+  <button class="zoom-btn" onclick="zoomIn()">+</button>
+  <button class="zoom-btn" onclick="zoomOut()">−</button>
+  <button class="zoom-btn" onclick="resetZoom()">⌂</button>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const LAYERS = {
+  core:       { label: '核心业务', color: '#7eb8ff', icon: '💎' },
+  task:       { label: '任务关联', color: '#4ecca3', icon: '📋' },
+  workflow:   { label: '工作流',   color: '#ab82ff', icon: '🔄' },
+  collab:     { label: '协作沟通', color: '#ff9f43', icon: '💬' },
+  audit:      { label: '审计通知', color: '#ff6b6b', icon: '🔔' },
+  budget:     { label: '预算成本', color: '#ffd93d', icon: '💰' },
+  quality:    { label: '质量管理', color: '#6bcb77', icon: '🛡️' },
+  org:        { label: '组织架构', color: '#ee6c9a', icon: '🏢' },
+  system:     { label: '系统管理', color: '#8b9dc3', icon: '⚙️' },
+  daily:      { label: '日报OKR',  color: '#c49bff', icon: '📊' },
+  auxiliary:  { label: '辅助功能', color: '#6a8caf', icon: '🔧' },
+};
+
+const tables = [
+  { id:'users', label:'User', layer:'core', fields:12, indexes:4, fk:3, softDel:false,
+    desc:'用户表 - 系统核心，关联几乎所有业务模块',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'email',t:'String?',uq:1},{n:'employeeId',t:'String?',uq:1},
+      {n:'username',t:'String',uq:1},{n:'password',t:'String'},{n:'avatar',t:'String?'},
+      {n:'role',t:'String'},{n:'isActive',t:'Boolean'},{n:'notificationPreferences',t:'Json?'},
+      {n:'departmentId',t:'String?',fk:1},{n:'teamId',t:'String?',fk:1},{n:'createdAt/updatedAt',t:'DateTime'}
+    ],
+    indexList:['email (unique)','employeeId (unique)','username (unique)'],
+    queryFiles:8, queryCount:22
+  },
+  { id:'projects', label:'Project', layer:'core', fields:10, indexes:0, fk:0, softDel:true,
+    desc:'项目表 - 顶级实体，所有业务数据的归属',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'name',t:'String'},{n:'description',t:'String?'},
+      {n:'status',t:'String'},{n:'startDate',t:'DateTime?'},{n:'endDate',t:'DateTime?'},
+      {n:'integrationConfig',t:'Json?'},{n:'deletedAt',t:'DateTime?',sd:1},{n:'createdAt/updatedAt',t:'DateTime'}
+    ],
+    indexList:[],
+    queryFiles:10, queryCount:32
+  },
+  { id:'tasks', label:'Task', layer:'core', fields:17, indexes:5, fk:5, softDel:true,
+    desc:'任务表 - 系统最核心的表，查询频次最高',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'requirementId',t:'String?',fk:1},
+      {n:'title',t:'String'},{n:'description',t:'String?'},{n:'descriptionHtml',t:'String?'},
+      {n:'priority',t:'String'},{n:'status',t:'String',ix:1},{n:'startDate/endDate',t:'DateTime?'},
+      {n:'estimatedHours/actualHours',t:'Float?'},{n:'progress',t:'Int'},{n:'storyPoints',t:'Int?'},
+      {n:'parentId',t:'String?',fk:1},{n:'sprintId',t:'String?',fk:1},{n:'milestoneId',t:'String?',fk:1},
+      {n:'deletedAt',t:'DateTime?',sd:1},{n:'createdAt/updatedAt',t:'DateTime'}
+    ],
+    indexList:['[projectId, deletedAt]','[status]','[sprintId]','[milestoneId]','[parentId]'],
+    queryFiles:14, queryCount:48
+  },
+  { id:'requirements', label:'Requirement', layer:'core', fields:15, indexes:2, fk:4, softDel:true,
+    desc:'需求表 - 需求管理核心',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'epicId',t:'String?',fk:1},
+      {n:'title',t:'String'},{n:'description',t:'String?'},{n:'priority',t:'String'},
+      {n:'status',t:'String',ix:1},{n:'storyPoints',t:'Int?'},{n:'creatorId',t:'String',fk:1},
+      {n:'reviewerId',t:'String?',fk:1},{n:'reviewNote',t:'String?'},{n:'reviewLevel',t:'Int'},
+      {n:'sortOrder',t:'Int'},{n:'tags',t:'String[]'},{n:'deletedAt',t:'DateTime?',sd:1}
+    ],
+    indexList:['[projectId, deletedAt]','[status]'],
+    queryFiles:7, queryCount:28
+  },
+  { id:'milestones', label:'Milestone', layer:'core', fields:12, indexes:3, fk:1, softDel:true,
+    desc:'里程碑表 - 项目关键节点管理',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},
+      {n:'description',t:'String?'},{n:'dueDate',t:'DateTime?'},{n:'actualStartDate/actualEndDate',t:'DateTime?'},
+      {n:'status',t:'String'},{n:'sortOrder',t:'Int'},{n:'progress',t:'Int'},
+      {n:'priority',t:'String'},{n:'tags',t:'String[]'},{n:'deletedAt',t:'DateTime?',sd:1}
+    ],
+    indexList:['[projectId, deletedAt]','[projectId, sortOrder]','[projectId, priority]'],
+    queryFiles:6, queryCount:22
+  },
+  { id:'sprints', label:'Sprint', layer:'core', fields:10, indexes:1, fk:1, softDel:true,
+    desc:'迭代周期表 - 敏捷Sprint管理',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},
+      {n:'goal',t:'String?'},{n:'startDate/endDate',t:'DateTime?'},{n:'status',t:'String'},
+      {n:'sortOrder',t:'Int'},{n:'deletedAt',t:'DateTime?',sd:1},{n:'createdAt/updatedAt',t:'DateTime'}
+    ],
+    indexList:['[projectId, deletedAt]'],
+    queryFiles:5, queryCount:16
+  },
+  { id:'epics', label:'Epic', layer:'core', fields:11, indexes:1, fk:1, softDel:true,
+    desc:'史诗表 - 大需求分组',
+    fieldList:[
+      {n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'title',t:'String'},
+      {n:'description',t:'String?'},{n:'color',t:'String?'},{n:'status',t:'String'},
+      {n:'startDate/endDate',t:'DateTime?'},{n:'sortOrder',t:'Int'},{n:'deletedAt',t:'DateTime?',sd:1}
+    ],
+    indexList:['[projectId, deletedAt]'],
+    queryFiles:3, queryCount:14
+  },
+
+  { id:'task_assignees', label:'TaskAssignee', layer:'task', fields:3, indexes:2, fk:2, softDel:false,
+    desc:'任务执行人 - 多对多关联',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'taskId',t:'String',fk:1},{n:'userId',t:'String',fk:1}],
+    indexList:['[taskId, userId] unique','[userId]'],
+    queryFiles:3, queryCount:8
+  },
+  { id:'task_dependencies', label:'TaskDependency', layer:'task', fields:3, indexes:1, fk:2, softDel:false,
+    desc:'任务依赖关系',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'sourceTaskId',t:'String',fk:1},{n:'targetTaskId',t:'String',fk:1},{n:'type',t:'String'}],
+    indexList:['[sourceTaskId, targetTaskId] unique'],
+    queryFiles:2, queryCount:4
+  },
+  { id:'task_comments', label:'TaskComment', layer:'task', fields:4, indexes:1, fk:2, softDel:false,
+    desc:'任务评论',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'taskId',t:'String',fk:1},{n:'userId',t:'String',fk:1},{n:'content',t:'String'}],
+    indexList:['[taskId]'],
+    queryFiles:1, queryCount:2
+  },
+  { id:'tags', label:'Tag', layer:'task', fields:4, indexes:1, fk:1, softDel:false,
+    desc:'项目标签',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},{n:'color',t:'String'}],
+    indexList:['[projectId, name] unique'],
+    queryFiles:2, queryCount:6
+  },
+  { id:'task_tags', label:'TaskTag', layer:'task', fields:2, indexes:1, fk:2, softDel:false,
+    desc:'任务-标签多对多',
+    fieldList:[{n:'taskId',t:'String',fk:1},{n:'tagId',t:'String',fk:1}],
+    indexList:['[taskId, tagId] PK'],
+    queryFiles:1, queryCount:4
+  },
+  { id:'milestone_dependencies', label:'MilestoneDep', layer:'task', fields:2, indexes:1, fk:2, softDel:false,
+    desc:'里程碑依赖关系',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'predecessorId',t:'String',fk:1},{n:'successorId',t:'String',fk:1}],
+    indexList:['[predecessorId, successorId] unique'],
+    queryFiles:1, queryCount:4
+  },
+
+  { id:'workflows', label:'Workflow', layer:'workflow', fields:6, indexes:0, fk:1, softDel:false,
+    desc:'工作流定义',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},{n:'entityType',t:'String'},{n:'isDefault',t:'Boolean'}],
+    indexList:[], queryFiles:2, queryCount:8
+  },
+  { id:'workflow_states', label:'WorkflowState', layer:'workflow', fields:4, indexes:0, fk:1, softDel:false,
+    desc:'工作流状态',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'workflowId',t:'String',fk:1},{n:'name',t:'String'},{n:'color',t:'String'},{n:'sortOrder',t:'Int'}],
+    indexList:[], queryFiles:1, queryCount:4
+  },
+  { id:'workflow_transitions', label:'WorkflowTransition', layer:'workflow', fields:4, indexes:0, fk:3, softDel:false,
+    desc:'工作流状态转换规则',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'workflowId',t:'String',fk:1},{n:'fromStateId',t:'String',fk:1},{n:'toStateId',t:'String',fk:1},{n:'name',t:'String?'}],
+    indexList:[], queryFiles:1, queryCount:4
+  },
+
+  { id:'discussions', label:'Discussion', layer:'collab', fields:10, indexes:2, fk:2, softDel:true,
+    desc:'项目讨论',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'title',t:'String'},{n:'content',t:'Text'},{n:'category',t:'String'},{n:'isPinned/isResolved',t:'Boolean'},{n:'viewCount',t:'Int'},{n:'createdById',t:'String',fk:1},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[projectId, deletedAt]','[projectId, category]'],
+    queryFiles:3, queryCount:14
+  },
+  { id:'discussion_replies', label:'DiscussionReply', layer:'collab', fields:6, indexes:1, fk:2, softDel:true,
+    desc:'讨论回复',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'discussionId',t:'String',fk:1},{n:'userId',t:'String',fk:1},{n:'content',t:'Text'},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[discussionId, deletedAt]'],
+    queryFiles:1, queryCount:3
+  },
+  { id:'wiki_pages', label:'WikiPage', layer:'collab', fields:12, indexes:3, fk:4, softDel:true,
+    desc:'项目Wiki页面',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'title',t:'String'},{n:'content/contentHtml',t:'Text'},{n:'parentId',t:'String?',fk:1},{n:'sortOrder/viewCount',t:'Int'},{n:'isPinned',t:'Boolean'},{n:'createdById/updatedById',t:'String',fk:1},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[projectId, deletedAt]','[parentId]','[projectId, title]'],
+    queryFiles:3, queryCount:10
+  },
+  { id:'wiki_versions', label:'WikiVersion', layer:'collab', fields:6, indexes:1, fk:2, softDel:false,
+    desc:'Wiki版本历史',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'pageId',t:'String',fk:1},{n:'title/content',t:'Text'},{n:'version',t:'Int'},{n:'createdById',t:'String',fk:1}],
+    indexList:['[pageId, version]'],
+    queryFiles:1, queryCount:3
+  },
+
+  { id:'audit_logs', label:'AuditLog', layer:'audit', fields:9, indexes:3, fk:2, softDel:false,
+    desc:'审计日志 - 增长极快，需归档策略',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'action',t:'String'},{n:'entityType/entityId',t:'String'},{n:'entityName',t:'String?'},{n:'projectId',t:'String?',fk:1},{n:'changes',t:'Json?'},{n:'ipAddress/userAgent',t:'String?'}],
+    indexList:['[entityType, entityId]','[projectId]','[createdAt]'],
+    queryFiles:4, queryCount:10
+  },
+  { id:'approval_records', label:'ApprovalRecord', layer:'audit', fields:11, indexes:4, fk:2, softDel:false,
+    desc:'审批记录',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'entityType/entityId',t:'String'},{n:'entityName',t:'String?'},{n:'projectId',t:'String?'},{n:'result',t:'String'},{n:'reviewNote',t:'String?'},{n:'approverId',t:'String',fk:1},{n:'modifiedBy',t:'String?',fk:1},{n:'modifiedFrom/modifiedAt/modifyNote',t:'String?/DateTime?'}],
+    indexList:['[entityType, entityId]','[projectId]','[approverId]','[createdAt]'],
+    queryFiles:3, queryCount:8
+  },
+  { id:'notifications', label:'Notification', layer:'audit', fields:7, indexes:2, fk:1, softDel:false,
+    desc:'通知 - 增长极快，需归档策略',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'title/content',t:'String'},{n:'type',t:'String'},{n:'isRead',t:'Boolean'},{n:'link',t:'String?'}],
+    indexList:['[userId, isRead]','[userId, createdAt]'],
+    queryFiles:5, queryCount:12
+  },
+
+  { id:'budgets', label:'Budget', layer:'budget', fields:7, indexes:1, fk:1, softDel:false,
+    desc:'项目预算',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'totalBudget',t:'Float'},{n:'laborRate',t:'Float?'},{n:'name/description',t:'String?'}],
+    indexList:['[projectId]'],
+    queryFiles:1, queryCount:6
+  },
+  { id:'budget_categories', label:'BudgetCategory', layer:'budget', fields:6, indexes:1, fk:1, softDel:false,
+    desc:'预算分类',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'budgetId',t:'String',fk:1},{n:'name',t:'String'},{n:'color',t:'String'},{n:'sortOrder',t:'Int'}],
+    indexList:['[budgetId, name] unique'],
+    queryFiles:1, queryCount:3
+  },
+  { id:'cost_entries', label:'CostEntry', layer:'budget', fields:12, indexes:3, fk:4, softDel:true,
+    desc:'成本条目',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'budgetId',t:'String',fk:1},{n:'category',t:'String'},{n:'categoryId',t:'String?',fk:1},{n:'description',t:'String'},{n:'amount',t:'Float'},{n:'date',t:'DateTime'},{n:'timeEntryId',t:'String?',fk:1},{n:'createdById',t:'String',fk:1},{n:'isRecurring',t:'Boolean'},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[budgetId]','[budgetId, category]','[categoryId]'],
+    queryFiles:2, queryCount:12
+  },
+
+  { id:'risks', label:'Risk', layer:'quality', fields:10, indexes:2, fk:2, softDel:false,
+    desc:'风险管理',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'title',t:'String'},{n:'probability/impact/riskLevel',t:'String'},{n:'status',t:'String',ix:1},{n:'mitigation',t:'String?'},{n:'ownerId',t:'String',fk:1}],
+    indexList:['[projectId]','[status]'],
+    queryFiles:1, queryCount:8
+  },
+  { id:'defects', label:'Defect', layer:'quality', fields:12, indexes:3, fk:5, softDel:false,
+    desc:'缺陷/Bug管理',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'title',t:'String'},{n:'severity',t:'String',ix:1},{n:'status',t:'String',ix:1},{n:'requirementId',t:'String?',fk:1},{n:'taskId',t:'String?',fk:1},{n:'assignedToId',t:'String?',fk:1},{n:'reportedById',t:'String',fk:1}],
+    indexList:['[projectId]','[status]','[severity]'],
+    queryFiles:1, queryCount:5
+  },
+  { id:'releases', label:'Release', layer:'quality', fields:9, indexes:2, fk:3, softDel:false,
+    desc:'发布管理',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'version',t:'String'},{n:'name',t:'String'},{n:'status',t:'String',ix:1},{n:'releaseDate',t:'DateTime?'},{n:'notes',t:'Text?'},{n:'sprintId',t:'String?',fk:1},{n:'createdById',t:'String',fk:1}],
+    indexList:['[projectId]','[status]'],
+    queryFiles:1, queryCount:5
+  },
+  { id:'test_plans', label:'TestPlan', layer:'quality', fields:8, indexes:1, fk:3, softDel:false,
+    desc:'测试计划',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},{n:'status',t:'String'},{n:'sprintId',t:'String?',fk:1},{n:'createdById',t:'String',fk:1}],
+    indexList:['[projectId]'],
+    queryFiles:1, queryCount:6
+  },
+  { id:'test_cases', label:'TestCase', layer:'quality', fields:12, indexes:2, fk:5, softDel:false,
+    desc:'测试用例',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'testPlanId',t:'String?',fk:1},{n:'title',t:'String'},{n:'type/priority/status',t:'String'},{n:'requirementId',t:'String?',fk:1},{n:'taskId',t:'String?',fk:1},{n:'createdById',t:'String',fk:1}],
+    indexList:['[projectId]','[testPlanId]'],
+    queryFiles:1, queryCount:4
+  },
+  { id:'test_executions', label:'TestExecution', layer:'quality', fields:7, indexes:3, fk:3, softDel:false,
+    desc:'测试执行记录',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'testCaseId',t:'String',fk:1},{n:'testPlanId',t:'String',fk:1},{n:'executedById',t:'String',fk:1},{n:'status',t:'String',ix:1},{n:'actualResult',t:'Text?'}],
+    indexList:['[testCaseId]','[testPlanId]','[status]'],
+    queryFiles:1, queryCount:5
+  },
+
+  { id:'departments', label:'Department', layer:'org', fields:7, indexes:0, fk:2, softDel:false,
+    desc:'部门 - 支持层级结构',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'name',t:'String'},{n:'description',t:'String?'},{n:'parentId',t:'String?',fk:1},{n:'managerId',t:'String?',fk:1},{n:'sortOrder',t:'Int'}],
+    indexList:[], queryFiles:1, queryCount:5
+  },
+  { id:'teams', label:'Team', layer:'org', fields:5, indexes:0, fk:2, softDel:false,
+    desc:'团队',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'name',t:'String'},{n:'description',t:'String?'},{n:'departmentId',t:'String?',fk:1},{n:'leaderId',t:'String?',fk:1}],
+    indexList:[], queryFiles:1, queryCount:5
+  },
+  { id:'project_members', label:'ProjectMember', layer:'org', fields:4, indexes:2, fk:2, softDel:false,
+    desc:'项目成员',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'userId',t:'String',fk:1},{n:'role',t:'String'}],
+    indexList:['[projectId, userId] unique','[userId]'],
+    queryFiles:3, queryCount:6
+  },
+
+  { id:'system_permissions', label:'SystemPermission', layer:'system', fields:5, indexes:1, fk:0, softDel:false,
+    desc:'系统权限定义',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'module',t:'Enum'},{n:'action',t:'String'},{n:'name',t:'String'},{n:'description',t:'String?'}],
+    indexList:['[module, action] unique'],
+    queryFiles:1, queryCount:2
+  },
+  { id:'system_roles', label:'SystemRole', layer:'system', fields:5, indexes:1, fk:0, softDel:false,
+    desc:'系统级角色',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'name',t:'String',uq:1},{n:'description',t:'String?'},{n:'isSystem',t:'Boolean'}],
+    indexList:['[name] unique'],
+    queryFiles:1, queryCount:8
+  },
+  { id:'system_role_permissions', label:'SysRolePerm', layer:'system', fields:3, indexes:1, fk:2, softDel:false,
+    desc:'角色-权限关联',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'systemRoleId',t:'String',fk:1},{n:'systemPermissionId',t:'String',fk:1}],
+    indexList:['[systemRoleId, systemPermissionId] unique'],
+    queryFiles:1, queryCount:3
+  },
+  { id:'user_system_roles', label:'UserSystemRole', layer:'system', fields:3, indexes:1, fk:2, softDel:false,
+    desc:'用户-系统角色关联',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'systemRoleId',t:'String',fk:1}],
+    indexList:['[userId, systemRoleId] unique'],
+    queryFiles:1, queryCount:2
+  },
+  { id:'system_settings', label:'SystemSettings', layer:'system', fields:4, indexes:1, fk:0, softDel:false,
+    desc:'系统配置 KV 存储',
+    fieldList:[{n:'key',t:'String',pk:1},{n:'value',t:'Text'},{n:'category',t:'String',ix:1}],
+    indexList:['[category]'],
+    queryFiles:6, queryCount:18
+  },
+  { id:'custom_roles', label:'CustomRole', layer:'system', fields:4, indexes:1, fk:1, softDel:false,
+    desc:'项目自定义角色',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},{n:'permissions',t:'Json'}],
+    indexList:['[projectId, name] unique'],
+    queryFiles:1, queryCount:6
+  },
+  { id:'member_roles', label:'MemberRole', layer:'system', fields:4, indexes:1, fk:3, softDel:false,
+    desc:'成员角色关联',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'projectId',t:'String',fk:1},{n:'customRoleId',t:'String?',fk:1}],
+    indexList:['[userId, projectId] unique'],
+    queryFiles:1, queryCount:4
+  },
+
+  { id:'daily_reports', label:'DailyReport', layer:'daily', fields:9, indexes:2, fk:1, softDel:true,
+    desc:'日报',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'reportDate',t:'DateTime'},{n:'title/summary/risks/notes',t:'Text?'},{n:'status',t:'String',ix:1},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[userId, reportDate] unique','[status]'],
+    queryFiles:1, queryCount:8
+  },
+  { id:'daily_report_items', label:'DailyReportItem', layer:'daily', fields:10, indexes:3, fk:3, softDel:false,
+    desc:'日报条目',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'reportId',t:'String',fk:1},{n:'projectId',t:'String',fk:1},{n:'taskId',t:'String?',fk:1},{n:'workType',t:'String'},{n:'workContent',t:'Text'},{n:'workHours',t:'Float?'},{n:'progressDelta',t:'Int?'},{n:'status',t:'String'}],
+    indexList:['[reportId]','[taskId]','[projectId]'],
+    queryFiles:1, queryCount:4
+  },
+  { id:'objectives', label:'Objective', layer:'daily', fields:9, indexes:2, fk:2, softDel:false,
+    desc:'OKR 目标',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String?',fk:1},{n:'title',t:'String'},{n:'status',t:'String',ix:1},{n:'progress',t:'Int'},{n:'period',t:'String'},{n:'parentId',t:'String?',fk:1},{n:'ownerId',t:'String'}],
+    indexList:['[projectId]','[status]'],
+    queryFiles:1, queryCount:5
+  },
+  { id:'key_results', label:'KeyResult', layer:'daily', fields:9, indexes:1, fk:1, softDel:false,
+    desc:'关键结果',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'objectiveId',t:'String',fk:1},{n:'title',t:'String'},{n:'type',t:'String'},{n:'target/current',t:'Float'},{n:'status',t:'String'},{n:'sortOrder',t:'Int'}],
+    indexList:['[objectiveId]'],
+    queryFiles:1, queryCount:2
+  },
+  { id:'compiled_reports', label:'CompiledReport', layer:'daily', fields:8, indexes:3, fk:2, softDel:true,
+    desc:'汇总报告',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'projectId',t:'String?',fk:1},{n:'type',t:'String'},{n:'periodStart/periodEnd',t:'DateTime'},{n:'title',t:'String'},{n:'status',t:'String'},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[userId, type]','[projectId, type]','[periodStart, periodEnd]'],
+    queryFiles:1, queryCount:3
+  },
+  { id:'compiled_report_versions', label:'CompiledRptVer', layer:'daily', fields:5, indexes:1, fk:1, softDel:false,
+    desc:'汇总报告版本',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'compiledReportId',t:'String',fk:1},{n:'versionNumber',t:'Int'},{n:'sourceType',t:'String'},{n:'content',t:'Text'}],
+    indexList:['[compiledReportId]'],
+    queryFiles:1, queryCount:2
+  },
+
+  { id:'time_entries', label:'TimeEntry', layer:'auxiliary', fields:8, indexes:2, fk:3, softDel:false,
+    desc:'工时记录',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'taskId',t:'String',fk:1},{n:'userId',t:'String',fk:1},{n:'date',t:'DateTime'},{n:'hours',t:'Float'},{n:'status',t:'String'},{n:'approverId',t:'String?',fk:1}],
+    indexList:['[taskId]','[userId]'],
+    queryFiles:4, queryCount:14
+  },
+  { id:'file_records', label:'FileRecord', layer:'auxiliary', fields:9, indexes:1, fk:3, softDel:true,
+    desc:'文件记录',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'taskId',t:'String?',fk:1},{n:'userId',t:'String',fk:1},{n:'fileName/originalName',t:'String'},{n:'mimeType',t:'String'},{n:'size',t:'Int'},{n:'objectKey',t:'String'},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:['[projectId, deletedAt]'],
+    queryFiles:2, queryCount:8
+  },
+  { id:'reports', label:'Report', layer:'auxiliary', fields:8, indexes:0, fk:2, softDel:true,
+    desc:'项目报告',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'title',t:'String'},{n:'type',t:'String'},{n:'templateId',t:'String?',fk:1},{n:'content',t:'String?'},{n:'status',t:'String'},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:[], queryFiles:1, queryCount:6
+  },
+  { id:'report_templates', label:'ReportTemplate', layer:'auxiliary', fields:7, indexes:0, fk:0, softDel:true,
+    desc:'报告模板',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'name',t:'String'},{n:'type',t:'String'},{n:'content',t:'String'},{n:'isDefault',t:'Boolean'},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:[], queryFiles:2, queryCount:6
+  },
+  { id:'project_templates', label:'ProjectTemplate', layer:'auxiliary', fields:6, indexes:0, fk:1, softDel:true,
+    desc:'项目模板',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'name',t:'String'},{n:'description',t:'String?'},{n:'config',t:'Json'},{n:'createdById',t:'String',fk:1},{n:'deletedAt',t:'DateTime?',sd:1}],
+    indexList:[], queryFiles:1, queryCount:6
+  },
+  { id:'api_keys', label:'ApiKey', layer:'auxiliary', fields:8, indexes:1, fk:1, softDel:false,
+    desc:'API密钥认证',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'name',t:'String'},{n:'keyPrefix/keyHash',t:'String'},{n:'lastUsedAt/expiresAt',t:'DateTime?'},{n:'isActive',t:'Boolean'}],
+    indexList:['[keyPrefix, isActive]'],
+    queryFiles:1, queryCount:6
+  },
+  { id:'automation_rules', label:'AutomationRule', layer:'auxiliary', fields:8, indexes:2, fk:1, softDel:false,
+    desc:'自动化规则',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'projectId',t:'String',fk:1},{n:'name',t:'String'},{n:'triggerEvent',t:'String',ix:1},{n:'triggerCondition',t:'Text?'},{n:'actionType',t:'String'},{n:'actionConfig',t:'Json?'},{n:'enabled',t:'Boolean'}],
+    indexList:['[projectId]','[triggerEvent]'],
+    queryFiles:1, queryCount:6
+  },
+  { id:'dashboard_widgets', label:'DashboardWidget', layer:'auxiliary', fields:5, indexes:1, fk:1, softDel:false,
+    desc:'仪表盘Widget配置',
+    fieldList:[{n:'id',t:'UUID',pk:1},{n:'userId',t:'String',fk:1},{n:'widgetKey',t:'String'},{n:'config',t:'Json?'},{n:'position',t:'Int'}],
+    indexList:['[userId, widgetKey] unique'],
+    queryFiles:1, queryCount:4
+  },
+];
+
+const links = [
+  {source:'projects',target:'tasks',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'requirements',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'milestones',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'sprints',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'epics',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'workflows',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'discussions',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'wiki_pages',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'budgets',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'risks',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'defects',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'releases',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'test_plans',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'test_cases',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'project_members',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'custom_roles',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'file_records',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'automation_rules',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'daily_report_items',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'objectives',type:'1:N',cascade:'CASCADE',label:'projectId'},
+  {source:'projects',target:'compiled_reports',type:'1:N',cascade:'SET_NULL',label:'projectId'},
+
+  {source:'users',target:'tasks',type:'via',cascade:'-',label:'TaskAssignee'},
+  {source:'users',target:'requirements',type:'1:N',cascade:'-',label:'creatorId'},
+  {source:'users',target:'notifications',type:'1:N',cascade:'CASCADE',label:'userId'},
+  {source:'users',target:'audit_logs',type:'1:N',cascade:'-',label:'userId'},
+  {source:'users',target:'time_entries',type:'1:N',cascade:'CASCADE',label:'userId'},
+  {source:'users',target:'project_members',type:'1:N',cascade:'CASCADE',label:'userId'},
+  {source:'users',target:'api_keys',type:'1:N',cascade:'CASCADE',label:'userId'},
+  {source:'users',target:'dashboard_widgets',type:'1:N',cascade:'CASCADE',label:'userId'},
+  {source:'users',target:'daily_reports',type:'1:N',cascade:'CASCADE',label:'userId'},
+  {source:'users',target:'risks',type:'1:1',cascade:'-',label:'ownerId'},
+  {source:'users',target:'departments',type:'1:1',cascade:'SET_NULL',label:'managerId'},
+  {source:'users',target:'teams',type:'1:1',cascade:'SET_NULL',label:'leaderId'},
+  {source:'users',target:'approval_records',type:'1:N',cascade:'-',label:'approverId'},
+
+  {source:'epics',target:'requirements',type:'1:N',cascade:'SET_NULL',label:'epicId'},
+  {source:'requirements',target:'tasks',type:'1:N',cascade:'SET_NULL',label:'requirementId'},
+  {source:'requirements',target:'defects',type:'1:N',cascade:'SET_NULL',label:'requirementId'},
+  {source:'requirements',target:'test_cases',type:'1:N',cascade:'SET_NULL',label:'requirementId'},
+
+  {source:'tasks',target:'task_assignees',type:'1:N',cascade:'CASCADE',label:'taskId'},
+  {source:'tasks',target:'task_dependencies',type:'1:N',cascade:'CASCADE',label:'sourceTaskId'},
+  {source:'tasks',target:'task_comments',type:'1:N',cascade:'CASCADE',label:'taskId'},
+  {source:'tasks',target:'task_tags',type:'1:N',cascade:'CASCADE',label:'taskId'},
+  {source:'tasks',target:'time_entries',type:'1:N',cascade:'CASCADE',label:'taskId'},
+  {source:'tasks',target:'file_records',type:'1:N',cascade:'SET_NULL',label:'taskId'},
+  {source:'tasks',target:'defects',type:'1:N',cascade:'SET_NULL',label:'taskId'},
+  {source:'tasks',target:'test_cases',type:'1:N',cascade:'SET_NULL',label:'taskId'},
+  {source:'tasks',target:'daily_report_items',type:'1:N',cascade:'SET_NULL',label:'taskId'},
+  {source:'tasks',target:'tasks',type:'self',cascade:'SET_NULL',label:'parentId'},
+
+  {source:'sprints',target:'tasks',type:'1:N',cascade:'SET_NULL',label:'sprintId'},
+  {source:'sprints',target:'releases',type:'1:N',cascade:'SET_NULL',label:'sprintId'},
+  {source:'sprints',target:'test_plans',type:'1:N',cascade:'SET_NULL',label:'sprintId'},
+
+  {source:'milestones',target:'tasks',type:'1:N',cascade:'SET_NULL',label:'milestoneId'},
+  {source:'milestones',target:'milestone_dependencies',type:'1:N',cascade:'CASCADE',label:'predecessorId'},
+
+  {source:'workflows',target:'workflow_states',type:'1:N',cascade:'CASCADE',label:'workflowId'},
+  {source:'workflows',target:'workflow_transitions',type:'1:N',cascade:'CASCADE',label:'workflowId'},
+  {source:'workflow_states',target:'workflow_transitions',type:'1:N',cascade:'CASCADE',label:'fromStateId/toStateId'},
+
+  {source:'discussions',target:'discussion_replies',type:'1:N',cascade:'CASCADE',label:'discussionId'},
+
+  {source:'wiki_pages',target:'wiki_versions',type:'1:N',cascade:'CASCADE',label:'pageId'},
+  {source:'wiki_pages',target:'wiki_pages',type:'self',cascade:'SET_NULL',label:'parentId'},
+
+  {source:'tags',target:'task_tags',type:'1:N',cascade:'CASCADE',label:'tagId'},
+
+  {source:'budgets',target:'cost_entries',type:'1:N',cascade:'CASCADE',label:'budgetId'},
+  {source:'budgets',target:'budget_categories',type:'1:N',cascade:'CASCADE',label:'budgetId'},
+  {source:'budget_categories',target:'cost_entries',type:'1:N',cascade:'SET_NULL',label:'categoryId'},
+  {source:'time_entries',target:'cost_entries',type:'1:N',cascade:'SET_NULL',label:'timeEntryId'},
+
+  {source:'departments',target:'teams',type:'1:N',cascade:'SET_NULL',label:'departmentId'},
+  {source:'departments',target:'departments',type:'self',cascade:'SET_NULL',label:'parentId'},
+
+  {source:'test_plans',target:'test_cases',type:'1:N',cascade:'SET_NULL',label:'testPlanId'},
+  {source:'test_plans',target:'test_executions',type:'1:N',cascade:'CASCADE',label:'testPlanId'},
+  {source:'test_cases',target:'test_executions',type:'1:N',cascade:'CASCADE',label:'testCaseId'},
+
+  {source:'objectives',target:'key_results',type:'1:N',cascade:'CASCADE',label:'objectiveId'},
+  {source:'objectives',target:'objectives',type:'self',cascade:'SET_NULL',label:'parentId'},
+
+  {source:'daily_reports',target:'daily_report_items',type:'1:N',cascade:'CASCADE',label:'reportId'},
+  {source:'compiled_reports',target:'compiled_report_versions',type:'1:N',cascade:'CASCADE',label:'compiledReportId'},
+
+  {source:'report_templates',target:'reports',type:'1:N',cascade:'SET_NULL',label:'templateId'},
+
+  {source:'system_roles',target:'system_role_permissions',type:'1:N',cascade:'CASCADE',label:'systemRoleId'},
+  {source:'system_permissions',target:'system_role_permissions',type:'1:N',cascade:'CASCADE',label:'systemPermissionId'},
+  {source:'system_roles',target:'user_system_roles',type:'1:N',cascade:'CASCADE',label:'systemRoleId'},
+  {source:'users',target:'user_system_roles',type:'1:N',cascade:'CASCADE',label:'userId'},
+
+  {source:'custom_roles',target:'member_roles',type:'1:N',cascade:'SET_NULL',label:'customRoleId'},
+];
+
+const width = window.innerWidth;
+const height = window.innerHeight;
+
+const svg = d3.select('#graph-container').append('svg')
+  .attr('width', width).attr('height', height);
+
+const g = svg.append('g');
+
+svg.call(d3.zoom().scaleExtent([0.1, 4]).on('zoom', (e) => {
+  g.attr('transform', e.transform);
+}));
+
+const connectionCounts = {};
+tables.forEach(t => connectionCounts[t.id] = 0);
+links.forEach(l => {
+  connectionCounts[l.source] = (connectionCounts[l.source] || 0) + 1;
+  connectionCounts[l.target] = (connectionCounts[l.target] || 0) + 1;
+});
+
+const maxConn = Math.max(...Object.values(connectionCounts), 1);
+
+const simulation = d3.forceSimulation(tables)
+  .force('link', d3.forceLink(links).id(d => d.id).distance(d => {
+    if (d.type === 'self') return 60;
+    if (d.type === 'via') return 120;
+    return 80;
+  }).strength(d => d.type === 'via' ? 0.3 : 0.6))
+  .force('charge', d3.forceManyBody().strength(d => {
+    const conn = connectionCounts[d.id] || 1;
+    return -200 - conn * 15;
+  }))
+  .force('center', d3.forceCenter(width / 2, height / 2))
+  .force('collision', d3.forceCollide().radius(d => {
+    const conn = connectionCounts[d.id] || 1;
+    return 15 + (conn / maxConn) * 25;
+  }))
+  .force('x', d3.forceX(width / 2).strength(0.03))
+  .force('y', d3.forceY(height / 2).strength(0.03));
+
+const linkGroup = g.append('g').attr('class', 'links');
+const linkElements = linkGroup.selectAll('line')
+  .data(links).join('line')
+  .attr('class', 'link')
+  .attr('data-source', d => d.source.id || d.source)
+  .attr('data-target', d => d.target.id || d.target);
+
+const linkLabels = linkGroup.selectAll('text')
+  .data(links.filter(d => d.type !== '1:N')).join('text')
+  .attr('class', 'link-label')
+  .text(d => d.label);
+
+const nodeGroup = g.append('g').attr('class', 'nodes');
+const nodeElements = nodeGroup.selectAll('g')
+  .data(tables).join('g')
+  .attr('class', 'node')
+  .call(d3.drag()
+    .on('start', dragStarted)
+    .on('drag', dragged)
+    .on('end', dragEnded));
+
+nodeElements.each(function(d) {
+  const conn = connectionCounts[d.id] || 1;
+  const radius = 10 + (conn / maxConn) * 20;
+  const layerColor = LAYERS[d.layer]?.color || '#666';
+
+  d3.select(this).append('circle')
+    .attr('class', 'node-circle')
+    .attr('r', radius)
+    .attr('fill', layerColor + '33')
+    .attr('stroke', layerColor)
+    .style('--layer-color', layerColor)
+    .on('click', (e) => { e.stopPropagation(); showDetail(d); })
+    .on('mouseenter', (e, d) => highlightConnections(d))
+    .on('mouseleave', unhighlightAll);
+
+  d3.select(this).append('text')
+    .attr('class', 'node-label')
+    .attr('dy', -radius - 4)
+    .text(d.label);
+
+  d3.select(this).append('text')
+    .attr('class', 'node-count')
+    .attr('dy', 4)
+    .text(conn);
+});
+
+const tooltip = d3.select('#tooltip');
+
+nodeElements.on('mouseover', function(e, d) {
+  const layer = LAYERS[d.layer];
+  tooltip.style('display', 'block')
+    .html(`<div class="tt-name">${layer?.icon || ''} ${d.label}</div>
+           <div class="tt-info">${layer?.label || ''} · ${d.fields} 字段 · ${d.indexes} 索引 · 查询 ${d.queryCount} 次</div>
+           <div class="tt-info" style="margin-top:4px">${d.desc}</div>`)
+    .style('left', (e.pageX + 12) + 'px')
+    .style('top', (e.pageY - 10) + 'px');
+}).on('mouseout', () => tooltip.style('display', 'none'));
+
+simulation.on('tick', () => {
+  linkElements
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+    .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+
+  linkLabels
+    .attr('x', d => (d.source.x + d.target.x) / 2)
+    .attr('y', d => (d.source.y + d.target.y) / 2);
+
+  nodeElements.attr('transform', d => `translate(${d.x},${d.y})`);
+});
+
+function dragStarted(e, d) {
+  if (!e.active) simulation.alphaTarget(0.3).restart();
+  d.fx = d.x; d.fy = d.y;
+}
+function dragged(e, d) { d.fx = e.x; d.fy = e.y; }
+function dragEnded(e, d) {
+  if (!e.active) simulation.alphaTarget(0);
+  d.fx = null; d.fy = null;
+}
+
+function highlightConnections(d) {
+  const connectedIds = new Set([d.id]);
+  links.forEach(l => {
+    const sId = l.source.id || l.source;
+    const tId = l.target.id || l.target;
+    if (sId === d.id) connectedIds.add(tId);
+    if (tId === d.id) connectedIds.add(sId);
+  });
+
+  linkElements.classed('highlighted', l => {
+    const sId = l.source.id || l.source;
+    const tId = l.target.id || l.target;
+    return sId === d.id || tId === d.id;
+  });
+
+  nodeElements.select('circle').style('opacity', n => connectedIds.has(n.id) ? 1 : 0.15);
+  nodeElements.select('.node-label').style('opacity', n => connectedIds.has(n.id) ? 1 : 0.15);
+  linkElements.style('opacity', l => {
+    const sId = l.source.id || l.source;
+    const tId = l.target.id || l.target;
+    return (sId === d.id || tId === d.id) ? 1 : 0.03;
+  });
+}
+
+function unhighlightAll() {
+  nodeElements.select('circle').style('opacity', 1);
+  nodeElements.select('.node-label').style('opacity', 1);
+  linkElements.classed('highlighted', false).style('opacity', 1);
+}
+
+function showDetail(d) {
+  const layer = LAYERS[d.layer];
+  const panel = document.getElementById('detail-panel');
+  const content = document.getElementById('detail-content');
+
+  const relatedLinks = links.filter(l => {
+    const sId = l.source.id || l.source;
+    const tId = l.target.id || l.target;
+    return sId === d.id || tId === d.id;
+  });
+
+  const relatedTables = new Set();
+  relatedLinks.forEach(l => {
+    const sId = l.source.id || l.source;
+    const tId = l.target.id || l.target;
+    if (sId !== d.id) relatedTables.add(sId);
+    if (tId !== d.id) relatedTables.add(tId);
+  });
+
+  let html = `
+    <div class="table-name" style="color:${layer?.color}">${layer?.icon || ''} ${d.label}</div>
+    <div class="table-layer" style="background:${layer?.color}22;color:${layer?.color}">${layer?.label}</div>
+    <p style="font-size:12px;color:#8aa;margin-bottom:8px">${d.desc}</p>
+
+    <div class="query-stats">
+      <div class="stat-card"><div class="stat-value" style="color:${layer?.color}">${d.fields}</div><div class="stat-label">字段数</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:${layer?.color}">${d.indexes}</div><div class="stat-label">索引数</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:${layer?.color}">${d.queryFiles}</div><div class="stat-label">涉及文件</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:${layer?.color}">${d.queryCount}</div><div class="stat-label">查询次数</div></div>
+    </div>
+
+    <div class="section-title">字段定义</div>
+    <ul class="field-list">
+      ${d.fieldList.map(f => `
+        <li class="field-item">
+          <span class="field-name">${f.n}</span>
+          <span class="field-type">${f.t}</span>
+          ${f.pk ? '<span class="field-badge badge-pk">PK</span>' : ''}
+          ${f.fk ? '<span class="field-badge badge-fk">FK</span>' : ''}
+          ${f.uq ? '<span class="field-badge badge-unique">UQ</span>' : ''}
+          ${f.ix ? '<span class="field-badge badge-index">IX</span>' : ''}
+          ${f.sd ? '<span class="field-badge badge-softdel">软删</span>' : ''}
+        </li>
+      `).join('')}
+    </ul>
+
+    <div class="section-title">索引 (${d.indexList.length})</div>
+    <ul class="index-list">
+      ${d.indexList.length ? d.indexList.map(i => `<li class="index-item">${i}</li>`).join('') : '<li style="color:#4a6a8a;font-size:11px">无显式索引</li>'}
+    </ul>
+
+    <div class="section-title">关联关系 (${relatedLinks.length})</div>
+    <ul class="relation-list">
+      ${relatedLinks.map(l => {
+        const sId = l.source.id || l.source;
+        const tId = l.target.id || l.target;
+        const isSource = sId === d.id;
+        const otherId = isSource ? tId : sId;
+        const otherTable = tables.find(t => t.id === otherId);
+        const otherLayer = LAYERS[otherTable?.layer];
+        const direction = isSource ? '→' : '←';
+        return `
+          <li class="relation-item" onclick="focusNode('${otherId}')">
+            <span style="color:${otherLayer?.color}">${otherLayer?.icon || ''}</span>
+            <span style="color:${otherLayer?.color};font-weight:500">${otherTable?.label || otherId}</span>
+            <span class="relation-arrow">${direction}</span>
+            <span style="font-size:10px;color:#6a8">${l.label}</span>
+            <span class="relation-type">${l.type}</span>
+            ${l.cascade && l.cascade !== '-' ? `<span class="relation-cascade">${l.cascade}</span>` : ''}
+          </li>
+        `;
+      }).join('')}
+    </ul>
+  `;
+
+  content.innerHTML = html;
+  panel.classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('detail-panel').classList.remove('open');
+}
+
+function focusNode(id) {
+  const node = tables.find(t => t.id === id);
+  if (!node) return;
+  showDetail(node);
+  highlightConnections(node);
+
+  const transform = d3.zoomTransform(svg.node());
+  const x = node.x || 0;
+  const y = node.y || 0;
+  const scale = 1.5;
+  svg.transition().duration(500).call(
+    d3.zoom().transform,
+    d3.zoomIdentity.translate(width / 2 - x * scale, height / 2 - y * scale).scale(scale)
+  );
+}
+
+document.getElementById('search-box').addEventListener('input', function(e) {
+  const query = e.target.value.toLowerCase();
+  if (!query) { unhighlightAll(); return; }
+
+  const matchedIds = new Set();
+  tables.forEach(t => {
+    if (t.label.toLowerCase().includes(query) || t.id.toLowerCase().includes(query) || t.desc.includes(query)) {
+      matchedIds.add(t.id);
+    }
+  });
+
+  nodeElements.select('circle').style('opacity', n => matchedIds.has(n.id) ? 1 : 0.1);
+  nodeElements.select('.node-label').style('opacity', n => matchedIds.has(n.id) ? 1 : 0.1);
+  linkElements.style('opacity', l => {
+    const sId = l.source.id || l.source;
+    const tId = l.target.id || l.target;
+    return (matchedIds.has(sId) && matchedIds.has(tId)) ? 0.6 : 0.02;
+  });
+});
+
+const filtersDiv = document.getElementById('filters');
+Object.entries(LAYERS).forEach(([key, val]) => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn active';
+  btn.style.setProperty('--layer-color', val.color);
+  btn.textContent = val.label;
+  btn.dataset.layer = key;
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('active');
+    const activeLayers = new Set();
+    document.querySelectorAll('.filter-btn.active').forEach(b => activeLayers.add(b.dataset.layer));
+
+    nodeElements.select('circle').style('opacity', n => activeLayers.has(n.layer) ? 1 : 0.05);
+    nodeElements.select('.node-label').style('opacity', n => activeLayers.has(n.layer) ? 1 : 0.05);
+    linkElements.style('opacity', l => {
+      const sId = l.source.id || l.source;
+      const tId = l.target.id || l.target;
+      const sTable = tables.find(t => t.id === sId);
+      const tTable = tables.find(t => t.id === tId);
+      return (sTable && tTable && activeLayers.has(sTable.layer) && activeLayers.has(tTable.layer)) ? 1 : 0.02;
+    });
+  });
+  filtersDiv.appendChild(btn);
+});
+
+const legendDiv = document.getElementById('legend-items');
+Object.entries(LAYERS).forEach(([key, val]) => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = `<span class="legend-dot" style="background:${val.color}"></span><span>${val.icon} ${val.label}</span>`;
+  legendDiv.appendChild(item);
+});
+
+document.getElementById('stats').textContent = `${tables.length} 张表 · ${links.length} 条关系 · ${tables.reduce((s,t)=>s+t.indexes,0)} 个索引`;
+
+function zoomIn() { svg.transition().duration(300).call(d3.zoom().scaleBy, 1.3); }
+function zoomOut() { svg.transition().duration(300).call(d3.zoom().scaleBy, 0.7); }
+function resetZoom() { svg.transition().duration(500).call(d3.zoom().transform, d3.zoomIdentity); }
+
+svg.on('click', () => { closePanel(); unhighlightAll(); });
+
+setTimeout(() => { simulation.alpha(0.3).restart(); }, 1000);
+</script>
+</body>
+</html>

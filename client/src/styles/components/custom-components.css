@@ -1,0 +1,991 @@
+/** ========================================
+ *  Custom Components - 自定义组件样式
+ *  项目特有组件的样式规范
+ * ======================================== */
+
+/* ===== 页面过渡动画类 ===== */
+.page-fade-in {
+  animation: pageFadeIn var(--duration-normal) var(--ease-out) forwards;
+}
+
+/* ===== 回到顶部按钮动画 ===== */
+@keyframes backTopIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== 登录/注册页背景 ===== */
+.auth-bg {
+  background: var(--color-bg-layout);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  background: var(--color-bg-container);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-8);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* GitHub 按钮 */
+.github-btn {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.github-btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== 统计徽章 (日历页) ===== */
+.stat-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-container);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: all var(--duration-fast) var(--ease-out);
+  min-width: 90px;
+}
+
+.stat-badge:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(8, 145, 178, 0.1);
+}
+
+.stat-badge--task { border-top: 3px solid var(--color-primary); }
+.stat-badge--milestone { border-top: 3px solid #fa8c16; }
+.stat-badge--sprint { border-top: 3px solid #9333ea; }
+.stat-badge--overdue {
+  border-top: 3px solid var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.stat-label {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-tertiary);
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+/* ===== 日历工具栏 ===== */
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-container);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.calendar-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+/* ===== 日历卡片 ===== */
+.calendar-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-1);
+}
+
+/* ===== 日历导航 ===== */
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-1) 0 var(--space-2) 0;
+}
+
+.calendar-nav-center {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-nav-title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  min-width: 130px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+/* ===== 日历单元格事件 ===== */
+.calendar-cell-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-cell-item {
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 1px 2px;
+  border-radius: 3px;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.calendar-cell-item:hover {
+  background: var(--color-primary-bg);
+}
+
+/* ===== 抽屉事件列表项 ===== */
+.drawer-event-item {
+  cursor: pointer;
+  padding: 10px 8px !important;
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-out);
+  border: 1px solid transparent;
+}
+
+.drawer-event-item:hover {
+  background: var(--color-gray-50);
+  border-color: var(--color-border);
+  transform: translateX(2px);
+}
+
+/* ============================================================
+   预算/成本管理模块 - 现代化设计 v2
+   参考: Ant Design Pro, Horizon UI, Devias Kit
+   ============================================================ */
+
+.budget-page {
+  animation: pageFadeIn var(--duration-slow) var(--ease-out);
+}
+
+.budget-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ─── 统计卡片 ─── */
+
+.budget-stat-card {
+  position: relative;
+  background: var(--color-bg-container);
+  border: 1px solid var(--color-border-secondary, #f0f0f0);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-out);
+  cursor: default;
+}
+
+.budget-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--stat-accent, #0891b2);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.budget-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border-color: var(--stat-accent, #0891b2);
+}
+
+.budget-stat-card:hover::before {
+  opacity: 1;
+}
+
+.budget-stat-card .ant-card-body {
+  padding: 16px 20px;
+}
+
+.budget-stat-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.budget-stat-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #78716c;
+  letter-spacing: 0.02em;
+}
+
+.budget-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.budget-stat-card.is-over {
+  background: linear-gradient(135deg, var(--color-bg-red) 0%, var(--color-bg-container) 50%);
+  border-color: #ffccc7;
+}
+
+.budget-stat-card.is-warn {
+  background: linear-gradient(135deg, var(--color-bg-gold) 0%, var(--color-bg-container) 50%);
+  border-color: #ffe58f;
+}
+
+/* ─── 工具栏 ─── */
+
+.budget-toolbar {
+  background: var(--color-bg-container);
+  border: 1px solid var(--color-border-secondary, #f0f0f0);
+  border-radius: 12px;
+  transition: box-shadow var(--duration-normal) var(--ease-out);
+  backdrop-filter: blur(8px);
+}
+
+.budget-toolbar:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.budget-toolbar .ant-card-body {
+  padding: 12px 16px;
+}
+
+.budget-search-input {
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.budget-search-input:focus-within {
+  width: 240px;
+}
+
+.budget-refresh-btn {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.budget-refresh-btn:hover {
+  opacity: 1;
+}
+
+/* ─── 分类管理条 ─── */
+
+.budget-category-bar {
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  border: 1px solid var(--color-border-secondary, #f0f0f0);
+  border-radius: 10px;
+}
+
+.budget-category-bar .ant-card-body {
+  padding: 10px 16px;
+}
+
+/* ─── 表格卡片 ─── */
+
+.budget-table-card {
+  border-radius: 12px;
+  border: 1px solid var(--color-border-secondary, #f0f0f0);
+  transition: box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.budget-table-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.budget-table-card .ant-table-row {
+  transition: background var(--duration-fast) var(--ease-out);
+  border-radius: 6px;
+}
+
+.budget-table-card .ant-table-row:hover {
+  background: var(--color-bg-blue-light) !important;
+}
+
+.budget-table-card .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: var(--color-bg-blue);
+}
+
+/* 内联编辑输入框 */
+.budget-table-card .ant-input-number,
+.budget-table-card .ant-input {
+  border-radius: 6px;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.budget-table-card .ant-input-number:focus,
+.budget-table-card .ant-input:focus {
+  box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.1);
+}
+
+.budget-table-card tr:hover td {
+  cursor: pointer;
+  background: rgba(8, 145, 178, 0.03) !important;
+}
+
+.budget-table-card td[data-editable="true"]:hover::after {
+  content: '\270e';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  font-size: 10px;
+  color: #bbb;
+  pointer-events: none;
+}
+
+/* ─── 图表卡片 ─── */
+
+.budget-trend-card,
+.budget-pie-card {
+  border-radius: 12px;
+  border: 1px solid var(--color-border-secondary, #f0f0f0);
+  transition: box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.budget-trend-card:hover,
+.budget-pie-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.budget-trend-card .ant-card-body > div,
+.budget-pie-card .ant-card-body > div {
+  animation: collapseFadeIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes collapseFadeIn {
+  from { opacity: 0; max-height: 0; transform: scaleY(0.95); }
+  to { opacity: 1; max-height: 1000px; transform: scaleY(1); }
+}
+
+/* ─── 燃尽预警 ─── */
+
+.budget-burn-alert .ant-alert-message {
+  font-size: 13px;
+}
+
+/* ─── 批量操作栏 ─── */
+
+.budget-batch-bar {
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, var(--color-bg-blue) 0%, var(--color-bg-blue-light) 100%);
+  border: 1px solid #91caff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideDownBar var(--duration-fast) var(--ease-out);
+}
+
+@keyframes slideDownBar {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 空状态 ─── */
+
+.budget-empty-card {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.budget-error-card .ant-empty {
+  padding: var(--space-10) 0;
+}
+
+/* ─── 骨架屏 ─── */
+
+.budget-skeleton {
+  animation: pageFadeIn var(--duration-slow) var(--ease-out);
+}
+
+/* ─── 嵌入标签页 ─── */
+
+.budget-tab {
+  animation: pageFadeIn var(--duration-normal) var(--ease-out);
+}
+
+/* ===== 里程碑模块样式 ===== */
+.milestone-table-container {
+  animation: pageFadeIn var(--duration-slow) var(--ease-out);
+}
+
+.milestone-table-container .milestone-toolbar {
+  padding: var(--space-2) 0;
+  background: transparent;
+  transition: background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.milestone-toolbar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: inherit;
+  padding: var(--space-2) 0;
+  backdrop-filter: blur(6px);
+  will-change: backdrop-filter;
+  contain: layout style paint;
+}
+
+.milestone-table-container .ant-input-affix-wrapper:focus-within {
+  box-shadow: 0 0 0 3px var(--color-primary-bg) !important;
+  border-color: var(--color-primary) !important;
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.milestone-table-container .ant-input-affix-wrapper {
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    width var(--duration-normal) var(--ease-out);
+}
+
+.milestone-table-container .search-result-count {
+  animation: fadeInSlide var(--duration-normal) var(--ease-out);
+}
+
+.milestone-table-container .ant-segmented {
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.milestone-table-container .ant-segmented:hover {
+  box-shadow: var(--shadow-1);
+}
+
+.milestone-table-container .ant-table-wrapper,
+.milestone-table-container > .ant-timeline {
+  animation: viewSwitchFadeIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes viewSwitchFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表格行状态 */
+.milestone-row-overdue td {
+  background: var(--color-danger-bg) !important;
+}
+
+.milestone-row-overdue:hover td {
+  background: #ffe7e5 !important;
+}
+
+.milestone-row-completed td {
+  opacity: 0.75;
+}
+
+.milestone-row td {
+  transition: background var(--duration-instant) var(--ease-out),
+    opacity var(--duration-instant) var(--ease-out);
+}
+
+.milestone-row:hover td {
+  background: var(--color-primary-bg) !important;
+}
+
+/* 状态下拉 Tag */
+.milestone-table-container .ant-tag[aria-label*="当前状态"] {
+  transition: transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.milestone-table-container .ant-tag[aria-label*="当前状态"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.09);
+}
+
+/* 批量操作栏 */
+.milestone-table-container .batch-action-bar {
+  animation: slideDownIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes slideDownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 40px;
+  }
+}
+
+/* 统计卡片 */
+.milestone-stats-card {
+  transition: transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.milestone-stats-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-3);
+}
+
+.milestone-stats-card:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.milestone-stats-card--overdue {
+  animation: borderPulse 2s ease-in-out infinite;
+}
+
+.milestone-stats-card .ant-statistic-content {
+  transition: color var(--duration-slow) var(--ease-out);
+}
+
+.milestone-stats-card .ant-statistic-content-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+/* 进度条 */
+.milestone-progress-bar .ant-progress-bg {
+  transition: width 0.6s var(--ease-out);
+}
+
+.milestone-progress-bar .ant-progress:hover .ant-progress-bg {
+  filter: brightness(1.05);
+}
+
+/* 时间线 */
+.milestone-timeline-item {
+  transition: opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) !important;
+}
+
+.milestone-timeline-item:hover {
+  opacity: 1 !important;
+  transform: translateX(4px);
+  background: var(--color-primary-bg);
+}
+
+.milestone-timeline-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+/* 拖拽手柄 */
+.milestone-drag-handle {
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.milestone-drag-handle:hover {
+  color: var(--color-primary) !important;
+  transform: scale(1.15);
+}
+
+.milestone-drag-handle:active {
+  cursor: grabbing !important;
+}
+
+/* 键盘焦点环 */
+.milestone-table-container *:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.milestone-stats-card[role="button"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* 快捷键提示 */
+.milestone-keyboard-hint {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  background: var(--color-gray-100);
+  padding: 2px 8px;
+  border-radius: 3px;
+  transition: background var(--duration-normal) var(--ease-out);
+}
+
+/* 空状态创建按钮 */
+.milestone-table-container .ant-empty .ant-btn-primary {
+  animation: pulseRing 2s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(8, 145, 178, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(8, 145, 178, 0); }
+}
+
+/* 甘特图 */
+.milestone-table-container svg text {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.milestone-table-container svg g[role="button"]:hover > rect:first-child {
+  filter: brightness(0.92);
+}
+
+.milestone-table-container svg g[role="button"]:active > rect:first-child {
+  filter: brightness(0.85);
+}
+
+.milestone-table-container svg g[role="button"] {
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+/* 日历页容器 */
+.calendar-page {
+  animation: pageFadeIn var(--duration-normal) var(--ease-out);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.calendar-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-header-right {
+  flex-shrink: 0;
+}
+
+/* ===== 响应式表格容器 ===== */
+.responsive-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 触摸设备优化 ===== */
+@media (hover: none) and (pointer: coarse) {
+  .milestone-table-container .ant-table-row {
+    min-height: 48px;
+  }
+
+  .milestone-table-container .ant-table-tbody > tr > td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .milestone-stats-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .milestone-stats-card:active {
+    transform: none;
+  }
+
+  .milestone-timeline-item:hover {
+    transform: none;
+  }
+
+  .budget-table-card td {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .budget-toolbar .ant-btn {
+    min-height: 32px;
+  }
+
+  .budget-toolbar .ant-space-item {
+    margin-bottom: 4px;
+  }
+
+  .ant-btn {
+    min-height: 36px;
+  }
+
+  .ant-tabs-tab {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ant-select-selector,
+  .ant-picker {
+    min-height: 36px !important;
+    display: flex;
+    align-items: center;
+  }
+
+  /* iOS safe area */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .budget-page,
+    .milestone-table-container {
+      padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* ===== 响应式：小屏适配 ===== */
+@media (max-width: 768px) {
+  .milestone-table-container .ant-table {
+    font-size: 12px;
+  }
+
+  .milestone-table-container .ant-table-thead > tr > th,
+  .milestone-table-container .ant-table-tbody > tr > td {
+    padding: var(--space-2) 6px;
+  }
+
+  .milestone-stats-card .ant-statistic-content-value {
+    font-size: 18px !important;
+  }
+
+  .milestone-table-container .ant-input-affix-wrapper {
+    width: 100% !important;
+  }
+
+  .milestone-table-container .ant-segmented {
+    font-size: 12px;
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .calendar-header-right {
+    width: 100%;
+  }
+
+  .calendar-header-right .ant-select {
+    width: 100% !important;
+  }
+
+  .calendar-nav {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .calendar-nav-center {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .calendar-toolbar {
+    padding: 6px var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .calendar-toolbar .ant-space {
+    gap: var(--space-2) !important;
+  }
+
+  .stat-badge {
+    padding: 4px 10px;
+    min-width: auto;
+  }
+
+  .budget-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .budget-page-header .ant-space {
+    width: 100%;
+  }
+
+  .budget-page-header .ant-btn {
+    flex: 1;
+  }
+
+  .budget-stat-value {
+    font-size: 18px;
+  }
+
+  .budget-stat-card .ant-card-body {
+    padding: var(--space-3);
+  }
+
+  .budget-table-card .ant-card-extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 576px) {
+  .budget-stat-value {
+    font-size: 16px;
+  }
+
+  .budget-table-card .ant-card-extra .ant-picker-range {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   自定义滚动条样式 - 系统UI规范
+   应用于所有 .system-page-content 及全局可滚动区域
+   ============================================================ */
+
+/* --- WebKit 内核浏览器 (Chrome / Edge / Safari) --- */
+
+/* 系统页面内容区滚动条 */
+.system-page-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.system-page-content::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.system-page-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.system-page-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.system-page-content::-webkit-scrollbar-thumb:active {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+/* 主内容区 (MainLayout Content) 滚动条 */
+.ant-layout-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ant-layout-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ant-layout-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.10);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.ant-layout-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.20);
+}
+
+/* 侧边栏滚动条 (暗色主题) */
+.ant-layout-sider::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ant-layout-sider::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ant-layout-sider::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+
+.ant-layout-sider::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* 通用表格/卡片内滚动条 */
+.ant-table-body::-webkit-scrollbar,
+.ant-card-body::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.ant-table-body::-webkit-scrollbar-thumb,
+.ant-card-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.10);
+  border-radius: 3px;
+}
+
+.ant-table-body::-webkit-scrollbar-thumb:hover,
+.ant-card-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* --- Firefox --- */
+
+.system-page-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+}
+
+.ant-layout-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.10) transparent;
+}
+
+.ant-layout-sider {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+/* --- 深色模式滚动条适配 --- */
+html.dark .system-page-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .system-page-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html.dark .ant-layout-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+html.dark .ant-layout-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+html.dark .system-page-content {
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+html.dark .ant-layout-content {
+  scrollbar-color: rgba(255, 255, 255, 0.10) transparent;
+}
